@@ -1,0 +1,20 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+  <h2>Trade #{{ trade.pk }}</h2>
+  <p>Instrument: {{ trade.instrument }}</p>
+  <p>Side: {{ trade.side }}</p>
+  <p>Volume: {{ trade.volume }}</p>
+  <p>Open price: {{ trade.open_price }} at {{ trade.open_time }}</p>
+  <p>Status: {{ trade.status }}</p>
+  <p>Profit: {{ trade.profit }}</p>
+  {% if trade.status == 'OPEN' %}
+    <form method="post" action="{% url 'close_trade' trade.pk %}">
+      {% csrf_token %}
+      <label>Close price: <input type="text" name="close_price"></label>
+      <button type="submit">Close Trade</button>
+    </form>
+  {% endif %}
+{% endblock %}

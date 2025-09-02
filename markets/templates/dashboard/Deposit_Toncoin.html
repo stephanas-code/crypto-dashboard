@@ -1,0 +1,78 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d2c_main p-4">
+    <div class="row align-items-center mb-4">
+        <div class="col-2 d-block d-lg-none">
+            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                <i class="fa fa-bars p-0"></i>
+            </button>
+        </div>
+        <div class="col">
+            <p class="mb-0">Welcome Back</p>
+            <h4 class="text-capitalize fw-bold">Form</h4>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xxl-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="fw-semibold mb-3 text-capitalize">Toncoin Trade Form</h5>
+                    {% if submitted %}
+                        <h3 class="btn btn-success"> Form Was Successfully Submitted </h3>
+                        <p> Our team will reply as soon as possible</p>
+                    {% else %}
+                        <input type="text" id="text" value="{{ address.toncoin }}" disabled>
+                        <button onclick="copyText()">Copy Text</button>
+                        <button onclick="generateQRCode()">Generate QR Code</button>
+
+                        <form class="forms-sample" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-6"><p class="fw-semibold">Available Balance</p></div>
+                                <div class="col-6 text-end"><p class="fw-semibold">${{ user.deposit }}</p></div>
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text">Price</span>
+                                <input type="number" class="form-control" name="message" id="id_message" placeholder="Amount Deposited" required>
+                                <span class="input-group-text">USD</span>
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text">Amount</span>
+                                <input type="text" class="form-control" name="name" id="id_name" value="{{ user.username }}" required>
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text">Proof</span>
+                                <input type="file" class="form-control" name="proof" id="id_proof" required>
+                            </div>
+                            <label class="form-label">QR Code</label>
+                            <div id="qrcode"></div>
+                            <div class="row mt-3">
+                                <div class="col-md"><button type="submit" class="btn btn-success w-100">Buy</button></div>
+                                <div class="col-md"><button type="button" class="btn btn-danger w-100">Cancel</button></div>
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    function generateQRCode() {
+        const container = document.getElementById("qrcode");
+        container.innerHTML = "";
+        const text = document.getElementById("text").value;
+        new QRCode(container, { text: text, width: 200, height: 200 });
+    }
+    function copyText() {
+        const input = document.getElementById("text");
+        input.disabled = false; input.select(); document.execCommand("copy"); input.disabled = true;
+        alert("Copied: " + input.value);
+    }
+</script>
+{% endblock content %}

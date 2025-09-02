@@ -1,0 +1,229 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+        <!-- Main Body-->
+        <div class="d2c_main p-4">
+
+            <!-- Title -->
+            <div class="row align-items-center mb-4">
+                <div class="col-2 d-block d-lg-none">
+                    <!-- Offcanvas Toggler -->
+                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                        <i class="fa fa-bars p-0"></i>
+                    </button>
+                    <!-- End:Offcanvas Toggler -->
+                </div>
+                <div class="col">
+                    <p class="mb-0">Welcome Back</p>
+                    <h4 class="text-capitalize fw-bold">User profile</h4>
+                </div>
+            </div>
+            <!-- End:Title -->
+
+            <div class="row">
+                <div class="col-xxl-3 mb-4 mb-xxl-0 d2c_profile_details">
+                    <div class="card bg-success bg-opacity-10 d2c_profile_info">
+                        <img src="{% static 'fundrow/assets/images/profile_info_bg.jpg' %}" class="img-fluid rounded-top" alt="profile info bg" style="height: 150px; object-fit: cover;">
+                        <div class="card-body">
+                            <img src="https://th.bing.com/th/id/OIP.wl8oXwc1eOW4pzuIAZTBtgHaHa?rs=1&pid=ImgDetMain" class="img-fluid rounded-circle" style="width: 68px;height: 68px; object-fit: cover;margin-top: -60px;" alt="profile image">
+                            <h5 class="fw-semibold mt-3">{{ user.traders }}</h5>
+                            <h6 class="fw-semibold text-muted">ID: #0165466584</h6>
+                            <h6 class="mt-4 fw-semibold">Important</h6>
+                            <p>Do not trade or deposit if
+                          <br> Account Type : Null  &  Status : Not Verified.</p>
+                            <!-- contact details -->
+                            <div>
+                                 {% for group in user.groups.all %}
+                                <p class="mb-2 text-secondary d-flex align-items-baseline">
+                                   <button class="btn btn-success">{{ group.name }}</button>
+                                </p>
+                                <p class="mb-2 text-secondary d-flex align-items-baseline text-break">
+                                    
+                                     {% empty %}
+                                     <button class="btn btn-danger">Account Type : Null</button>
+                                    
+                                    {% endfor %}
+                         
+                                    <button class="btn btn-success">  {{ user.status }}</button>
+                                </p>
+                                <p class="text-secondary d-flex align-items-baseline">
+                                    <i class="fas fa-map-marker-alt me-2"></i>
+                                  {{ user.Address1}}, {{ user.city}},  {{ user.country.name}}
+                                </p>
+                            </div>
+                            <!-- payment method -->
+                            <div class="d2c_payment_method py-3">
+                                <h6 class="fw-bold">Package:</h6>
+                                <h6 class="">
+                                    <i class="fas fa-credit-card"></i>
+                                    {{ user.package }}
+                                </h6>
+
+                                <h6 class="fw-bold">Status:</h6>
+                                <h6 class="">
+                                    <i class="fas fa-search"></i>
+                                    {{ user.status }}
+                                </h6>
+                                <h6 class="fw-bold"> DOB:</h6>
+                                <h6 class="">
+                                    <i class="fas fa-arrow-alt-circle-up"></i>
+                                     {{ user.date_of_birth }}
+                                </h6>
+                                <h6 class="fw-bold"> Phone:</h6>
+                                <h6 class="">
+                                    <i class="fas fa-bell"></i>
+                                     {{ user.mobile_number}}
+                                </h6>
+                                <h6 class="fw-bold"> Mail:</h6>
+                                <h6 class="">
+                                    <i class="fas fa-home"></i>
+                                     {{ user.email}}
+                                </h6>
+                                
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+       
+
+    <script>
+
+        // Area Chart
+        (() => {
+            'use strict';
+            const Chart = document.querySelector('#d2c_liquidity_chart') ?? '';
+            if (Chart == '') {
+                return false;
+            } else {
+                var options = {
+                    series: [
+                        {
+                            name: 'series1',
+                            data: [31, 40, 28, 51, 42, 109, 100],
+                        },
+                    ],
+                    colors: ['#23CB62'],
+                    chart: {
+                        type: 'area',
+                        foreColor: '#ccc',
+                        toolbar: {
+                            show: false,
+                        },
+                    },
+                    dataLabels: {
+                        enabled: false,
+                    },
+                    grid:{
+                        borderColor: '#00000014',  
+                        enabled: false,
+                        show: false,
+                        padding: {
+                            top: 0,
+                            right: 0,
+                            bottom: 0,
+                            left: 0
+                        },
+                    },
+                    stroke: {
+                        curve: 'smooth',
+                    },
+                    legend: {
+                        show: false,
+                    },
+                    xaxis: {
+                        type: 'datetime',
+                        categories: ['15 Nov','17 Nov','19 Nov','21 Nov','23 Nov','25 Nov','27 Nov'],
+                    },
+                    tooltip: {
+                        x: {
+                            format: 'dd/MM/yy HH:mm',
+                        },
+                    },
+                };
+
+                var chart = new ApexCharts(Chart, options);
+                chart.render();
+            }
+        })();
+        // volume chart
+        (() => {
+            'use strict';
+            const Chart = document.querySelector('#d2c_volume_chart') ?? '';
+
+            if (Chart == '') {
+                return false;
+            } else {
+                var options = {
+                    chart: {
+                        foreColor: '#232323',
+                        type: 'bar',
+                        toolbar: {
+                            show: false,
+                        },
+                        fontFamily: 'Poppins, sans-serif',
+                    },
+                    grid:{
+                        borderColor: '#00000014',  
+                        padding: {
+                            top: 0,
+                            right: 0,
+                            bottom: 0,
+                            left: 0
+                        },
+                    },
+                    series: [
+                        {
+                            name: 'Income',
+                            data: [300, 350, 500, 200, 750, 600, 350],
+                        },
+                    ],
+                    colors: ['#6271eb'],
+                    legend: {
+                        show: false,
+                        position: 'top',
+                        horizontalAlign: 'right',
+                    },
+                    dataLabels: {
+                        enabled: false,
+                    },
+                    xaxis: {
+                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July'],
+                        axisTicks:{
+                            show: false,
+                        }
+                    },
+                    yaxis: {
+                        axisTicks: {
+                            show: false,
+                        },
+                    },
+                    plotOptions: {
+                        bar: {
+                            horizontal: false,
+                            borderRadius: 8,
+                            dataLabels: {
+                                position: 'center',
+                            },
+                        },
+                    },
+                    dataLabels: {
+                        enabled: false,
+                    },
+                };
+
+                var chart = new ApexCharts(Chart, options);
+                chart.render();
+            }
+        })();
+
+    </script>
+
+
+{% endblock content %}

@@ -1,0 +1,314 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+        <!-- Main Body-->
+        <div class="d2c_main p-4">
+
+            <!-- Title -->
+            <div class="row align-items-center mb-4">
+                <div class="col-2 d-block d-lg-none">
+                    <!-- Offcanvas Toggler -->
+                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                        <i class="fa fa-bars p-0"></i>
+                    </button>
+                    <!-- End:Offcanvas Toggler -->
+                </div>
+                <div class="col">
+                    <p class="mb-0">Welcome Back</p>
+                    <h4 class="text-capitalize fw-bold">Investment</h4>
+                </div>
+            </div>
+            <!-- End:Title -->
+
+            <div class="row">
+                <!-- small card item -->
+                <div class="col-xxl-4 mb-4 d2c_investment_card">
+                    <div class="card bg-success bg-opacity-10">
+                        <div class="card-body pb-1">
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
+                                                    <i class="fab fa-btc"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-capitalize fw-semibold mb-0">Bitcoin USD</h6>
+                                                <small class="mb-0 text-muted">Total</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                BTC
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="w-100">
+                                        <p class="mb-0 text-secondary">Investment </p>
+                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Bitcoin }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- investment ratio chart -->
+                                    <div id="d2c_investment_ratio"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- small card item (2) -->
+                <div class="col-xxl-4 mb-4 d2c_investment_card">
+                    <div class="card bg-success bg-opacity-10">
+                        <div class="card-body pb-1">
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
+                                                    <i class="fab fa-btc"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-capitalize fw-semibold mb-0">Ethereum</h6>
+                                                <small class="mb-0 text-muted">ETH-USD</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                                ETH
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="w-100">
+                                        <p class="mb-0 text-secondary">Investments</p>
+                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Ethereum }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- investment chart -->
+                                    <div id="d2c_investment_chart"></div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- small card item -->
+                <div class="col-xxl-4 mb-4 d2c_investment_card">
+                    <div class="card bg-success bg-opacity-10">
+                        <div class="card-body pb-1">
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
+                                                    <i class="fab fa-btc"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-capitalize fw-semibold mb-0">Binance BNB</h6>
+                                                <small class="mb-0 text-muted">Total</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                BNB
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="w-100">
+                                        <p class="mb-0 text-secondary">Investment </p>
+                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Binance }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- investment ratio chart -->
+                                    <div id="d2c_investment_ratio"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- small card item (2) -->
+                <div class="col-xxl-4 mb-4 d2c_investment_card">
+                    <div class="card bg-success bg-opacity-10">
+                        <div class="card-body pb-1">
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
+                                                    <i class="fab fa-btc"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-capitalize fw-semibold mb-0">Other Asset</h6>
+                                                <small class="mb-0 text-muted">USDT/LTC</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                               USDT/LTC
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="w-100">
+                                        <p class="mb-0 text-secondary">Investments</p>
+                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Other_asset }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- investment chart -->
+                                    <div id="d2c_investment_chart"></div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <!-- small card item (3) -->
+                <div class="col-xxl-4 mb-4 d2c_investment_card d2c_investment_card_3">
+                    <div class="card bg-success bg-opacity-10">
+                        <div class="card-body pb-1">
+                            <div class="mb-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
+                                                    <i class="fab fa-btc"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-capitalize fw-semibold mb-0">Rate of Return</h6>
+                                                <small class="mb-0 text-muted">Bitcoin USD</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <div class="dropdown">
+                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+                                                BTC
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
+                                                <li><a class="dropdown-item" href="#">ETH</a></li>
+                                                <li><a class="dropdown-item" href="#">BNB</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 d-flex align-items-center">
+                                    <div class="w-100">
+                                        <p class="mb-0 text-secondary">Rate of Return</p>
+                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Rate_Of_Return }}</h4>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <!-- return chart -->
+                                    <div id="d2c_return_chart"></div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- investment trading chart -->
+                <div class="col-12 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-capitalize fw-semibold mb-4">Investment Trading</h5>
+                            <div id="d2c_investment_trading_chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+            
+
+                <!-- crypto investment -->
+                <div class="col-12">
+                    <div class="card bg-primary bg-opacity-10">
+                        <div class="card-body">
+                            <h5 class="text-capitalize fw-semibold mb-4">Crypto investment</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 100px;">Instrument</th>
+                                            <th style="min-width: 100px;">Side</th>
+                                            <th style="min-width: 100px;">Volume</th>
+                                            <th style="min-width: 100px;">Open price</th>
+                                            <th style="min-width: 100px;">Status</th>
+                                            <th style="min-width: 100px;">Profit</th>
+                                            <th style="min-width: 100px;">Close price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for trade in trades %}
+                                        <tr>
+                                            <td>{{ trade.instrument }}</td>
+                                            <td>{{ trade.side }}</td>
+                                            <td>{{ trade.volume }}</td>
+                                            <td>${{ trade.open_price }}</td>
+                                            <td>{{ trade.status }}</td>
+                                            <td>{{ trade.profit }}</td>
+                                            <td>${{ trade.close_price }}</td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <li class="list-group-item p-2 text-muted">
+                                                No trade placed at this moment
+                                            </li>
+                                        </tr>
+                                        {% endfor %}                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+     {% endblock %}

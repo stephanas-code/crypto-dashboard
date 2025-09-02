@@ -1,0 +1,473 @@
+﻿{% extends 'TradingEnglish/Layout.html' %}
+{% load static %}
+{% block content %}
+
+<section class="partners_layout">
+    <div class="background_image_login" style="position: absolute; height: 100%; width: 100%; display: flex; justify-content: space-between;">
+        <img src="{% static 'front/images/leftside-bottom-mark.webp' %}" alt="no">
+        <img src="{% static 'front/images/rightside-bottom-mark.webp' %}" alt="no">
+    </div>
+    <div class="partners_container">
+        <div class="left_content">
+            <h2 class="left_content_title">Become a Partner</h2>
+            <div class="left_content_subtitle"> By joining this program, partners gain access to a network of META-UPHOLD Capital opportunities, cutting-edge tools, and resources to expand their reach and boost revenue.</div>
+            <div class="Banner_btn__+mHSG start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                <a href="register.html" class="Button_button__+u9kQ">
+                    <span>Become a Partner →</span>
+                </a>
+            </div>
+        </div>
+        <div class="right_content">
+            <div class="right_content_container_img">
+                <img class="right_content_img" src="{% static 'front/images/partners_banner.svg' %}" alt="none">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .Footer_footer__YH-aA, .Header_header__3k6GO {
+        background-color: black;
+    }
+    .partners_layout {
+        position: relative;
+        width: 100%;
+        height: auto;
+        background-color: black;
+    }
+    .partners_container {
+        padding: 50px 0 100px 0;
+        position: relative;
+        max-width: 1180px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .left_content {
+        max-width: 580px;
+    }
+    .left_content_title {
+        font-size: 4rem;
+        font-weight: 600;
+    }
+    .left_content_subtitle {
+        margin-top: 30px;
+        margin-bottom: 30px;
+        font-size: 1.35rem;
+        font-weight: 400;
+        line-height: 1.9rem;
+    }
+    .right_content_img {
+        width: 500px;
+    }
+    
+    @media (max-width: 1200px) {
+        .background_image_login img {
+            display: none !important;
+        }
+        .partners_container {
+            padding: 50px 10px 100px 20px;
+            margin-top: -30px;
+        }
+        .background_image_login {
+            display: block !important;
+        }
+    }
+    @media (max-width: 992px) {
+        .right_content_img {
+            width: 400px;
+        }
+        .left_content_title {
+             font-size: 3em;
+         }
+    }
+    @media (max-width: 768px) {
+        .right_content_img {
+            width: 350px;
+        }
+    }
+    @media (max-width: 576px) {
+        .partners_container {
+            padding: 40px 0 80px 0;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .left_content {
+            padding: 10px 15px 35px 22px;
+        }
+        .left_content_subtitle {
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+    }
+</style>   <section class="partners_introducing">
+    <div class="container_partners_introducing">
+        <div class="container_partners_introducing_left">
+            <img class="partners_image_fin_images" src="{% static 'front/images/partner-section-rebate.svg' %}" alt="None image" style="width: 500px;">
+        </div>
+
+        <div class="partners_fin_asset_right_block">
+            <h1 class="partners_fin_asset_title">
+                What is Introducing Broker Program?            </h1>
+            <h3 class="partners_fin_asset_subtitle">
+                If the world of investing fascinates you, partner with us as an introducing broker (IB). Simply create additional income for yourself based on the total amount of traders you introduce to META-UPHOLD Capital.            </h3>
+            <div class="partners_introducing_conditions">
+                <div class="partners_introducing_conditions_li">
+                    <svg width="20px" height="20px" viewbox="0 0 48 48" id="a" xmlns="http://www.w3.org/2000/svg"><defs><style>.f{fill:none;stroke:#4ba4db;stroke-linecap:round;stroke-linejoin:round;}</style></defs><circle id="b" class="f" cx="24" cy="24" r="8.5"></circle><circle id="c" class="f" cx="24" cy="24" r="11.8"></circle><circle id="d" class="f" cx="24" cy="24" r="18.25"></circle><circle id="e" class="f" cx="24" cy="24" r="21.5"></circle>
+                    </svg> <span>Smooth & prompt commission payouts</span>
+                </div>
+                <div class="partners_introducing_conditions_li">
+                    <svg width="20px" height="20px" viewbox="0 0 48 48" id="a" xmlns="http://www.w3.org/2000/svg"><defs><style>.f{fill:none;stroke:#4ba4db;stroke-linecap:round;stroke-linejoin:round;}</style></defs><circle id="b" class="f" cx="24" cy="24" r="8.5"></circle><circle id="c" class="f" cx="24" cy="24" r="11.8"></circle><circle id="d" class="f" cx="24" cy="24" r="18.25"></circle><circle id="e" class="f" cx="24" cy="24" r="21.5"></circle>
+                    </svg> <span>No hidden fees or restrictions</span>
+                </div>
+                <div class="partners_introducing_conditions_li">
+                    <svg width="20px" height="20px" viewbox="0 0 48 48" id="a" xmlns="http://www.w3.org/2000/svg"><defs><style>.f{fill:none;stroke:#4ba4db;stroke-linecap:round;stroke-linejoin:round;}</style></defs><circle id="b" class="f" cx="24" cy="24" r="8.5"></circle><circle id="c" class="f" cx="24" cy="24" r="11.8"></circle><circle id="d" class="f" cx="24" cy="24" r="18.25"></circle><circle id="e" class="f" cx="24" cy="24" r="21.5"></circle>
+                    </svg> <span>Close monitoring with advance tools</span>
+                </div>
+                <div class="partners_introducing_conditions_li">
+                    <svg width="20px" height="20px" viewbox="0 0 48 48" id="a" xmlns="http://www.w3.org/2000/svg"><defs><style>.f{fill:none;stroke:#4ba4db;stroke-linecap:round;stroke-linejoin:round;}</style></defs><circle id="b" class="f" cx="24" cy="24" r="8.5"></circle><circle id="c" class="f" cx="24" cy="24" r="11.8"></circle><circle id="d" class="f" cx="24" cy="24" r="18.25"></circle><circle id="e" class="f" cx="24" cy="24" r="21.5"></circle>
+                    </svg> <span>Multilingual assistance 24/7</span>
+                </div>
+            </div>
+            <div class="Banner_btn__O8u0a partners_fin_asset_btn">
+                <a href="register.html" class="Button_button__+u9kQ">
+                    <span>Become a Partner →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .partners_introducing {
+        padding-top: 150px;
+        padding-bottom: 150px;
+        width: 100%;
+        background-color: white;
+    }
+    .container_partners_introducing {
+        display: flex;
+        justify-content: space-between;
+        width: 1200px;
+        margin: 0 auto;
+    }
+    .partners_fin_asset_title {
+        margin-top: 0;
+        font-size: 3.5rem;
+        color: #0b0b0b;
+        font-weight: 600;
+        line-height: 3.9rem;
+        position: relative;
+        z-index: 11;
+    }
+    .partners_fin_asset_subtitle {
+        margin-top: 25px;
+        margin-bottom: 25px;
+        font-size: 1.5rem;
+        color: #4a4c4f;
+        font-weight: 400;
+        line-height: 2.1rem;
+    }
+    .partners_fin_asset_btn {
+        margin-top: 25px;
+    }
+    .container_partners_introducing_left {
+        margin-right: 50px !important;
+        max-width: 500px;
+        position: relative;
+        z-index: 10;
+    }
+    .container_partners_introducing_left {
+        margin-right: 200px;
+        max-width: 500px;
+    }
+    .partners_introducing_conditions {
+        padding-left: 4px;
+        color: #343638;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 38px;
+        display: flex;
+        flex-direction: column;
+    }
+    .partners_introducing_conditions_li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .partners_introducing_conditions_li span {
+        margin-left: 12px !important;
+    }
+
+    @media(max-width: 1200px) {
+        .partners_introducing {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        .partners_fin_asset_right_block {
+            max-width: 500px;
+        }
+        .container_partners_introducing {
+            justify-content: center;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 10px 10px;
+        }
+        .container_partners_introducing_left {
+            margin-right: 30px !important;
+        }
+    }
+    @media(max-width: 992px) {
+        .partners_introducing {
+            padding: 60px 60px;
+        }
+        .container_partners_introducing {
+            justify-content: center;
+            flex-direction: column-reverse;
+            align-items: center;
+        }
+        .partners_fin_asset_right_block {
+            max-width: 100%;
+            padding: 20px 80px;
+            text-align: center;
+        }
+        .partners_introducing_conditions {
+            padding-left: 30px;
+        }
+    }
+    @media(max-width: 768px) {
+        .partners_introducing {
+            padding: 20px 20px;
+        }
+        .partners_fin_asset_right_block {
+            padding: 10px 5px;
+        }
+    }
+    @media(max-width: 567px) {
+        .container_partners_introducing_left {
+            margin-right: 0 !important;
+        }
+        .partners_fin_asset_right_block {
+            padding: 10px 0;
+        }
+        .partners_image_fin_images {
+            width: 380px !important;
+        }
+        .partners_introducing_conditions {
+            font-size: 21px;
+            padding-left: 10px;
+        }
+    }
+</style>   <section class="partners_exclusive_layout">
+    <div class="background_image_login" style="position: absolute; height: 100%; width: 100%; display: flex; justify-content: space-between;">
+        <img src="{% static 'front/images/leftside-bottom-mark.webp' %}" alt="no">
+        <img src="{% static 'front/images/rightside-bottom-mark.webp' %}" alt="no">
+    </div>
+    <div class="partners_exclusive_container">
+        <div class="left_content_exclusive">
+            <h2 class="left_content_exclusive_title">Why join META-UPHOLD Capital Partner Program?</h2>
+            <div class="left_content_exclusive_subtitle">Why join META-UPHOLD Capital Partner Program?</div>
+
+            <div class="partners_exclusive_conditions">
+                <div class="partners_exclusive_conditions_li">
+                    <div class="partners_exclusive_conditions_li_image">
+                        <svg width="50" height="50" viewbox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24.9999 36.6951C31.4584 36.6951 36.6941 31.4594 36.6941 25.0009C36.6941 18.5423 31.4584 13.3066 24.9999 13.3066C18.5413 13.3066 13.3057 18.5423 13.3057 25.0009C13.3057 31.4594 18.5413 36.6951 24.9999 36.6951Z" fill="#4BA4DB"></path>
+                            <path d="M25.0003 44C35.8987 44 44.6447 34.8295 43.9626 23.7871C43.3791 14.3287 35.6713 6.62094 26.2129 6.03736C15.1705 5.35526 6 14.1013 6 24.9997C6 27.0157 6.31073 28.9635 6.89431 30.7824C8.10693 34.587 12.8665 35.83 15.7692 33.094L28.0697 21.4831" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M21.6123 20.9473H28.3878V27.7228" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        </svg>
+                    </div>
+                    <div class="partners_exclusive_conditions_li_block_text">
+                        <div class="partners_exclusive_conditions_li_title">Easy to Get Started</div>
+                        <div class="partners_exclusive_conditions_li_text">Zero sign-up fees and super simple set-up process.</div>
+                    </div>
+                </div>
+                <div class="partners_exclusive_conditions_li">
+                    <div class="partners_exclusive_conditions_li_image">
+                        <svg width="50" height="50" viewbox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M41.3773 28.4254C41.3773 31.761 39.7933 34.7159 37.3411 36.5969H24.8515C22.3917 34.7159 20.8076 31.761 20.8076 28.4254C20.8076 22.7442 25.4151 18.1367 31.0963 18.1367C36.7775 18.1367 41.385 22.7442 41.385 28.4254H41.3773Z" fill="#4BA4DB"></path>
+                            <path d="M46 11.1757V33.4209C46 35.1801 44.5759 36.5966 42.8243 36.5966H7.16809C5.4165 36.5966 4 35.1801 4 33.4209V11.1757C4 9.42412 5.4165 8 7.16809 8H42.8243C44.5759 8 46 9.42412 46 11.1757Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M43.0067 27.1311C43.0067 30.9922 41.1714 34.4192 38.3308 36.5973H23.8535C21.0053 34.4192 19.1699 30.9922 19.1699 27.1311C19.1699 20.5436 24.5085 15.2051 31.0883 15.2051C37.6682 15.2051 43.0067 20.5436 43.0067 27.1311Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M32.9082 26.8874L39.2215 22.7598" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M27.4639 30.4491L29.6572 29.0098" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M31.0887 29.7047C32.0939 29.7047 32.9088 28.8898 32.9088 27.8846C32.9088 26.8794 32.0939 26.0645 31.0887 26.0645C30.0835 26.0645 29.2686 26.8794 29.2686 27.8846C29.2686 28.8898 30.0835 29.7047 31.0887 29.7047Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M8.32617 15.2051H21.5468" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M8.32617 20.5371H16.4977" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M8.32617 25.875H14.9365" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M8.32617 31.2051H14.9365" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M28.9185 36.5957H21.082V42.1627H28.9185V36.5957Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M18.2637 42.1621H31.7357" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        </svg>
+                    </div>
+                    <div class="partners_exclusive_conditions_li_block_text">
+                        <div class="partners_exclusive_conditions_li_title">Extensive Dashboard/Statistics</div>
+                        <div class="partners_exclusive_conditions_li_text">Advanced dashboard and tools for close monitoring.</div>
+                    </div>
+                </div>
+                <div class="partners_exclusive_conditions_li">
+                    <div class="partners_exclusive_conditions_li_image">
+                        <svg width="50" height="50" viewbox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44.1468 24.1416V37.8744L43.0222 38.4622L40.5921 38.0666L38.2242 25.3454C38.0886 24.6333 38.6254 23.9721 39.3206 23.9947L44.1412 24.1416H44.1468Z" fill="#4BA4DB"></path>
+                            <path d="M5.2537 24.1416V37.8744L6.23138 38.4622L8.34499 38.0666L10.4021 25.3454C10.5151 24.6333 10.0517 23.9721 9.44701 23.9947L5.24805 24.1416H5.2537Z" fill="#4BA4DB"></path>
+                            <path d="M30.3856 19.3598C31.9993 19.3598 33.3074 17.9252 33.3074 16.1555C33.3074 14.3858 31.9993 12.9512 30.3856 12.9512C28.772 12.9512 27.4639 14.3858 27.4639 16.1555C27.4639 17.9252 28.772 19.3598 30.3856 19.3598Z" fill="#4BA4DB"></path>
+                            <path d="M20.5751 13.6704C22.1887 13.6704 23.4968 12.2357 23.4968 10.466C23.4968 8.69634 22.1887 7.26172 20.5751 7.26172C18.9614 7.26172 17.6533 8.69634 17.6533 10.466C17.6533 12.2357 18.9614 13.6704 20.5751 13.6704Z" fill="#4BA4DB"></path>
+                            <path d="M25.5314 23.084L24.7345 22.7505C24.4181 22.6206 24.079 22.5527 23.7343 22.5527H5.92117C5.41255 22.5527 5 22.9653 5 23.4739V37.8058C5 38.1674 5.28822 38.4557 5.64991 38.4557H7.38487C8.56601 38.4557 9.5889 37.6306 9.83756 36.472L12.7876 22.7505" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M9.79297 36.7095L14.6305 36.3817L25.532 45L36.2752 35.2684M36.2752 35.2684L38.7731 35.6414M36.2752 35.2684L26.8601 26.814L23.6614 30.1822C23.4693 30.3856 23.181 30.4647 22.9098 30.3856L21.3217 29.9166C20.8018 29.764 20.6153 29.1197 20.9714 28.7128L25.7637 23.2367C26.2554 22.6715 26.9674 22.3494 27.7191 22.3494H43.2264C43.735 22.3494 44.1476 22.762 44.1476 23.2706V37.8115C44.1476 38.1732 43.8594 38.4614 43.4977 38.4614H40.932C40.1577 38.4614 39.4739 37.9528 39.2478 37.2125L38.7731 35.6414M38.7731 35.6414L36.1679 22.3438" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M26.7012 30.1602L34.0762 37.2583" stroke="white" stroke-miterlimit="10"></path>
+                            <path d="M25.0508 33.6699L31.5272 39.5643" stroke="white" stroke-miterlimit="10"></path>
+                            <path d="M23.5645 36.6191L29.018 41.8353" stroke="white" stroke-miterlimit="10"></path>
+                            <path d="M14.6299 36.3815L16.6079 34.3583C16.8113 34.1492 17.1391 34.1379 17.3595 34.3301L18.7723 35.5734C18.9871 35.7599 19.021 36.082 18.8514 36.308L17.2578 38.4556" stroke="white" stroke-miterlimit="10"></path>
+                            <path d="M17.501 38.4545L19.1399 36.5952C19.3264 36.3861 19.6428 36.3465 19.8689 36.5161L21.4061 37.6407C21.6547 37.8272 21.7056 38.1832 21.5078 38.4262L19.835 40.5003L21.5134 38.8162C21.7169 38.6127 22.039 38.6014 22.2538 38.7879L23.6101 39.9464C23.8248 40.1329 23.8644 40.4494 23.7005 40.6811L22.3837 42.5178L23.6666 41.2349C23.8531 41.0484 24.147 41.0202 24.3674 41.1728L25.8028 42.1731C26.0684 42.3596 26.1136 42.7325 25.9045 42.9756L24.7178 44.3601" stroke="white" stroke-miterlimit="10"></path>
+                            <path d="M29.6285 5L21.8691 19.3601" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M30.3859 19.3587C32.4209 19.3587 34.0705 17.4661 34.0705 15.1315C34.0705 12.7969 32.4209 10.9043 30.3859 10.9043C28.3509 10.9043 26.7012 12.7969 26.7012 15.1315C26.7012 17.4661 28.3509 19.3587 30.3859 19.3587Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M20.5753 13.4544C22.6103 13.4544 24.26 11.5618 24.26 9.22722C24.26 6.89259 22.6103 5 20.5753 5C18.5403 5 16.8906 6.89259 16.8906 9.22722C16.8906 11.5618 18.5403 13.4544 20.5753 13.4544Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        </svg>
+                    </div>
+                    <div class="partners_exclusive_conditions_li_block_text">
+                        <div class="partners_exclusive_conditions_li_title">Unlimited Commissions</div>
+                        <div class="partners_exclusive_conditions_li_text">Lucrative and competitive commission payouts.</div>
+                    </div>
+                </div>
+                <div class="partners_exclusive_conditions_li">
+                    <div class="partners_exclusive_conditions_li_image">
+                        <svg width="50" height="50" viewbox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.2661 14.446C16.2877 11.928 17.3165 9.64027 18.9711 8H31.8774C33.5681 9.67624 34.604 11.9999 34.5824 14.5611C34.5537 19.6185 30.4242 23.6976 25.3667 23.6689C20.3092 23.6401 16.2302 19.5034 16.2589 14.446H16.2661Z" fill="#4BA4DB"></path>
+                            <path d="M22.6979 18.5756C22.6979 19.7195 23.6116 20.6547 24.7626 20.6619H26.4173C27.5611 20.6763 28.4964 19.7555 28.5036 18.6116V18.0577C28.5108 16.9138 27.5899 15.9785 26.446 15.9714L24.4173 15.957C23.2734 15.957 22.3454 15.0145 22.3526 13.8707V13.3167C22.3598 12.1728 23.295 11.2448 24.4461 11.252H26.1007C27.2446 11.2664 28.1726 12.2016 28.1655 13.3527" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                            <path d="M25.4678 9.74023L25.3887 21.9343" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                            <path d="M32.5898 28.7668C32.5898 26.4216 34.5251 24.4863 36.8704 24.4863H37.4819V29.5798C37.4819 29.9898 37.1797 30.292 36.7696 30.292H32.8992C32.6978 29.8819 32.597 29.2704 32.597 28.7668H32.5898Z" fill="white"></path>
+                            <path d="M13.1943 29.5887V24.4952C13.4965 24.3945 13.7051 24.3945 14.0073 24.3945C16.3526 24.3945 18.2878 26.3298 18.2878 28.675C18.2878 29.2865 18.1871 29.7973 17.9784 30.3081H14.0073C13.5972 30.3081 13.1943 30.006 13.1943 29.5959V29.5887Z" fill="white"></path>
+                            <path d="M12.9492 29.5888V8.19336H37.9129V29.5888C37.9129 29.9844 37.5964 30.301 37.2007 30.301H13.6614C13.3521 30.301 12.9492 29.9988 12.9492 29.5888Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M12.9496 13.107H9.12229C8.50359 13.107 8 12.6034 8 11.9847V9.31565C8 8.69695 8.50359 8.19336 9.12229 8.19336H41.7405C42.3592 8.19336 42.8628 8.69695 42.8628 9.31565V11.9847C42.8628 12.6034 42.3592 13.107 41.7405 13.107H38.2154" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                            <path d="M28.4023 35.8189V32.3945H22.4528V35.8189H19.8125L25.4311 41.9987L31.0426 35.8189H28.4023Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="partners_exclusive_conditions_li_block_text">
+                        <div class="partners_exclusive_conditions_li_title">Quick Withdrawals</div>
+                        <div class="partners_exclusive_conditions_li_text">Fast profit withdrawals over various payment methods.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="Banner_btn__+mHSG start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                <a href="register.html" class="Button_button__+u9kQ">
+                    <span>Become a Partner →</span>
+                </a>
+            </div>
+        </div>
+        <div class="right_content_exclusive">
+            <div class="right_content_exclusive_container_img">
+                <img class="right_content_exclusive_img" src="{% static 'front/images/partner-two.webp' %}" alt="none">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .Footer_footer__YH-aA, .Header_header__3k6GO {
+        background-color: black;
+    }
+    .partners_exclusive_layout {
+        background-color: #26292D;
+        position: relative;
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+    }
+    .partners_exclusive_container {
+        padding: 110px 0 110px 0;
+        position: relative;
+        max-width: 1180px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .left_content_exclusive {
+        max-width: 580px;
+    }
+    .left_content_exclusive_title {
+        font-size: 4rem;
+        font-weight: 600;
+    }
+    .left_content_exclusive_subtitle {
+        margin-top: 30px;
+        margin-bottom: 30px;
+        font-size: 1.35rem;
+        font-weight: 400;
+        line-height: 1.9rem;
+    }
+    .right_content_exclusive_img {
+        width: 650px;
+    }
+    .partners_exclusive_conditions {
+        padding-left: 4px;
+        color: white;
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 38px;
+        padding-bottom: 15px;
+    }
+    .partners_exclusive_conditions_li {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .partners_exclusive_conditions_li_image {
+        padding: 14px 10px 0 10px;
+    }
+    .partners_exclusive_conditions_li_title {
+        font-size: 23px;
+        font-weight: 500;
+    }
+    .partners_exclusive_conditions_li_text {
+        font-size: 17px;
+        line-height: 25px;
+        font-weight: 300;
+    }
+    
+    @media (max-width: 1200px) {
+        .background_image_login img {
+            display: none !important;
+        }
+        .partners_exclusive_container {
+            padding: 70px 25px 100px 50px;
+            margin-top: -30px;
+        }
+        .background_image_login {
+            display: block !important;
+        }
+        .right_content_exclusive_img {
+            width: 500px;
+        }
+    }
+    @media (max-width: 992px) {
+        .right_content_exclusive_img {
+            width: 400px;
+        }
+        .left_content_exclusive_title {
+             font-size: 3em;
+         }
+    }
+    @media (max-width: 768px) {
+        .partners_exclusive_container {
+            padding: 40px 0 80px 0;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .right_content_exclusive_img {
+            width: 380px;
+        }
+    }
+    @media (max-width: 576px) {
+        .left_content_exclusive {
+            padding: 10px 15px 35px 22px;
+        }
+        .left_content_exclusive_subtitle {
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+    }
+</style>
+{% endblock content %}

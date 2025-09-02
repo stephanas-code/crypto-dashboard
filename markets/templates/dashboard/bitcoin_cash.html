@@ -1,0 +1,87 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+      <div>
+        <div class="row">
+          <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Payment Form</h4>
+                <p class="card-description">
+                  Payment Form
+                </p>
+                <form class="forms-sample">
+                  <img src="{% static 'dashboard/forms/images/bch.jpg' %}"  width="500px" >
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Bitcoin_Cash Payment Method</h4>
+                <p class="card-description">
+                  Deposit only Bitcoin_Cash
+                </p>
+
+                {% if submitted %}
+              
+              
+                <h3 class="btn btn-success"> Form Was Successfully Submitted </h3>
+                <p> Our team will reply as soon as possible</p>
+                           
+                           
+                {% else %}
+                <p>Copy wallet or Scan QR code</p>
+                <button onclick="myFunction()">Copy Wallet</button>
+
+                      <input type="text" disabled class="form-control"  value="{{ address.bitcoin_Cash}}" id="myInput">
+                      
+
+                      <script>
+                      function myFunction() {
+                        // Get the text field
+                        var copyText = document.getElementById("myInput");
+
+                        // Select the text field
+                        copyText.select();
+                        copyText.setSelectionRange(0, 99999); // For mobile devices
+
+                        // Copy the text inside the text field
+                        navigator.clipboard.writeText(copyText.value);
+                        
+                        // Alert the copied text
+                        alert("Copied the text: " + copyText.value);
+                      }
+                      </script>
+                <form class="forms-sample" method="post" enctype="multipart/form-data">
+                  <P class="btn btn-danger">Do not deposit below the minimum amount</P>
+                  {% csrf_token %}
+                  <div class="form-group">
+                    <label for="exampleInputUsername1">Username</label>
+                    <input type="text" class="form-control"  id="exampleInputUsername1" name="name" id="id_name" value="{{ user.username }}">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputPassword1">Proof</label>
+                    <input type="file" class="form-control" id="exampleInputPassword1" name="proof" id="id_proof" placeholder="Proof of payment">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputPassword1">Message</label>
+                    <input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')" class="form-control" id="exampleInputPassword1" name="message" id="id_message" placeholder="Amount Deposited" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                  <button class="btn btn-light">Cancel</button>
+                </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>          
+        
+  
+
+ {% endblock content %}

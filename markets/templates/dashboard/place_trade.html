@@ -1,0 +1,12 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+  <h2>Place Trade</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Place Order</button>
+  </form>
+{% endblock %}

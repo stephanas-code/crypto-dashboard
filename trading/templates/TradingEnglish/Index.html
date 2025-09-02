@@ -1,0 +1,1434 @@
+﻿{% extends 'TradingEnglish/Layout.html' %}
+{% load static %}
+{% block content %}
+
+<section class="Banner_banner__fV1k6">
+    <div class="container">
+        <div class="posts_block">
+            <div>
+                <a class="arrow arrow-prev" onclick="changePost(-1)">
+                    <svg version="1.1" id="icons_1_" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewbox="0 0 128 128" width="40" height="40" style="" xml:space="preserve"><style>.st0{display:none}.st1{display:inline}.st2{fill:#4ba4db}</style><g id="row2_1_"><g id="_x32__4_"><path class="st2" d="M64 .3C28.7.3 0 28.8 0 64s28.7 63.7 64 63.7 64-28.5 64-63.7S99.3.3 64 .3zm0 121C32.2 121.3 6.4 95.7 6.4 64 6.4 32.3 32.2 6.7 64 6.7s57.6 25.7 57.6 57.3c0 31.7-25.8 57.3-57.6 57.3zm22.4-63.7H57.6l12.3-15.2c0-2.2-1.8-3.9-3.9-3.9h-7.1L32 64l26.8 25.5H66c2.2 0 3.9-1.8 3.9-3.9L57.1 69.9h28.6c2.2 0 3.9-1.8 3.9-3.9v-4c0-2.1-1-4.4-3.2-4.4z" id="left_1_"></path></g></g></svg>
+                </a>
+            </div>
+            <div>
+                <div class="post" style="display: block;">
+                    <h1 class="Banner_title__fbIBx font-45 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        Trade global assets at 0.0 pip spreads                    </h1>
+                    <h3 class="Banner_text__Edd-p font-25 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        Invest in FX, Indices, Equities, CFD ETFs, Metals, Commodities, CFD Stocks, & CFD Cryptos with ultra-low spreads & high leverage of up to 1:2000.                    </h3>
+                    <div class="Banner_btn__+mHSG start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        <a href="{% url 'Register' %}" class="Button_button__+u9kQ">
+                            <span> Open Live Account </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="post" style="display: block;">
+                    <h1 class="Banner_title__fbIBx font-45 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        30% Trading Booster                    </h1>
+                    <h3 class="Banner_text__Edd-p font-25 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        Start trading with a regulated broker, activate 30% deposit bonus and avail the limited time opportunity to boost your trading power on each deposit.                    </h3>
+                    <div class="Banner_btn__+mHSG start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        <a href="{% url 'Register' %}" class="Button_button__+u9kQ">
+                            <span> Join Now </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="post" style="display: block;">
+                    <h1 class="Banner_title__fbIBx font-45 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        Transform trading with Social Trading                    </h1>
+                    <h3 class="Banner_text__Edd-p font-25 start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        Join the most transparent social trading network, discover top performing traders across the globe, and start copying trades.                    </h3>
+                    <div class="Banner_btn__+mHSG start_anim-text" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1">
+                        <a href="{% url 'Register' %}" class="Button_button__+u9kQ">
+                            <span> Start Copy Trading </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a class="arrow arrow-next" onclick="changePost(1)">
+                   <svg version="1.1" id="icons_2_" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewbox="0 0 128 128" width="40" height="40" xml:space="preserve"><style>.st0{display:none}.st1{display:inline}.st2{fill:#4ba4db}</style><g id="row2_1_"><g id="_x32__4_"><path class="st2" transform="scale(-1, 1) translate(-128, 0)" d="M64 .3C28.7.3 0 28.8 0 64s28.7 63.7 64 63.7 64-28.5 64-63.7S99.3.3 64 .3zm0 121C32.2 121.3 6.4 95.7 6.4 64 6.4 32.3 32.2 6.7 64 6.7s57.6 25.7 57.6 57.3c0 31.7-25.8 57.3-57.6 57.3zm22.4-63.7H57.6l12.3-15.2c0-2.2-1.8-3.9-3.9-3.9h-7.1L32 64l26.8 25.5H66c2.2 0 3.9-1.8 3.9-3.9L57.1 69.9h28.6c2.2 0 3.9-1.8 3.9-3.9v-4c0-2.1-1-4.4-3.2-4.4z" id="right_1_"></path></g></g></svg>
+               </a>
+            </div>
+        </div>
+    </div>
+    <img class="Banner_whale__7oLfb start_anim rtl_home_banner" src="{%static 'front/images/whale_b.main.png' %}" alt="Buy Shares" style="translate: none; rotate: none;  opacity: 1; transform: translate(0px, 0px)">
+</section>
+
+<script>
+    let currentPost = 0;
+    showPost(currentPost);
+    function changePost(n) {
+        showPost(currentPost += n);
+    }
+    function showPost(n) {
+        let i;
+        const posts = document.getElementsByClassName("post");
+        if (n >= posts.length) {currentPost = 0}
+        if (n < 0) {currentPost = posts.length - 1}
+        for (i = 0; i < posts.length; i++) {
+            posts[i].style.display = "none";
+        }
+        posts[currentPost].style.display = "block";
+    }
+</script>
+
+<style>
+ .arrow {
+    padding: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+ }
+ .arrow:hover svg path {
+    fill: #81b4c9;
+ }
+ .posts_block {
+     max-width: 800px;
+     display: flex;
+     justify-content: space-around;
+     align-items: center;
+ }
+ .post {
+    width: 100%;
+ }
+ .arrow {
+    padding-right: 20px;
+    cursor: pointer;
+ }
+
+ @media (max-width: 576px) {
+     .arrow svg {
+         max-width: 26px;
+     }
+ }
+</style>
+    <!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container" style="z-index: 9;">
+    <div class="tradingview-widget-container__widget"></div>
+    <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async="">
+        {
+            "symbols": [
+            {
+                "proName": "FOREXCOM:SPXUSD",
+                "title": "S&P 500 Index"
+            },
+            {
+                "proName": "FOREXCOM:NSXUSD",
+                "title": "US 100 Cash CFD"
+            },
+            {
+                "proName": "FX_IDC:EURUSD",
+                "title": "EUR to USD"
+            },
+            {
+                "proName": "BITSTAMP:BTCUSD",
+                "title": "Bitcoin"
+            },
+            {
+                "proName": "BITSTAMP:ETHUSD",
+                "title": "Ethereum"
+            },
+            {
+                "description": "Gold",
+                "proName": "FOREXCOM:XAUUSD"
+            }
+        ],
+            "showSymbolLogo": true,
+            "isTransparent": true,
+            "displayMode": "compact",
+            "colorTheme": "dark",
+            "locale": "en"
+        }
+    </script>
+</div>
+<!-- TradingView Widget END -->
+
+<section class="container account_tabs">
+    <div class="accounts_block">
+        <h2 class="accounts_title">Trading accounts overview</h2>
+        <p class="accounts_subtitle">Enter the market by choosing a flexible trading environment width width exclusive perks.</p>
+        <div class="accounts_tabs_container">
+            <div class="tab">
+                <button class="tablinks" onclick="openTab(event, 'tab1')" id="defaultOpen">
+                    <div style="display: flex; align-items: center">
+                        <svg width="52" height="52" viewbox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M34 32C41.732 32 48 25.732 48 18C48 10.268 41.732 4 34 4C26.268 4 20 10.268 20 18C20 25.732 26.268 32 34 32Z" fill="#A9DAF0"></path>
+                            <path d="M15.1 15H28.5L33.6 17.3L39.4 22.5L21.8 47.2L4 22.5L9.5 17.2L15.1 15Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M39.4 22.5L31 28.6L12.6 29L4 22.5" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M9.5 17.2L15.3 21.1L12.6 29L21.8 47.2L31 28.6L28 21L33.6 17.2999" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M15.2969 21.1L27.9969 21" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <span style="margin-left: 15px; font-weight: 500; font-size: 24px">
+                            Exclusive                        </span>
+                    </div>
+                    <img src="{%static 'front/images/arrow_right.png' %}" class="arrow_right" alt="no">
+                </button>
+                <button class="tablinks" onclick="openTab(event, 'tab2')">
+                    <div style="display: flex; align-items: center">
+                    <svg width="52" height="52" viewbox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M49.5029 15C49.5029 12.2311 48.6818 9.52431 47.1435 7.22202C45.6052 4.91973 43.4187 3.12532 40.8605 2.06569C38.3023 1.00607 35.4874 0.728819 32.7717 1.26901C30.0559 1.80921 27.5614 3.14258 25.6034 5.10051C23.6455 7.05845 22.3121 9.55301 21.7719 12.2687C21.2317 14.9845 21.509 17.7994 22.5686 20.3576C23.6282 22.9157 25.4227 25.1022 27.7249 26.6406C30.0272 28.1789 32.734 29 35.5029 29C39.216 29 42.7769 27.525 45.4024 24.8995C48.0279 22.274 49.5029 18.713 49.5029 15Z" fill="#A9DAF0"></path>
+                        <path d="M20.0144 11.8193H35.812V43.1273H8.66309V23.1821L20.0144 11.8193Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M20.0144 23.1821V11.8193L8.66309 23.1821H20.0144Z" stroke="#4D4E55" stroke-width="1.5" stroke-linejoin="round"></path>
+                        <path d="M30.3669 25.4916V35.3952L27.8967 33.1319L25.6104 35.7169V25.8248" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M26.9702 19.0357C26.8484 19.1902 26.693 19.3149 26.5159 19.4005C26.3387 19.486 26.1444 19.5303 25.9477 19.5297V19.5297C25.75 19.5302 25.555 19.5749 25.3769 19.6608C25.1989 19.7466 25.0423 19.8713 24.9189 20.0256C24.7954 20.18 24.7081 20.3601 24.6635 20.5526C24.6188 20.7452 24.618 20.9453 24.6609 21.1382V21.1382C24.7113 21.3362 24.7147 21.5432 24.6708 21.7427C24.6269 21.9421 24.537 22.1286 24.4082 22.2871V22.2871C24.2851 22.4413 24.1985 22.6212 24.1547 22.8135C24.111 23.0058 24.1112 23.2054 24.1554 23.3976C24.1995 23.5898 24.2866 23.7696 24.4099 23.9234C24.5333 24.0773 24.6898 24.2013 24.8677 24.2863V24.2863C25.0481 24.3698 25.2064 24.4943 25.3301 24.6499C25.4538 24.8055 25.5394 24.9879 25.5801 25.1824V25.1824C25.6051 25.3861 25.6777 25.5811 25.792 25.7516C25.9063 25.9221 26.059 26.0633 26.2379 26.164C26.4168 26.2646 26.6168 26.3218 26.8218 26.3309C27.0269 26.34 27.2312 26.3008 27.4183 26.2164C27.5979 26.1315 27.7941 26.0875 27.9928 26.0875C28.1914 26.0875 28.3876 26.1315 28.5672 26.2164V26.2164C28.7445 26.3027 28.9388 26.3478 29.1359 26.3485C29.333 26.3492 29.5277 26.3054 29.7055 26.2203C29.8833 26.1353 30.0396 26.0112 30.1628 25.8574C30.286 25.7035 30.3729 25.5239 30.417 25.3318V25.3318C30.4601 25.1382 30.5467 24.957 30.6701 24.8017C30.7935 24.6465 30.9505 24.5213 31.1293 24.4356V24.4356C31.3073 24.3507 31.4638 24.2267 31.5871 24.0728C31.7105 23.9189 31.7975 23.7392 31.8417 23.547C31.8859 23.3548 31.8861 23.1551 31.8423 22.9628C31.7985 22.7705 31.7119 22.5906 31.5889 22.4365V22.4365C31.4624 22.2767 31.3739 22.0902 31.3301 21.8912C31.2864 21.6921 31.2884 21.4857 31.3361 21.2876C31.3791 21.0946 31.3782 20.8945 31.3336 20.702C31.2889 20.5094 31.2017 20.3293 31.0782 20.175C30.9547 20.0206 30.7982 19.8959 30.6201 19.8101C30.442 19.7243 30.247 19.6795 30.0493 19.6791C29.8507 19.6814 29.6541 19.638 29.4749 19.5524C29.2956 19.4667 29.1384 19.341 29.0153 19.1851V19.1851C28.9042 19.0223 28.7578 18.8866 28.587 18.7883C28.4162 18.6899 28.2254 18.6314 28.0288 18.617C27.8322 18.6026 27.6349 18.6328 27.4517 18.7053C27.2684 18.7778 27.1038 18.8908 26.9702 19.0357V19.0357Z" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M20.93 27.0774H12.3706" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M17.8467 31.6384H21.0522" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M12.1339 50.2388C17.1784 50.2388 21.2678 46.1494 21.2678 41.1049C21.2678 36.0604 17.1784 31.9711 12.1339 31.9711C7.08938 31.9711 3 36.0604 3 41.1049C3 46.1494 7.08938 50.2388 12.1339 50.2388Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M7.81299 40.0258L11.1793 43.3921L17.0732 37.4982" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                    </svg>
+                    <span style="margin-left: 15px; font-weight: 500; font-size: 24px">
+                        Standard                    </span>
+                    </div>
+                    <img src="{%static 'front/images/arrow_right.png' %}" class="arrow_right" alt="no">
+                </button>
+                <button class="tablinks" onclick="openTab(event, 'tab3')">
+                    <div style="display: flex; align-items: center">
+                    <svg width="52" height="53" viewbox="0 0 52 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M49.5029 16C49.5029 13.2311 48.6818 10.5243 47.1435 8.22202C45.6052 5.91973 43.4187 4.12532 40.8605 3.06569C38.3023 2.00607 35.4874 1.72882 32.7717 2.26901C30.0559 2.80921 27.5614 4.14258 25.6034 6.10051C23.6455 8.05845 22.3121 10.553 21.7719 13.2687C21.2317 15.9845 21.509 18.7994 22.5686 21.3576C23.6282 23.9157 25.4227 26.1022 27.7249 27.6406C30.0272 29.1789 32.734 30 35.5029 30C39.216 30 42.7769 28.525 45.4024 25.8995C48.0279 23.274 49.5029 19.713 49.5029 16Z" fill="#A9DAF0"></path>
+                        <path d="M20.0144 12.8193H35.812V44.1273H8.66309V24.1821L20.0144 12.8193Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M20.0144 24.1821V12.8193L8.66309 24.1821H20.0144Z" stroke="#4D4E55" stroke-width="1.5" stroke-linejoin="round"></path>
+                        <path d="M30.3669 26.4916V36.3952L27.8967 34.1319L25.6104 36.7169V26.8248" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M26.9702 20.0357C26.8484 20.1902 26.693 20.3149 26.5159 20.4005C26.3387 20.486 26.1444 20.5303 25.9477 20.5297V20.5297C25.75 20.5302 25.555 20.5749 25.3769 20.6608C25.1989 20.7466 25.0423 20.8713 24.9189 21.0256C24.7954 21.18 24.7081 21.3601 24.6635 21.5526C24.6188 21.7452 24.618 21.9453 24.6609 22.1382V22.1382C24.7113 22.3362 24.7147 22.5432 24.6708 22.7427C24.6269 22.9421 24.537 23.1286 24.4082 23.2871V23.2871C24.2851 23.4413 24.1985 23.6212 24.1547 23.8135C24.111 24.0058 24.1112 24.2054 24.1554 24.3976C24.1995 24.5898 24.2866 24.7696 24.4099 24.9234C24.5333 25.0773 24.6898 25.2013 24.8677 25.2863V25.2863C25.0481 25.3698 25.2064 25.4943 25.3301 25.6499C25.4538 25.8055 25.5394 25.9879 25.5801 26.1824V26.1824C25.6051 26.3861 25.6777 26.5811 25.792 26.7516C25.9063 26.9221 26.059 27.0633 26.2379 27.164C26.4168 27.2646 26.6168 27.3218 26.8218 27.3309C27.0269 27.34 27.2312 27.3008 27.4183 27.2164C27.5979 27.1315 27.7941 27.0875 27.9928 27.0875C28.1914 27.0875 28.3876 27.1315 28.5672 27.2164V27.2164C28.7445 27.3027 28.9388 27.3478 29.1359 27.3485C29.333 27.3492 29.5277 27.3054 29.7055 27.2203C29.8833 27.1353 30.0396 27.0112 30.1628 26.8574C30.286 26.7035 30.3729 26.5239 30.417 26.3318V26.3318C30.4601 26.1382 30.5467 25.957 30.6701 25.8017C30.7935 25.6465 30.9505 25.5213 31.1293 25.4356V25.4356C31.3073 25.3507 31.4638 25.2267 31.5871 25.0728C31.7105 24.9189 31.7975 24.7392 31.8417 24.547C31.8859 24.3548 31.8861 24.1551 31.8423 23.9628C31.7985 23.7705 31.7119 23.5906 31.5889 23.4365V23.4365C31.4624 23.2767 31.3739 23.0902 31.3301 22.8912C31.2864 22.6921 31.2884 22.4857 31.3361 22.2876C31.3791 22.0946 31.3782 21.8945 31.3336 21.702C31.2889 21.5094 31.2017 21.3293 31.0782 21.175C30.9547 21.0206 30.7982 20.8959 30.6201 20.8101C30.442 20.7243 30.247 20.6795 30.0493 20.6791C29.8507 20.6814 29.6541 20.638 29.4749 20.5524C29.2956 20.4667 29.1384 20.341 29.0153 20.1851V20.1851C28.9042 20.0223 28.7578 19.8866 28.587 19.7883C28.4162 19.6899 28.2254 19.6314 28.0288 19.617C27.8322 19.6026 27.6349 19.6328 27.4517 19.7053C27.2684 19.7778 27.1038 19.8908 26.9702 20.0357V20.0357Z" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M20.93 28.0774H12.3706" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M17.8467 32.6384H21.0522" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M12.1339 51.2676C17.1784 51.2676 21.2678 47.1783 21.2678 42.1338C21.2678 37.0893 17.1784 32.9999 12.1339 32.9999C7.08938 32.9999 3 37.0893 3 42.1338C3 47.1783 7.08938 51.2676 12.1339 51.2676Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M8.00002 42L12 42L16 42" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M12 38L12 42L12 46" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                    </svg>
+                    <span style="margin-left: 15px; font-weight: 500; font-size: 24px">
+                        Standard Plus                    </span>
+                    </div>
+                    <img src="{%static 'front/images/arrow_right.png' %}" class="arrow_right" alt="no">
+                </button>
+                <button class="tablinks" onclick="openTab(event, 'tab4')">
+                    <div style="display: flex; align-items: center">
+                    <svg width="52" height="52" viewbox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48.2046 18.6023C48.2046 15.912 47.4068 13.2821 45.9122 11.0453C44.4175 8.80838 42.2931 7.06494 39.8076 6.03542C37.3222 5.00589 34.5872 4.73652 31.9486 5.26137C29.31 5.78622 26.8863 7.08171 24.984 8.98402C23.0817 10.8863 21.7862 13.31 21.2614 15.9486C20.7365 18.5872 21.0059 21.3222 22.0354 23.8076C23.0649 26.2931 24.8084 28.4175 27.0453 29.9122C29.2821 31.4068 31.912 32.2046 34.6023 32.2046C38.2098 32.2046 41.6696 30.7715 44.2205 28.2205C46.7715 25.6696 48.2046 22.2098 48.2046 18.6023Z" fill="#A9DAF0"></path>
+                        <path d="M21 46.7012C30.3888 46.7012 38 39.09 38 29.7012C38 20.3123 30.3888 12.7012 21 12.7012C11.6112 12.7012 4 20.3123 4 29.7012C4 39.09 11.6112 46.7012 21 46.7012Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M27.5996 36.0228C27.3166 36.3232 27.0124 36.6029 26.6893 36.8598C25.3022 37.9543 23.6216 38.613 21.8602 38.7526C20.0987 38.8921 18.3354 38.5063 16.7932 37.6439C15.251 36.7815 13.999 35.4812 13.1957 33.9074C12.3923 32.3336 12.0736 30.557 12.2798 28.8021C12.486 27.0472 13.2079 25.3928 14.3542 24.0481C15.5004 22.7034 17.0197 21.7287 18.7198 21.2472C20.4199 20.7658 22.2246 20.7992 23.9057 21.3433C25.5869 21.8874 27.069 22.9176 28.1647 24.3039" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M21.1484 38.7236V42.3439" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M21.1484 20.883V17.2627" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                    </svg>
+                    <span style="margin-left: 15px; font-weight: 500; font-size: 24px">
+                        Cent                    </span>
+                    </div>
+                    <img src="{%static 'front/images/arrow_right.png' %}" class="arrow_right" alt="no">
+                </button>
+                <button class="tablinks" onclick="openTab(event, 'tab5')">
+                    <div style="display: flex; align-items: center">
+                    <svg width="52" height="52" viewbox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 18C48 15.4288 47.2376 12.9154 45.8091 10.7776C44.3807 8.63975 42.3503 6.97351 39.9749 5.98957C37.5995 5.00563 34.9856 4.74819 32.4638 5.2498C29.9421 5.75141 27.6257 6.98954 25.8076 8.80762C23.9895 10.6257 22.7514 12.9421 22.2498 15.4638C21.7482 17.9856 22.0056 20.5995 22.9896 22.9749C23.9735 25.3503 25.6398 27.3807 27.7776 28.8091C29.9154 30.2376 32.4288 31 35 31C38.4478 31 41.7544 29.6304 44.1924 27.1924C46.6304 24.7544 48 21.4478 48 18Z" fill="#A9DAF0"></path>
+                        <path d="M22 46.3594C31.3888 46.3594 39 38.7482 39 29.3594C39 19.9705 31.3888 12.3594 22 12.3594C12.6112 12.3594 5 19.9705 5 29.3594C5 38.7482 12.6112 46.3594 22 46.3594Z" fill="white" stroke="#4D4E55" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M30.6328 32.0156C29.9653 34.1928 28.4991 36.037 26.5284 37.178C24.5577 38.3191 22.2283 38.6725 20.0078 38.1675" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M20.0078 20.5406C20.6607 20.3994 21.3267 20.3282 21.9947 20.3281C23.9039 20.3273 25.7642 20.9314 27.3086 22.0539C28.8529 23.1764 30.0018 24.7594 30.5903 26.5756" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M15.2829 35.4061C13.7777 33.7481 12.9438 31.5891 12.9438 29.3498C12.9438 27.1106 13.7777 24.9515 15.2829 23.2936" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M30.8304 32.0582C32.3561 32.0582 33.5929 30.8214 33.5929 29.2957C33.5929 27.77 32.3561 26.5332 30.8304 26.5332C29.3047 26.5332 28.0679 27.77 28.0679 29.2957C28.0679 30.8214 29.3047 32.0582 30.8304 32.0582Z" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M17.4578 24.3445C18.9835 24.3445 20.2203 23.1076 20.2203 21.582C20.2203 20.0563 18.9835 18.8195 17.4578 18.8195C15.9321 18.8195 14.6953 20.0563 14.6953 21.582C14.6953 23.1076 15.9321 24.3445 17.4578 24.3445Z" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        <path d="M17.4578 39.7735C18.9835 39.7735 20.2203 38.5367 20.2203 37.011C20.2203 35.4853 18.9835 34.2485 17.4578 34.2485C15.9321 34.2485 14.6953 35.4853 14.6953 37.011C14.6953 38.5367 15.9321 39.7735 17.4578 39.7735Z" stroke="#4BA4DB" stroke-width="1.5" stroke-miterlimit="10"></path>
+                    </svg>
+                    <span style="margin-left: 15px; font-weight: 500; font-size: 24px">
+                        Shares                    </span>
+                    </div>
+                    <img src="{%static 'front/images/arrow_right.png' %}" class="arrow_right" alt="no">
+                </button>
+            </div>
+            <div class="tabcontent_container">
+                <div id="tab1" class="tabcontent">
+                    <h1 class="tabcontent_title">Exclusive Account</h1>
+                    <p class="tabcontent_text">Minimum deposite <span>:</span>$2000</p>
+                    <p class="tabcontent_text">Spread From  <span>:</span> 0 pip</p>
+                    <p class="tabcontent_text">Maximum leverage<span>:</span>
+                        Up to 1:2000 (dynamic)'</p>
+                    <p class="tabcontent_text">Stop Out Level<span>:</span>50%</p>
+                    <p class="tabcontent_text">Hedge Margin<span>:</span>0%</p>
+                    <p class="tabcontent_text">Swap Free Option<span>:</span>
+                        Available</p>
+                    <p class="tabcontent_text">Base Currency<span>:</span>$, €, £ ,¥ </p>
+
+                    <div class="tabcontent_footer_container">
+                        <div style="width: auto">
+                            <div class="tabcontent_line"></div>
+                            <div class="tabcontent_footer">
+                                (1) Please note that margin requirements may vary between symbols and servers. For further information please refer to the Leverage and margin requirements page.                            </div>
+                        </div>
+                        <div class="tabcontent_footer_btns">
+                            <div class="tabcontent_button_top">
+                                <a href="{% url 'Register' %}" style="color: white">
+                                    <span>Read more → </span>
+                                </a>
+                            </div>
+                            <div class="tabcontent_button_bottom">
+                                <a href="{% url 'Register' %}" style="color: #4ba4db">
+                                    <span>Accounts Overview</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab2" class="tabcontent">
+                    <h1 class="tabcontent_title">Standard Account</h1>
+                    <p class="tabcontent_text">Minimum deposit<span>:</span>$500</p>
+                    <p class="tabcontent_text">Spread From<span>:</span>1.6 pip</p>
+                    <p class="tabcontent_text">Maximum leverage<span>:</span>
+                        Up to 1:2000 (dynamic)'</p>
+                    <p class="tabcontent_text">Stop Out Level<span>:</span>20%</p>
+                    <p class="tabcontent_text">Hedge Margin<span>:</span>0%</p>
+                    <p class="tabcontent_text">Swap Free Option<span>:</span>
+                        Available</p>
+                    <p class="tabcontent_text">Base Currency<span>:</span>$, €, £ ,¥</p>
+
+                    <div class="tabcontent_footer_container">
+                        <div style="width: auto">
+                            <div class="tabcontent_line"></div>
+                            <div class="tabcontent_footer">
+                                (1) Please note that margin requirements may vary between symbols and servers. For further information please refer to the Leverage and margin requirements page.                            </div>
+                        </div>
+                        <div class="tabcontent_footer_btns">
+                            <div class="tabcontent_button_top">
+                                <a href="{% url 'Register' %}" style="color: white">
+                                    <span>Read more →</span>
+                                </a>
+                            </div>
+                            <div class="tabcontent_button_bottom">
+                                <a href="{% url 'Register' %}" style="color: #4ba4db">
+                                    <span>Accounts Overview</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="tab3" class="tabcontent">
+                    <h1 class="tabcontent_title">Standard Plus Account</h1>
+                    <p class="tabcontent_text">Minimum deposit<span>:</span>$1000</p>
+                    <p class="tabcontent_text">Spread From<span>:</span>0.8 pip</p>
+                    <p class="tabcontent_text">Maximum leverage <span>:</span>
+                        Up to 1:20000 (dynamic)'</p>
+                    <p class="tabcontent_text">Stop Out Level<span>:</span>50%</p>
+                    <p class="tabcontent_text">Hedge Margin<span>:</span>0%</p>
+                    <p class="tabcontent_text">Swap Free Option<span>:</span>  Available</p>
+                    <p class="tabcontent_text">Base Currency<span>:</span>$, €, £ ,¥</p>
+
+                    <div class="tabcontent_footer_container">
+                        <div style="width: auto">
+                            <div class="tabcontent_line"></div>
+                            <div class="tabcontent_footer">
+                                (1) Please note that margin requirements may vary between symbols and servers. For further information please refer to the Leverage and margin requirements page.                            </div>
+                        </div>
+                        <div class="tabcontent_footer_btns">
+                            <div class="tabcontent_button_top">
+                                <a href="{% url 'Register' %}" style="color: white">
+                                    <span>Read more →</span>
+                                </a>
+                            </div>
+                            <div class="tabcontent_button_bottom">
+                                <a href="{% url 'Register' %}" style="color: #4ba4db">
+                                    <span>Accounts Overview</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab4" class="tabcontent">
+                    <h1 class="tabcontent_title">Cent Account</h1>
+                    <p class="tabcontent_text">Minimum deposit<span>:</span>$200</p>
+                    <p class="tabcontent_text">Spread From<span>:</span>1.6 pip</p>
+                    <p class="tabcontent_text">Maximum leverage<span>:</span>  Up to 1:500 (Fixed)'</p>
+                    <p class="tabcontent_text">Stop Out Level<span>:</span>20%</p>
+                    <p class="tabcontent_text">Hedge Margin<span>:</span>0%</p>
+                    <p class="tabcontent_text">Swap Free Option <span>:</span>
+                        Available</p>
+                    <p class="tabcontent_text">Base Currency<span>:</span>$c €c £p ¥c (Cents) </p>
+
+                    <div class="tabcontent_footer_container">
+                        <div style="width: auto">
+                            <div class="tabcontent_line"></div>
+                            <div class="tabcontent_footer">
+                                (1) Please note that margin requirements may vary between symbols and servers. For further information please refer to the Leverage and margin requirements page.                            </div>
+                        </div>
+                        <div class="tabcontent_footer_btns">
+                            <div class="tabcontent_button_top">
+                                <a href="{% url 'Register' %}" style="color: white">
+                                    <span>Read more →</span>
+                                </a>
+                            </div>
+                            <div class="tabcontent_button_bottom">
+                                <a href="{% url 'Register' %}" style="color: #4ba4db">
+                                    <span>Accounts Overview</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="tab5" class="tabcontent">
+                    <h1 class="tabcontent_title">Shares Account</h1>
+                    <p class="tabcontent_text">Minimum Deposit<span>:</span>$5000</p>
+                    <p class="tabcontent_text">Spread From<span>:</span>
+                        Raw Spread</p>
+                    <p class="tabcontent_text">Maximum Leverage<span>:</span>
+                        Up to 1:1'</p>
+                    <p class="tabcontent_text">Stop Out Level<span>:</span>
+                        No stop out</p>
+                    <p class="tabcontent_text">Hedge Margin<span>:</span>100%</p>
+                    <p class="tabcontent_text">Swap Free Option<span>:</span>
+                        Not Available</p>
+                    <p class="tabcontent_text">Base Currency<span>:</span>$</p>
+
+                    <div class="tabcontent_footer_container">
+                        <div style="width: auto">
+                            <div class="tabcontent_line"></div>
+                            <div class="tabcontent_footer">
+                                (1) Please note that margin requirements may vary between symbols and servers. For further information please refer to the Leverage and margin requirements page.                            </div>
+                        </div>
+                        <div class="tabcontent_footer_btns">
+                            <div class="tabcontent_button_top">
+                                <a href="{% url 'Register' %}" style="color: white">
+                                    <span>Read more →</span>
+                                </a>
+                            </div>
+                            <div class="tabcontent_button_bottom">
+                                <a href="{% url 'Register' %}" style="color: #4ba4db">
+                                    <span>Accounts Overview</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Style the tab */
+    .account_tabs {
+        position: relative;
+        background-color: #e8e9eb;
+        max-width: 100%;
+        height: 900px;
+        z-index: 8;
+    }
+    .accounts_block {
+        margin-left: 150px;
+        margin-top: 40px;
+    }
+    .accounts_title {
+        font-size: 54px;
+        padding-top: 50px;
+        padding-left: 175px;
+        color: black;
+        font-weight: 600;
+    }
+    .accounts_subtitle {
+        font-size: 24px;
+        font-weight: 400;
+        margin-top: 30px;
+        margin-bottom: 50px;
+        padding-left: 175px;
+        color: #6a6d73;
+    }
+    .tab {
+        float: left;
+        width: 30%;
+        height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+
+    }
+    .tab button {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        color: black;
+        padding: 25px 15px;
+        width: 100%;
+        border: none;
+        outline: none;
+        text-align: left;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 20px;
+        font-weight: bold;
+        border-left: 2px solid black;
+        box-shadow: 2px 2px 4px grey;
+        position: relative;
+    }
+    .arrow_right {
+        height: 45px;
+        margin-left: 10px;
+    }
+    .tab button:hover {
+        background-color: #f8f8f8;
+    }
+    .tab button.active {
+        background-color: #4ba4db;
+        border-left: none;
+        color: white;
+    }
+    .tabcontent {
+        color: #0b0b0b;
+        padding: 35px 50px 0 190px;
+        margin-left: 300px;
+        background: #f8f8f8;
+        border: 1px solid #f8f8f8;
+        width: 950px;
+        border-left: none;
+        height: 636px;
+        font-size: 20px;
+    }
+    .tabcontent_title {
+        font-size: 36px;
+        font-weight: 500;
+        margin-bottom: 25px;
+    }
+    .tabcontent_text {
+        font-size: 18px;
+        line-height: 50px;
+        color: #5a5c61;
+        display: grid;
+        grid-template-columns: 200px 70px 250px;
+    }
+    .tabcontent_line {
+        margin-top: 30px;
+        width: 480px;
+        height: 1px;
+        background-color: #b5b6ba;
+    }
+    .tabcontent_footer {
+        margin-top: 20px;
+        line-height: 25px;
+        color: grey;
+        font-size: 16px;
+        width: 450px;
+    }
+
+    .tabcontent_button_top {
+        border-radius: 5px;
+        cursor: pointer;
+        display: inline-block;
+        overflow: hidden;
+        width: 220px;
+        height: 50px;
+        background-color: #4ba4db;
+        color: white;
+        font-size: 16px;
+        line-height: 50px;
+        text-align: center;
+    }
+    .tabcontent_button_bottom {
+        margin-top: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 220px;
+        height: 50px;
+        display: inline-block;
+        overflow: hidden;
+        background-color: white;
+        border: solid 1px #4ba4db;
+        color: white;
+        font-size: 16px;
+        line-height: 50px;
+        text-align: center;
+    }
+    .tabcontent_footer_container {
+        display: flex;
+        justify-content: space-between;
+    }
+    .tabcontent_footer_btns {
+        width: 260px;
+        padding-left: 20px;
+    }
+    .accounts_tabs_container {
+        margin: 0 auto;
+        width: 80%
+    }
+    @media(min-width: 2100px) {
+        .accounts_tabs_container {
+            display: flex;
+            justify-content: center;
+        }
+        .accounts_title, .accounts_subtitle{
+            padding-left: 10px;
+            text-align: center;
+        }
+        .tabcontent {
+            padding: 38px 50px 0 160px;
+            margin-left: -80px;
+        }
+        .tab {
+            width: 20%;
+        }
+    }
+    @media(max-width: 1560px) {
+        .tabcontent {
+            width: 800px;
+            height: auto;
+            padding-bottom: 20px;
+        }
+       .tabcontent_footer_container {
+           flex-direction: column;
+       }
+        .tabcontent_footer_btns {
+            margin-top: 10px;
+            width: 400px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding-left: 0;
+        }
+        .tabcontent_button_bottom {
+            margin-left: 10px;
+            margin-top: 0;
+        }
+    }
+
+    @media(max-width: 1400px) {
+        .tabcontent {
+            margin-left: 220px;
+            width: 600px;
+            height: auto;
+            padding-bottom: 20px;
+            padding-left: 90px;
+        }
+        .tab button {
+            margin-top: 25px;
+            padding: 15px 20px;
+        }
+        .main_bg_black {
+            padding-right: 30px;
+        }
+    }
+
+    @media(max-width: 1200px) {
+        .accounts_block {
+            margin-left: 15px;
+        }
+        .partner-image-current {
+            height: 400px;
+            margin-top: 85px;
+        }
+    }
+
+    @media(max-width: 992px) {
+        .account_tabs {
+            padding: 10px;
+            height: auto;
+            width: auto;
+        }
+        .main_bg_black {
+           padding-right: 0;
+        }
+        .tabcontent {
+            width: auto;
+            margin: 20px 20px;
+        }
+        .tab {
+            height: auto;
+            width: auto;
+            padding: 0 20px;
+        }
+        .accounts_subtitle,  .accounts_title{
+            padding-left: 20px;
+        }
+        .tab button {
+            margin-top: 10px;
+            padding: 8px 30px;
+        }
+        .accounts_tabs_container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .arrow_right {
+            rotate: 33rad;
+        }
+    }
+
+    @media(max-width: 768px) {
+        .tabcontent_line,.tabcontent_footer  {
+            width: auto;
+        }
+        .tabcontent {
+            padding: 35px;
+            margin: 15px 16px;
+        }
+        .accounts_title {
+            font-size: 38px;
+        }
+    }
+
+    @media(max-width: 576px) {
+        .tabcontent_text {
+            grid-template-columns: 120px 30px 130px;
+        }
+        .tabcontent_title {
+            font-size: 32px;
+        }
+        .tabcontent_footer_btns {
+            max-width: 100%;
+            flex-direction: column;
+        }
+        .tabcontent_button_bottom {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+        .accounts_subtitle {
+            font-size: 20px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        .tab button {
+            margin-top: 10px;
+            padding: 4px 20px;
+        }
+        .tabcontent_text {
+            line-height: 40px;
+        }
+    }
+</style>
+
+<script>
+    function openTab(evt, cityName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(cityName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+    // Get the element with id="defaultOpen" and click on it
+    document.getElementById("defaultOpen").click();
+</script>
+    <section class="container_partner">
+  <div class="Advantages_advantages__HrDXV">
+      <div class="partner-main-container">
+          <div class="partner-left-content">
+              <div class="partner_big_brick">
+                  <div class="partner_big_brick--number">
+                      <svg width="100" height="100" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <defs>
+                              <lineargradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#9f9fa1;stop-opacity:1"></stop>
+                                  <stop offset="100%" style="stop-color:#333333;stop-opacity:1"></stop>
+                              </lineargradient>
+                          </defs>
+                          <text x="0" y="80" font-family="Arial" font-size="100" font-weight="bold" fill="url(#grad)">1</text>
+                      </svg>
+                  </div>
+                  <div class="partner_big_brick--image">
+                        <svg width="57" height="56" viewbox="0 0 57 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M57.0009 18.7837C57.0009 15.2073 55.9404 11.7112 53.9535 8.73758C51.9666 5.76393 49.1425 3.44625 45.8383 2.07763C42.5342 0.709007 38.8984 0.350913 35.3907 1.04863C31.8831 1.74635 28.6611 3.46854 26.1322 5.99742C23.6033 8.52631 21.8811 11.7483 21.1834 15.256C20.4857 18.7636 20.8438 22.3994 22.2124 25.7036C23.581 29.0077 25.8987 31.8318 28.8723 33.8187C31.846 35.8057 35.3421 36.8662 38.9184 36.8662C43.7142 36.8662 48.3136 34.9611 51.7047 31.5699C55.0958 28.1788 57.0009 23.5795 57.0009 18.7837Z" fill="#545456"></path>
+                            <path d="M3.87929 33.6673H1.80676C1.59279 33.6673 1.38759 33.5823 1.23629 33.431C1.085 33.2797 1 33.0745 1 32.8605V29.7726C1 29.5586 1.085 29.3534 1.23629 29.2021C1.38759 29.0508 1.59279 28.9658 1.80676 28.9658H3.87929" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M16.7748 39.2312V51.3465C16.7749 52.3428 16.382 53.2988 15.6815 54.0071C14.9809 54.7155 14.0293 55.1189 13.0331 55.1299V55.1299C12.1802 55.1404 11.3487 54.8634 10.6724 54.3436C9.99617 53.8238 9.51461 53.0914 9.30534 52.2646L5.95312 38.7861" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M6.48048 23.665H19.3051V38.9656H6.48048C5.78325 38.9656 5.11457 38.6886 4.62155 38.1956C4.12854 37.7026 3.85156 37.0339 3.85156 36.3367V26.2939C3.85156 25.5967 4.12854 24.928 4.62155 24.435C5.11457 23.942 5.78325 23.665 6.48048 23.665V23.665Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M40.7949 24.124C42.492 24.3743 44.0425 25.2264 45.1635 26.5249C46.2846 27.8234 46.9014 29.4816 46.9014 31.1971C46.9014 32.9125 46.2846 34.5708 45.1635 35.8692C44.0425 37.1677 42.492 38.0198 40.7949 38.2701" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M50.1152 30.7607H54.7332" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M48.7793 25.5719L53.0217 23.7775" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M48.7793 35.5869L53.0217 37.3813" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                            <path d="M19.3477 39.0504L39.5722 47.9943C39.7148 48.0571 39.8709 48.0832 40.0261 48.0701C40.1814 48.057 40.3309 48.0052 40.461 47.9194C40.591 47.8336 40.6975 47.7166 40.7707 47.579C40.8438 47.4414 40.8813 47.2877 40.8797 47.1319V15.571C40.8779 15.4165 40.8381 15.2648 40.764 15.1291C40.6899 14.9935 40.5838 14.8781 40.4547 14.793C40.3257 14.7079 40.1778 14.6557 40.024 14.641C39.8701 14.6263 39.715 14.6495 39.5722 14.7086L19.3477 23.5969V39.0504Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                        </svg>
+                    </div>
+                  <p class="partner_big_brick--title">
+                      Promote                  </p>
+                  <p class="partner_big_brick--subtitle">
+                      Spread the word about META-UPHOLD and inspire them to trade with us.                  </p>
+              </div>
+              <div class="partner_big_brick ">
+                  <div class="partner_big_brick--number">
+                      <svg width="100" height="100" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <defs>
+                              <lineargradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#9f9fa1;stop-opacity:1"></stop>
+                                  <stop offset="100%" style="stop-color:#333333;stop-opacity:1"></stop>
+                              </lineargradient>
+                          </defs>
+                          <text x="0" y="80" font-family="Arial" font-size="100" font-weight="bold" fill="url(#grad)">2</text>
+                      </svg>
+                  </div>
+                  <div class="partner_big_brick--image">
+                      <svg width="58" height="55" viewbox="0 0 58 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M56.2 18.1073C56.2017 13.9194 54.7511 9.86045 52.0954 6.62224C49.4397 3.38403 45.7432 1.16694 41.636 0.348785C37.5288 -0.469366 33.2649 0.162059 29.5711 2.13545C25.8773 4.10885 22.982 7.30209 21.3788 11.171C19.7756 15.0399 19.5636 19.345 20.7789 23.3527C21.9943 27.3604 24.5618 30.8227 28.0439 33.1494C31.526 35.4762 35.7072 36.5235 39.8749 36.1128C44.0426 35.7021 47.939 33.8589 50.9 30.8973C52.5839 29.2208 53.9192 27.2274 54.8288 25.0322C55.7385 22.8371 56.2045 20.4835 56.2 18.1073Z" fill="#545456"></path>
+                          <path d="M37.9529 47.4971C34.8226 50.6389 30.8022 52.7426 26.4364 53.523C22.0706 54.3035 17.5704 53.7231 13.5455 51.8604C9.52065 49.9977 6.16562 46.9428 3.93498 43.1096C1.70435 39.2764 0.705955 34.8501 1.07505 30.4305C1.44415 26.0108 3.1629 21.8115 5.99845 18.4013C8.834 14.9912 12.6493 12.5351 16.9274 11.3659C21.2055 10.1966 25.7396 10.3707 29.9155 11.8645C34.0914 13.3583 37.7071 16.0996 40.2729 19.7171" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M16.2726 38.5572C16.2726 39.8514 16.7867 41.0927 17.7019 42.0078C18.6171 42.923 19.8583 43.4372 21.1526 43.4372H25.0426C25.6843 43.4385 26.3199 43.3132 26.9132 43.0686C27.5064 42.8239 28.0455 42.4647 28.4997 42.0114C28.9539 41.5581 29.3143 41.0197 29.5602 40.427C29.806 39.8342 29.9326 39.1989 29.9326 38.5572V37.2672C29.9326 36.6255 29.806 35.9901 29.5602 35.3974C29.3143 34.8046 28.9539 34.2662 28.4997 33.8129C28.0455 33.3597 27.5064 33.0004 26.9132 32.7558C26.3199 32.5111 25.6843 32.3858 25.0426 32.3872H20.2726C19.6314 32.3885 18.9962 32.2632 18.4035 32.0184C17.8109 31.7736 17.2724 31.4142 16.819 30.9608C16.3656 30.5074 16.0061 29.9689 15.7614 29.3762C15.5166 28.7836 15.3913 28.1484 15.3926 27.5072V26.2072C15.3913 25.5659 15.5166 24.9308 15.7614 24.3381C16.0061 23.7454 16.3656 23.207 16.819 22.7535C17.2724 22.3001 17.8109 21.9407 18.4035 21.6959C18.9962 21.4512 19.6314 21.3258 20.2726 21.3272H24.1626C24.8038 21.3258 25.439 21.4512 26.0316 21.6959C26.6243 21.9407 27.1628 22.3001 27.6162 22.7535C28.0696 23.207 28.429 23.7454 28.6738 24.3381C28.9186 24.9308 29.0439 25.5659 29.0426 26.2072" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M22.6523 43.7871V47.7471" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M22.6523 32.4678V41.1078" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M22.6523 16.6875V30.0675" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M37.6419 52.227L40.2919 28.647H33.9219L45.0919 13.417L56.2619 28.647H49.8919L52.5419 52.227H37.6419Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                      </svg>
+                  </div>
+                  <p class="partner_big_brick--title">
+                      Earn                  </p>
+                  <p class="partner_big_brick--subtitle">
+                      Grow your earnings as a partner with META-UPHOLD’ rapid payout system.                  </p>
+              </div>
+              <div class="partner_big_brick ">
+                  <div class="partner_big_brick--number">
+                      <svg width="100" height="100" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <defs>
+                              <lineargradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                  <stop offset="0%" style="stop-color:#9f9fa1;stop-opacity:1"></stop>
+                                  <stop offset="100%" style="stop-color:#333333;stop-opacity:1"></stop>
+                              </lineargradient>
+                          </defs>
+                          <text x="0" y="80" font-family="Arial" font-size="100" font-weight="bold" fill="url(#grad)">3</text>
+                      </svg>
+                  </div>
+                  <div class="partner_big_brick--image">
+                      <svg width="55" height="56" viewbox="0 0 55 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M54.4998 18.049C54.4926 13.8659 53.0352 9.81467 50.3758 6.58573C47.7164 3.35679 44.0196 1.14991 39.9154 0.341158C35.8112 -0.467597 31.5536 0.171817 27.868 2.15044C24.1824 4.12907 21.2969 7.32446 19.7033 11.1921C18.1097 15.0598 17.9065 19.3604 19.1283 23.3611C20.3502 27.3618 22.9215 30.815 26.4041 33.1323C29.8867 35.4496 34.0651 36.4876 38.2273 36.0695C42.3894 35.6513 46.2778 33.8028 49.2298 30.839C52.6161 27.4436 54.5184 22.8443 54.5198 18.049H54.4998Z" fill="#545456"></path>
+                          <path d="M10.709 36.9957L21.4613 25.8732L28.6169 33.5792L44.0005 17.5693" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M44.0005 24.1834V17.5403H37.3574" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M39.2643 26.661C39.901 28.6224 40.2214 30.6726 40.2134 32.7347C40.2089 37.4225 38.525 41.9535 35.4669 45.5065C32.4089 49.0594 28.179 51.3991 23.5442 52.1015C18.9093 52.8038 14.1762 51.8223 10.2028 49.3348C6.22941 46.8473 3.27876 43.0185 1.88572 38.5425C0.492672 34.0665 0.749433 29.2395 2.60946 24.9365C4.46948 20.6335 7.80965 17.1394 12.0245 15.0875C16.2393 13.0355 21.0499 12.5617 25.5841 13.7517C30.1183 14.9417 34.0761 17.717 36.74 21.5743" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                          <path d="M34.4727 46.5996L43.0043 55.1313" stroke="white" stroke-width="1.5" stroke-miterlimit="10"></path>
+                      </svg>
+                  </div>
+                  <p class="partner_big_brick--title">
+                      Track                  </p>
+                  <p class="partner_big_brick--subtitle">
+                      Easily manage your earnings and performance as a partner with our comprehensive dashboard.                  </p>
+              </div>
+          </div>
+
+          <div class="partner-right-content">
+              <div class="partner-titles">
+                  <h2 class="partner-main-title">Partner with META-UPHOLD</h2>
+                  <h3 class="partner-main-subtitle">Enrol for a world class partnership program and unlock a whole new world of opportunities to grow your business.</h3>
+                  <p class="partner-main-subtitle">Our program provides training and mentorship from experienced traders, access to advanced trading tools and technologies, and the opportunity to build a lucrative career as a partner.</p>
+              </div>
+
+              <div class="partner-li-items">
+                  <h3 class="fast-li-title">Fast & flexible payment</h3>
+                  <p class="fast-li-item">○ Realtime tracking & reporting</p>
+                  <p class="fast-li-item">○ Multi-tier commission structure</p>
+                  <p class="fast-li-item">○ Dedicated account manager</p>
+              </div>
+
+              <div class="partner-button-blue">
+                  <a href="{% url 'Register' %}">
+                      <span class="partner-button-blue--text">Become a Partner →</span>
+                  </a>
+              </div>
+
+              <div class="partner-btn-dark-container">
+                  <div class="partner-btn-dark">
+                      <svg width="45" height="50" viewbox="0 0 45 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M22.0605 20.5529C22.0711 21.2833 22.3686 21.9802 22.8888 22.4929C23.409 23.0056 24.1101 23.293 24.8405 23.2929H27.0605C27.797 23.2903 28.5026 22.9966 29.0234 22.4758C29.5442 21.955 29.8379 21.2494 29.8405 20.5129V19.7729C29.8405 19.0356 29.5477 18.3285 29.0263 17.8072C28.505 17.2858 27.7978 16.993 27.0605 16.993H24.3405C23.6169 16.9933 22.9217 16.7114 22.4025 16.2072C21.8834 15.703 21.5814 15.0163 21.5605 14.2929V13.5529C21.5605 12.8156 21.8534 12.1085 22.3748 11.5872C22.8961 11.0658 23.6032 10.7729 24.3405 10.7729H26.5505C27.2878 10.7729 27.995 11.0658 28.5163 11.5872C29.0377 12.1085 29.3305 12.8156 29.3305 13.5529" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M25.7012 23.5332V25.7832" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M25.7012 17.083V22.003" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M25.7012 8.09277V15.7128" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M14.0215 43.0531L14.9715 42.1531C15.2071 41.9237 15.5226 41.7947 15.8515 41.7931H28.2715C29.0171 41.7884 29.7327 41.4986 30.2715 40.9831L42.6715 28.9831C42.9348 28.7287 43.1428 28.4226 43.2824 28.084C43.4219 27.7455 43.4901 27.3818 43.4826 27.0157C43.4751 26.6496 43.392 26.2889 43.2387 25.9564C43.0854 25.6239 42.865 25.3266 42.5915 25.0831V25.0831C42.0944 24.6387 41.4485 24.3972 40.7817 24.4065C40.115 24.4158 39.4761 24.6751 38.9915 25.1331L31.8515 31.8931" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M7.06055 37.1132L13.6905 30.7032C13.9287 30.4716 14.2104 30.2896 14.5194 30.1678C14.8284 30.0459 15.1585 29.9865 15.4905 29.9932L26.4905 30.1732C27.1671 30.1836 27.8126 30.4583 28.2892 30.9386C28.7657 31.4189 29.0354 32.0666 29.0405 32.7432V32.7432C29.0445 33.0871 28.9802 33.4285 28.8513 33.7474C28.7224 34.0663 28.5315 34.3565 28.2897 34.6011C28.0479 34.8457 27.7599 35.0399 27.4425 35.1724C27.1251 35.305 26.7845 35.3732 26.4405 35.3732H17.6805" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M15.22 45.2931L5.76 36.1531C5.57687 35.99 5.34021 35.8999 5.095 35.8999C4.84979 35.8999 4.61313 35.99 4.43 36.1531L1 39.4531L10.75 48.5931C10.9343 48.7617 11.1751 48.8552 11.425 48.8552C11.6749 48.8552 11.9157 48.7617 12.1 48.5931L15.22 45.2931Z" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                          <path d="M14.3803 28.2929C12.3349 26.2399 10.8855 23.6699 10.1868 20.8574C9.48812 18.0449 9.56644 15.0954 10.4134 12.324C11.2603 9.55249 12.8441 7.06308 14.9956 5.12156C17.1471 3.18003 19.7855 1.8593 22.6291 1.30039C25.4726 0.741475 28.4146 0.965371 31.1409 1.94817C33.8672 2.93096 36.2753 4.63575 38.1082 6.8805C39.9411 9.12525 41.1299 11.8257 41.5477 14.6934C41.9655 17.5611 41.5966 20.4885 40.4803 23.1629" stroke="#4BA4DB" stroke-width="1.19" stroke-miterlimit="10"></path>
+                      </svg>
+                  </div>
+                  <div class="partner-btn-dark">
+                      <div class="partner-btn-dark-text">
+                          <p>Earn up to</p>
+                          <p style="color: #4ba4db">$15 Rebate per lot</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="partner-image-main" style="margin-top: -530px; margin-left: 230px;">
+                  <img class="partner-image-current" src="{%static 'front/images/home-partner-with-exclusive.png' %}" alt="none">
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const partner_container = document.querySelector('.partner-left-content');
+        const partner_image = document.querySelector('.partner-image-main');
+        let lastScrollTop = 0;
+        document.addEventListener('scroll', function() {
+            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            if (window.innerWidth >= 992) {
+                if (scrollTop > lastScrollTop) {
+                    partner_container.style.transition = 'margin-top 1.8s ease';
+                    partner_image.style.transition = 'margin-top 2s ease';
+                    partner_container.style.marginTop = '-150px';
+                    partner_image.style.marginTop = '-490px';
+                } else {
+                    partner_container.style.transition = 'margin-top 1.8s ease';
+                    partner_image.style.transition = 'margin-top 2s ease';
+                    partner_container.style.marginTop = '0';
+                    partner_image.style.marginTop = '-540px';
+                }
+            } else {
+                partner_container.style.transition = 'none';
+                partner_image.style.transition = 'none';
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+    });
+
+</script>
+
+<style>
+    .partner-main-container {
+        position: relative;
+        height: 1000px;
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-content: space-between;
+    }
+    .partner-left-content {
+        margin-top: -20px;
+        padding: 20px;
+        width: 390px;
+        transition: margin-top 1s ease;
+    }
+    .partner-right-content {
+        padding: 10px 50px 10px 50px;
+        width: 780px;
+    }
+    .partner-main-title {
+        font-size: 3.4rem;
+        margin-bottom: 1.2rem;
+        font-weight: 500;
+    }
+    .partner-main-subtitle {
+        margin-top: 15px;
+        font-size: 1.3rem;
+        font-weight: 300;
+        line-height: 30px;
+    }
+
+    .partner-li-items {
+        margin-top: 80px;
+    }
+    .fast-li-title {
+        font-size: 1.4rem;
+        font-weight: 400;
+    }
+    .fast-li-item {
+        margin-left: 10px;
+        margin-top: 20px;
+        font-size: 1.22rem;
+        font-weight: 300;
+    }
+    .partner-button-blue {
+        margin-top: 35px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: inline-block;
+        overflow: hidden;
+        width: 170px;
+        height: 50px;
+        background-color: #4ba4db;
+        font-size: 16px;
+        line-height: 50px;
+        text-align: center;
+    }
+    .partner-button-blue:hover {
+        background-color: #58a6d6;
+        margin-left: 2px;
+    }
+    .partner-button-blue--text {
+        color: white;
+        font-weight: 400;
+        font-size: 17px
+    }
+
+    .partner-btn-dark-container {
+        margin-left: -8px;
+        margin-top: 30px;
+        position: relative;
+        display: flex;
+        justify-content: flex-start;
+    }
+    .partner-btn-dark {
+        width: auto;
+        position: relative;
+        margin: 0 8px;
+        max-width: inherit;
+        min-height: 6.12rem;
+        align-items: center;
+        display: inline-flex;
+        min-width: 6.25rem;
+        justify-content: center;
+        border-radius: 9px;
+        background: linear-gradient(67.8deg, #30363D -1.1%, #485056 60.24%, #3C4248 98.27%);
+        padding: 10px 30px;
+        cursor: inherit;
+    }
+    .partner-btn-dark-text {
+        font-size: 25px;
+        line-height: 29px;
+    }
+
+    .partner_big_brick {
+        position: relative;
+        margin-top: 15px;
+        padding: 70px 32px;
+        background-color: #26292d;
+    }
+    .partner_big_brick--number {
+        position: absolute;
+        left: 290px;
+        top: 30px;
+    }
+    .partner_big_brick--title {
+        font-size: 2.62rem;
+        margin: 12px auto;
+        font-weight: 400;
+    }
+    .partner_big_brick--subtitle {
+        margin: 0;
+        color: #fff;
+        font-size: 1.12rem;
+        line-height: 150%;
+        opacity: .8;
+        font-weight: 300;
+    }
+
+    @media(max-width: 1200px) {
+        .main_bg_black {
+            padding-right: 0;
+        }
+        .container_partner {
+            margin: 70px 20px;
+        }
+        .partner-right-content {
+            padding: 10px 30px 10px 30px;
+            width: 550px;
+        }
+    }
+
+    @media(max-width: 992px) {
+        .partner-main-container {
+            flex-direction: column;
+            height: auto;
+        }
+        .partner-left-content {
+            width: 100%;
+            transition: none;
+        }
+        .partner-image-main {
+            transition: none;
+        }
+        .partner_big_brick--number {
+            left: 500px;
+        }
+        .partner-image-current {
+            margin-left: 50px;
+        }
+    }
+
+    @media(max-width: 768px) {
+        .partner_big_brick--number {
+            left: 450px;
+        }
+        .partner-image-current {
+            margin-left: -10px;
+        }
+    }
+
+    @media(max-width: 576px) {
+        .partner-main-container {
+            margin: 0 auto;
+        }
+        .partner_big_brick {
+            margin-top: 12px;
+            padding: 40px 22px;
+        }
+        .partner_big_brick--number {
+            left: 270px;
+        }
+        .partner-left-content {
+            padding: 0;
+            width: 350px;
+            margin: 0 auto;
+        }
+        .partner-main-title {
+            font-size: 2.8rem;
+        }
+        .partner-image-current {
+            margin-left: -40px;
+            margin-top: 30px;
+        }
+        .partner-right-content {
+            padding: 30px 15px 100px 15px;
+            width: 360px;
+        }
+    }
+</style>
+
+
+    <section class="container ex_markets_container">
+    <div class="Awards_awards__hSO0k">
+        <div class="swiper">
+            <div class="markets_swiper--title">Explore Markets</div>
+
+            <div class="swiper-wrapper">
+                <div class="swiper-slide 1">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                            <svg width="68" height="64" viewbox="0 0 68 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M41.9992 50.6C55.972 50.6 67.2992 39.2728 67.2992 25.3C67.2992 11.3272 55.972 0 41.9992 0C28.0264 0 16.6992 11.3272 16.6992 25.3C16.6992 39.2728 28.0264 50.6 41.9992 50.6Z" fill="#A9DAF0"></path>
+                                <path d="M46.9 62.4H3.1C2.5 62.4 2 61.9 2 61.3V24.6C2 24 2.5 23.5 3.1 23.5H46.9C47.5 23.5 48 24 48 24.6V61.3C48 61.9 47.5 62.4 46.9 62.4Z" fill="#F4FCFF" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M15.8004 57.9001H15.2004C15.1004 57.9001 14.9004 57.8 14.9004 57.6V38.6C14.9004 38.5 15.0004 38.3 15.2004 38.3H15.8004C15.9004 38.3 16.1004 38.4 16.1004 38.6V57.6C16.0004 57.8 15.9004 57.9001 15.8004 57.9001Z" fill="url(#paint0_linear_1_975)"></path>
+                                <path d="M15.8004 57.9001H15.2004C15.1004 57.9001 14.9004 57.8 14.9004 57.6V38.6C14.9004 38.5 15.0004 38.3 15.2004 38.3H15.8004C15.9004 38.3 16.1004 38.4 16.1004 38.6V57.6C16.0004 57.8 15.9004 57.9001 15.8004 57.9001Z" fill="#22222C"></path>
+                                <path d="M16.7 53.9H14.3C13.9 53.9 13.5 53.5 13.5 53.1V43.3C13.5 42.9 13.9 42.5 14.3 42.5H16.7C17.1 42.5 17.5 42.9 17.5 43.3V53.1C17.5 53.5 17.1 53.9 16.7 53.9Z" fill="url(#paint1_linear_1_975)"></path>
+                                <path d="M16.7 53.9H14.3C13.9 53.9 13.5 53.5 13.5 53.1V43.3C13.5 42.9 13.9 42.5 14.3 42.5H16.7C17.1 42.5 17.5 42.9 17.5 43.3V53.1C17.5 53.5 17.1 53.9 16.7 53.9Z" fill="#22222C"></path>
+                                <path d="M25.3004 53.2001H24.7004C24.6004 53.2001 24.4004 53.1001 24.4004 52.9001V33.9001C24.4004 33.8001 24.5004 33.6001 24.7004 33.6001H25.3004C25.4004 33.6001 25.6004 33.7001 25.6004 33.9001V52.9001C25.5004 53.1001 25.4004 53.2001 25.3004 53.2001Z" fill="url(#paint2_linear_1_975)"></path>
+                                <path d="M25.3004 53.2001H24.7004C24.6004 53.2001 24.4004 53.1001 24.4004 52.9001V33.9001C24.4004 33.8001 24.5004 33.6001 24.7004 33.6001H25.3004C25.4004 33.6001 25.6004 33.7001 25.6004 33.9001V52.9001C25.5004 53.1001 25.4004 53.2001 25.3004 53.2001Z" fill="#22222C"></path>
+                                <path d="M26.2 49.1002H23.8C23.4 49.1002 23 48.7002 23 48.3002V38.5002C23 38.1002 23.4 37.7002 23.8 37.7002H26.2C26.6 37.7002 27 38.1002 27 38.5002V48.3002C27 48.8002 26.6 49.1002 26.2 49.1002Z" fill="url(#paint3_linear_1_975)"></path>
+                                <path d="M26.2 49.1002H23.8C23.4 49.1002 23 48.7002 23 48.3002V38.5002C23 38.1002 23.4 37.7002 23.8 37.7002H26.2C26.6 37.7002 27 38.1002 27 38.5002V48.3002C27 48.8002 26.6 49.1002 26.2 49.1002Z" fill="#22222C"></path>
+                                <path d="M34.8004 57.2001H34.2004C34.1004 57.2001 33.9004 57.1001 33.9004 56.9001V37.9001C33.9004 37.8001 34.0004 37.6001 34.2004 37.6001H34.8004C34.9004 37.6001 35.1004 37.7001 35.1004 37.9001V56.9001C35.1004 57.1001 34.9004 57.2001 34.8004 57.2001Z" fill="url(#paint4_linear_1_975)"></path>
+                                <path d="M34.8004 57.2001H34.2004C34.1004 57.2001 33.9004 57.1001 33.9004 56.9001V37.9001C33.9004 37.8001 34.0004 37.6001 34.2004 37.6001H34.8004C34.9004 37.6001 35.1004 37.7001 35.1004 37.9001V56.9001C35.1004 57.1001 34.9004 57.2001 34.8004 57.2001Z" fill="#22222C"></path>
+                                <path d="M35.7 53.2001H33.3C32.9 53.2001 32.5 52.8001 32.5 52.4001V42.6C32.5 42.2 32.9 41.8 33.3 41.8H35.7C36.1 41.8 36.5 42.2 36.5 42.6V52.4001C36.5 52.8001 36.1 53.2001 35.7 53.2001Z" fill="url(#paint5_linear_1_975)"></path>
+                                <path d="M35.7 53.2001H33.3C32.9 53.2001 32.5 52.8001 32.5 52.4001V42.6C32.5 42.2 32.9 41.8 33.3 41.8H35.7C36.1 41.8 36.5 42.2 36.5 42.6V52.4001C36.5 52.8001 36.1 53.2001 35.7 53.2001Z" fill="#22222C"></path>
+                                <path d="M2 29.5H48" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <defs>
+                                    <lineargradient id="paint0_linear_1_975" x1="15.7104" y1="57.2123" x2="15.7104" y2="39.1597" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                    <lineargradient id="paint1_linear_1_975" x1="16.2" y1="53.5" x2="16.2" y2="43" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                    <lineargradient id="paint2_linear_1_975" x1="25.2104" y1="52.5124" x2="25.2104" y2="34.4597" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                    <lineargradient id="paint3_linear_1_975" x1="25.7" y1="48.7002" x2="25.7" y2="38.2002" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                    <lineargradient id="paint4_linear_1_975" x1="34.7104" y1="56.5124" x2="34.7104" y2="38.4597" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                    <lineargradient id="paint5_linear_1_975" x1="35.2" y1="52.8" x2="35.2" y2="42.3" gradientunits="userSpaceOnUse">
+                                        <stop stop-color="#175FB3"></stop>
+                                        <stop offset="1" stop-color="#29C7E3"></stop>
+                                    </lineargradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">Currency Pairs</p>
+                            <p class="markets_slider--subtitle">70+ pairs to trade</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+
+                <div class="swiper-slide 2">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                            <svg width="68" height="60" viewbox="0 0 68 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M42.6382 51.3155C47.6541 51.3155 52.5574 49.8281 56.7279 47.0414C60.8985 44.2547 64.1491 40.2939 66.0686 35.6598C67.9881 31.0257 68.4903 25.9265 67.5117 21.007C66.5332 16.0874 64.1178 11.5686 60.571 8.02178C57.0242 4.475 52.5054 2.05962 47.5858 1.08106C42.6663 0.102509 37.5671 0.604738 32.933 2.52424C28.2989 4.44374 24.3381 7.69431 21.5514 11.8649C18.7647 16.0354 17.2773 20.9387 17.2773 25.9546C17.2773 32.6807 19.9493 39.1314 24.7054 43.8874C29.4614 48.6435 35.9121 51.3155 42.6382 51.3155Z" fill="#B2D8EC"></path>
+                                <path d="M47.3743 42.0703H34.6364C34.1684 42.0753 33.7149 42.2332 33.3451 42.5201C32.9753 42.8069 32.7096 43.2069 32.5884 43.659L29.4303 55.6886C29.3467 56.0048 29.3369 56.336 29.4016 56.6566C29.4664 56.9772 29.604 57.2787 29.8037 57.5377C30.0035 57.7966 30.2602 58.0062 30.5538 58.1502C30.8475 58.2943 31.1703 58.3688 31.4974 58.3682H50.5324C50.8593 58.3693 51.1821 58.2949 51.4755 58.1508C51.769 58.0067 52.0252 57.7969 52.2243 57.5376C52.4234 57.2783 52.56 56.9766 52.6234 56.6559C52.6868 56.3352 52.6754 56.0042 52.59 55.6886L49.4318 43.659C49.3132 43.2037 49.0468 42.8007 48.6744 42.5132C48.302 42.2257 47.8447 42.0699 47.3743 42.0703Z" fill="#F4FCFF" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M21.9112 42.0703H9.18291C8.71164 42.0711 8.25375 42.2271 7.88008 42.5143C7.50641 42.8015 7.23778 43.2038 7.11576 43.659L3.95761 55.6886C3.87401 56.0048 3.86421 56.336 3.92896 56.6566C3.99372 56.9772 4.1313 57.2787 4.33108 57.5377C4.53087 57.7966 4.7875 58.0062 5.08117 58.1502C5.37484 58.2943 5.69768 58.3689 6.02476 58.3683H25.0789C25.4052 58.3674 25.7269 58.2917 26.0194 58.1471C26.3118 58.0024 26.5672 57.7927 26.7659 57.5339C26.9646 57.2751 27.1014 56.9742 27.1656 56.6543C27.2298 56.3344 27.2199 56.0041 27.1365 55.6886L23.9783 43.659C23.8578 43.2029 23.5895 42.7997 23.2155 42.5123C22.8415 42.2249 22.3829 42.0695 21.9112 42.0703Z" fill="#F4FCFF" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M9.17969 54.6565L11.8689 46.2539" stroke="#22222B" stroke-width="2.24" stroke-miterlimit="10" stroke-linecap="round"></path>
+                                <path d="M34.4297 54.4157L36.4298 47.1328" stroke="#22222B" stroke-width="2.24" stroke-miterlimit="10" stroke-linecap="round"></path>
+                                <path d="M35.0796 25.7695H22.3513C21.8758 25.7703 21.4142 25.9299 21.0397 26.2229C20.6652 26.5159 20.3993 26.9255 20.2842 27.3869L17.126 39.4165C17.0476 39.7309 17.0417 40.0589 17.1089 40.3758C17.176 40.6927 17.3145 40.9902 17.5137 41.2457C17.7129 41.5011 17.9677 41.7079 18.2586 41.8503C18.5496 41.9927 18.8692 42.0669 19.1932 42.0675H38.2377C38.5642 42.0662 38.886 41.9903 39.1787 41.8458C39.4714 41.7012 39.7272 41.4916 39.9266 41.2332C40.126 40.9747 40.2637 40.6741 40.3293 40.3543C40.3948 40.0345 40.3865 39.7039 40.3049 39.3878L37.1467 27.3869C37.0316 26.9255 36.7657 26.5159 36.3912 26.2229C36.0167 25.9299 35.5551 25.7703 35.0796 25.7695Z" fill="white" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M22.0273 38.1647L24.1041 30.7383" stroke="#22222B" stroke-width="2.24" stroke-miterlimit="10" stroke-linecap="round"></path>
+                                <path d="M48.8398 34.1L55.759 32.875" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M45.2344 25.7736L50.4788 21.668" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M37.7305 19.4866L41.0035 13.4766" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M28.7148 18.4799V11.3789" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M19.2396 19.4866L16.1484 13.4766" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M11.8722 25.7736L6.95312 21.668" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M8.22584 34.1L1.21094 32.875" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">Spot Metals</p>
+                            <p class="markets_slider--subtitle">Spot Gold & Silver</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+
+                <div class="swiper-slide 3">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                          <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M45.0323 52.3377C49.7155 52.347 54.2962 50.9667 58.1947 48.3716C62.0932 45.7764 65.1342 42.0831 66.9328 37.759C68.7314 33.4349 69.2068 28.6744 68.2988 24.08C67.3908 19.4856 65.1403 15.2639 61.832 11.949C58.5237 8.63419 54.3064 6.3753 49.7138 5.45824C45.1213 4.54117 40.3598 5.00715 36.0322 6.79721C31.7045 8.58727 28.0052 11.6209 25.4024 15.5143C22.7995 19.4076 21.4102 23.9856 21.4102 28.6688C21.4101 34.9381 23.8974 40.9513 28.3261 45.3888C32.7547 49.8262 38.763 52.3253 45.0323 52.3377Z" fill="#B2D8EC"></path>
+                            <path d="M24.565 58.0556C23.0143 60.1829 20.8308 61.7653 18.3265 62.5767C15.8223 63.3881 13.1256 63.3868 10.6221 62.5731C8.11864 61.7593 5.93658 60.1748 4.38797 58.0461C2.83937 55.9174 2.00354 53.3535 2 50.7211C2 41.5623 13.4696 28.1094 14.4706 28.1094C15.2658 28.1094 20.748 34.7516 24.1814 41.5997" fill="#F4FCFF"></path>
+                            <path d="M24.565 58.0556C23.0143 60.1829 20.8308 61.7653 18.3265 62.5767C15.8223 63.3881 13.1256 63.3868 10.6221 62.5731C8.11864 61.7593 5.93658 60.1748 4.38797 58.0461C2.83937 55.9174 2.00354 53.3535 2 50.7211C2 41.5623 13.4696 28.1094 14.4706 28.1094C15.2658 28.1094 20.748 34.7516 24.1814 41.5997" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M14.468 59.5496C14.468 59.5496 6.57215 59.1473 5.58984 50.8398Z" fill="white"></path>
+                            <path d="M14.468 59.5496C14.468 59.5496 6.57215 59.1473 5.58984 50.8398" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M5.76172 49.0691L6.08915 47.75" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M49.38 37.3398V57.2198C49.38 59.6616 43.7669 61.6449 36.8533 61.6449C29.9398 61.6449 24.3359 59.6616 24.3359 57.2198V37.3398" fill="white"></path>
+                            <path d="M49.38 37.3398V57.2198C49.38 59.6616 43.7669 61.6449 36.8533 61.6449C29.9398 61.6449 24.3359 59.6616 24.3359 57.2198V37.3398" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M49.38 44.2227C49.38 46.6644 43.7669 48.6477 36.8533 48.6477C29.9398 48.6477 24.3359 46.6644 24.3359 44.2227" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M49.38 50.7188C49.38 53.1605 43.7669 55.1438 36.8533 55.1438C29.9398 55.1438 24.3359 53.1605 24.3359 50.7188" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M49.384 37.3444C49.384 37.3444 48.9163 34.1542 43.7709 33.9297H28.8024C26.0987 34.7436 24.3867 35.9504 24.3867 37.2976C24.3867 39.7487 29.9999 41.7226 36.9041 41.7226C43.8083 41.7226 49.384 39.7955 49.384 37.3444C49.384 35.9691 47.6065 34.7436 44.8187 33.9297Z" fill="white"></path>
+                            <path d="M49.384 37.3444C49.384 37.3444 48.9163 34.1542 43.7709 33.9297H28.8024C26.0987 34.7436 24.3867 35.9504 24.3867 37.2976C24.3867 39.7487 29.9999 41.7226 36.9041 41.7226C43.8083 41.7226 49.384 39.7955 49.384 37.3444ZM49.384 37.3444C49.384 35.9691 47.6065 34.7436 44.8187 33.9297" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M36.6825 37.6887C42.7741 37.6887 47.7123 32.7504 47.7123 26.6588C47.7123 20.5672 42.7741 15.6289 36.6825 15.6289C30.5908 15.6289 25.6526 20.5672 25.6526 26.6588C25.6526 32.7504 30.5908 37.6887 36.6825 37.6887Z" fill="white" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                            <path d="M36.6775 34.3667C40.9349 34.3667 44.3863 30.9154 44.3863 26.658C44.3863 22.4005 40.9349 18.9492 36.6775 18.9492C32.4201 18.9492 28.9688 22.4005 28.9688 26.658C28.9688 30.9154 32.4201 34.3667 36.6775 34.3667Z" fill="white" stroke="#22222B" stroke-width="1.17" stroke-miterlimit="10"></path>
+                            <path d="M36.6797 22.9085V21" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                            <path d="M36.6797 30.6914V32.5531" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                            <path d="M36.6764 26.7981C36.2915 26.7981 35.9153 26.6839 35.5953 26.4701C35.2753 26.2563 35.0259 25.9524 34.8786 25.5968C34.7313 25.2412 34.6928 24.85 34.7679 24.4725C34.8429 24.0951 35.0283 23.7483 35.3004 23.4762C35.5725 23.2041 35.9193 23.0187 36.2967 22.9436C36.6742 22.8686 37.0655 22.9071 37.421 23.0544C37.7766 23.2017 38.0805 23.4511 38.2943 23.7711C38.5081 24.0911 38.6223 24.4673 38.6223 24.8522" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                            <path d="M34.7305 28.7428C34.7305 29.1276 34.8446 29.5039 35.0584 29.8239C35.2722 30.1439 35.5761 30.3933 35.9317 30.5406C36.2873 30.6878 36.6785 30.7264 37.056 30.6513C37.4335 30.5762 37.7802 30.3909 38.0523 30.1187C38.3245 29.8466 38.5098 29.4999 38.5849 29.1224C38.66 28.7449 38.6214 28.3537 38.4741 27.9981C38.3269 27.6425 38.0775 27.3386 37.7575 27.1248C37.4374 26.911 37.0612 26.7969 36.6764 26.7969" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                        </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">Commodities</p>
+                            <p class="markets_slider--subtitle">WTI, Brent & Natural Gas</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+
+                <div class="swiper-slide 4">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                            <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M42.2287 53.8374C55.1625 53.8374 65.6474 43.3525 65.6474 30.4187C65.6474 17.4849 55.1625 7 42.2287 7C29.295 7 18.8101 17.4849 18.8101 30.4187C18.8101 43.3525 29.295 53.8374 42.2287 53.8374Z" fill="#A9DAF0"></path>
+                                <path d="M44.8193 30.3688H6.68296C6.22014 30.3688 5.75732 30.739 5.75732 31.2944V57.9086C5.75732 58.3714 6.12758 58.8342 6.68296 58.8342H44.7268C45.1896 58.8342 45.6524 58.464 45.6524 57.9086V31.2019C45.6524 30.739 45.2822 30.3688 44.8193 30.3688Z" fill="#F4FCFF" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M47.1348 58.8334H4.37026C4.18513 58.8334 4 59.0185 4 59.2036V62.6285C4 62.8136 4.18513 62.9988 4.37026 62.9988H47.2274C47.4125 62.9988 47.5976 62.8136 47.5976 62.6285V59.2036C47.5051 59.0185 47.3199 58.8334 47.1348 58.8334Z" fill="#F4FCFF" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M13.1709 48.8337L21.5942 41.336L29.925 49.2965L38.9037 40.7806" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M29.9235 52.2584C31.5594 52.2584 32.8855 50.9323 32.8855 49.2964C32.8855 47.6605 31.5594 46.3344 29.9235 46.3344C28.2876 46.3344 26.9614 47.6605 26.9614 49.2964C26.9614 50.9323 28.2876 52.2584 29.9235 52.2584Z" fill="#22222C"></path>
+                                <path d="M21.3107 44.3906C22.9466 44.3906 24.2727 43.0645 24.2727 41.4286C24.2727 39.7927 22.9466 38.4666 21.3107 38.4666C19.6748 38.4666 18.3486 39.7927 18.3486 41.4286C18.3486 43.0645 19.6748 44.3906 21.3107 44.3906Z" fill="#22222C"></path>
+                                <path d="M13.1681 51.7957C14.804 51.7957 16.1301 50.4695 16.1301 48.8336C16.1301 47.1977 14.804 45.8716 13.1681 45.8716C11.5322 45.8716 10.2061 47.1977 10.2061 48.8336C10.2061 50.4695 11.5322 51.7957 13.1681 51.7957Z" fill="#22222C"></path>
+                                <path d="M38.3478 43.9279C39.9837 43.9279 41.3098 42.6017 41.3098 40.9658C41.3098 39.3299 39.9837 38.0038 38.3478 38.0038C36.7119 38.0038 35.3857 39.3299 35.3857 40.9658C35.3857 42.6017 36.7119 43.9279 38.3478 43.9279Z" fill="#22222C"></path>
+                            </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">Indices</p>
+                            <p class="markets_slider--subtitle">30+ major indices</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+
+                <div class="swiper-slide 5">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                            <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M44.2153 63.0525H8.1094C7.50427 63.0525 7 62.5968 7 62.0499V23.948C7 23.4011 7.50427 22.9453 8.1094 22.9453H44.2153C44.8204 22.9453 45.3247 23.4011 45.3247 23.948V61.9587C45.3247 62.5056 44.8204 63.0525 44.2153 63.0525Z" fill="#F4FCFF" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M36.8438 40.0352V61.9392" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M29.7031 45.5586V62.0369" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M22.4688 44.0508V61.9358" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M15.2344 51.6875V62.0367" stroke="#22222C" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M60.1244 39.8807H34.9868C32.3407 39.8807 30.1758 37.9591 30.1758 35.6105V11.2702C30.1758 8.9216 32.3407 7 34.9868 7H60.1244C62.7704 7 64.9354 8.9216 64.9354 11.2702V35.6105C64.9354 37.9591 62.7704 39.8807 60.1244 39.8807Z" fill="#A9DAF0"></path>
+                                <path d="M37.8984 28.3071L44.2467 21.7693L49.3632 27.0753L57.417 18.832" stroke="#22222C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M57.416 22.7168V18.832H53.5312" stroke="#22222C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">CFD Stocks</p>
+                            <p class="markets_slider--subtitle">90+ stocks on popular exchanges</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+
+                <div class="swiper-slide 6">
+                    <div class="swiper-slide-header">
+                        <div class="markets_slider--image">
+                            <svg width="70" height="70" viewbox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M46.6574 47.6898C50.879 47.6898 55.0059 46.438 58.516 44.0926C62.0262 41.7472 64.762 38.4135 66.3775 34.5133C67.9931 30.613 68.4158 26.3212 67.5922 22.1807C66.7686 18.0402 64.7357 14.2369 61.7505 11.2518C58.7654 8.26665 54.9621 6.23374 50.8216 5.41015C46.6811 4.58655 42.3893 5.00925 38.4891 6.62479C34.5888 8.24034 31.2552 10.9762 28.9098 14.4863C26.5644 17.9965 25.3125 22.1233 25.3125 26.3449C25.3125 32.0059 27.5613 37.4351 31.5643 41.438C35.5672 45.441 40.9964 47.6898 46.6574 47.6898Z" fill="#B2D8EC"></path>
+                                <path d="M40.428 63.2794C48.2792 63.2794 54.6439 56.9147 54.6439 49.0635C54.6439 41.2123 48.2792 34.8477 40.428 34.8477C32.5768 34.8477 26.2121 41.2123 26.2121 49.0635C26.2121 56.9147 32.5768 63.2794 40.428 63.2794Z" fill="white" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M40.43 59.0629C45.9515 59.0629 50.4275 54.5869 50.4275 49.0654C50.4275 43.5439 45.9515 39.0679 40.43 39.0679C34.9085 39.0679 30.4325 43.5439 30.4325 49.0654C30.4325 54.5869 34.9085 59.0629 40.43 59.0629Z" fill="#F4FBFF" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M40.4284 45.5816V43.8521" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                                <path d="M40.4284 52.5908V54.2782" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                                <path d="M40.4285 49.0922C40.0814 49.0922 39.7421 48.9893 39.4535 48.7965C39.165 48.6036 38.94 48.3296 38.8072 48.0089C38.6744 47.6883 38.6397 47.3354 38.7074 46.995C38.7751 46.6546 38.9422 46.3419 39.1876 46.0965C39.433 45.8511 39.7457 45.6839 40.0861 45.6162C40.4265 45.5485 40.7794 45.5833 41.1 45.7161C41.4207 45.8489 41.6948 46.0738 41.8876 46.3624C42.0804 46.651 42.1833 46.9903 42.1833 47.3374" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                                <path d="M38.6736 50.8466C38.6736 51.1937 38.7766 51.533 38.9694 51.8216C39.1622 52.1102 39.4363 52.3351 39.7569 52.4679C40.0776 52.6007 40.4304 52.6355 40.7708 52.5678C41.1112 52.5 41.4239 52.3329 41.6693 52.0875C41.9148 51.8421 42.0819 51.5294 42.1496 51.189C42.2173 50.8486 42.1826 50.4957 42.0497 50.1751C41.9169 49.8544 41.692 49.5804 41.4034 49.3875C41.1148 49.1947 40.7756 49.0918 40.4285 49.0918" stroke="#22222B" stroke-width="1.75" stroke-miterlimit="10"></path>
+                                <path d="M16.2159 63.2794C24.0671 63.2794 30.4318 56.9147 30.4318 49.0635C30.4318 41.2123 24.0671 34.8477 16.2159 34.8477C8.36467 34.8477 2 41.2123 2 49.0635C2 56.9147 8.36467 63.2794 16.2159 63.2794Z" fill="white" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M16.2144 59.0629C21.7359 59.0629 26.2119 54.5869 26.2119 49.0654C26.2119 43.5439 21.7359 39.0679 16.2144 39.0679C10.6929 39.0679 6.21689 43.5439 6.21689 49.0654C6.21689 54.5869 10.6929 59.0629 16.2144 59.0629Z" fill="#F4FBFF" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M13.8101 46.1182H17.5644C17.7036 46.1182 17.8415 46.1457 17.97 46.1992C18.0985 46.2528 18.2151 46.3312 18.3131 46.43C18.4112 46.5288 18.4887 46.6461 18.5412 46.775C18.5937 46.9039 18.6201 47.042 18.619 47.1812V48.0249C18.619 48.1634 18.5918 48.3005 18.5388 48.4284C18.4858 48.5564 18.4081 48.6726 18.3101 48.7706C18.2122 48.8685 18.096 48.9462 17.968 48.9992C17.8401 49.0522 17.7029 49.0795 17.5644 49.0795H13.8101V46.1182Z" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M13.8101 49.0918H17.5644C17.7029 49.0918 17.8401 49.1191 17.968 49.1721C18.096 49.2251 18.2122 49.3028 18.3101 49.4007C18.4081 49.4986 18.4858 49.6149 18.5388 49.7428C18.5918 49.8708 18.619 50.0079 18.619 50.1464V50.9901C18.619 51.1286 18.5918 51.2657 18.5388 51.3936C18.4858 51.5216 18.4081 51.6378 18.3101 51.7358C18.2122 51.8337 18.096 51.9114 17.968 51.9644C17.8401 52.0174 17.7029 52.0446 17.5644 52.0446H13.8101V49.0918Z" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M15.169 46.1213V44.3496" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M16.9482 46.1213V44.3496" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M15.169 52.062V53.8337" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M16.9482 52.062V53.8337" stroke="#22222B" stroke-width="1.58" stroke-miterlimit="10"></path>
+                                <path d="M29.386 43.5519C37.2372 43.5519 43.6018 37.1872 43.6018 29.336C43.6018 21.4848 37.2372 15.1201 29.386 15.1201C21.5348 15.1201 15.1701 21.4848 15.1701 29.336C15.1701 37.1872 21.5348 43.5519 29.386 43.5519Z" fill="white" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M29.3845 39.332C34.906 39.332 39.382 34.8559 39.382 29.3344C39.382 23.813 34.906 19.3369 29.3845 19.3369C23.863 19.3369 19.387 23.813 19.387 29.3344C19.387 34.8559 23.863 39.332 29.3845 39.332Z" fill="#F4FBFF" stroke="#22222B" stroke-width="2.5" stroke-miterlimit="10"></path>
+                                <path d="M29.3852 34.5165L26.4408 31.454L29.3852 24.1562L32.3297 31.454L29.3852 34.5165Z" stroke="#22222B" stroke-width="1.47" stroke-miterlimit="10"></path>
+                                <path d="M32.3297 31.4506L29.3852 29.333L26.4408 31.4506" stroke="#22222B" stroke-width="1.47" stroke-miterlimit="10"></path>
+                            </svg>
+                        </div>
+                        <div class="swiper-slide-header-text">
+                            <p class="markets_slider--title">CFD Cryptos</p>
+                            <p class="markets_slider--subtitle">20+ popular CFD cryptocurrencies</p>
+                        </div>
+                    </div>
+                    <div class="markets_slider--line"></div>
+                    <p class="markets_slider--btn">
+                        <a class="markets_slider--btn-text" href="{% url 'Register' %}">Explore more</a>
+                        <span>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 25 25" width="80px" height="42px"><path style="fill:#606063" d="m17.5 5.999-.707.707 5.293 5.293H1v1h21.086l-5.294 5.295.707.707L24 12.499l-6.5-6.5z" data-name="Right"></path></svg>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+            <div class="swiper-scrollbar"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+const swiper = new Swiper('.swiper', {
+    direction: 'horizontal',
+    loop: true,
+    autoplay: {
+        delay: 3000,
+    },
+    pagination: {
+        el: '.swiper-pagination',
+    },
+    navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+    },
+    scrollbar: {
+        el: '.swiper-scrollbar',
+    },
+    slidesPerView: window.innerWidth >= 1200 ? 3 : 2,
+
+    spaceBetween: 30,
+});
+</script>
+
+<style>
+    .ex_markets_container {
+        padding-bottom: 100px;
+    }
+    .markets_swiper--title {
+        font-size: 30px;
+        color: white;
+    }
+    .swiper {
+        padding: 30px;
+        width: 1295px;
+    }
+    .swiper-wrapper {
+        padding: 50px;
+    }
+    .swiper-slide {
+        background-color: white;
+        border-radius: 20px;
+        max-width: 365px;
+        padding: 26px 0;
+        margin-left: 14px;
+
+    }
+    .markets_slider--title {
+        color: black;
+        font-size: 20px;
+        margin-top: 5px;
+    }
+    .markets_slider--subtitle {
+        color: black;
+        font-size: 17px;
+        margin-top: 10px;
+    }
+    .swiper-scrollbar {
+        margin-top: 50px;
+    }
+
+    .swiper-slide-header {
+        display: flex;
+        justify-content: flex-start;
+        padding-top: 10px;
+        padding-left: 22px;
+    }
+    .swiper-slide-header-text {
+        margin-left: 20px;
+    }
+    .markets_slider--title {
+        font-weight: 500;
+        font-size: 27px;
+    }
+    .markets_slider--line {
+        height: 1px;
+        width: 100%;
+        background-color: #b6b7ba;
+        margin-top: 45px;
+    }
+    .markets_slider--btn {
+        padding: 24px 24px 0 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .markets_slider--btn-text:hover {
+        color: #4ba4db;
+    }
+    .markets_slider--btn-text {
+        color: #4d4e4f;
+        font-weight: 400;
+        font-size: 22px;
+    }
+    @media(max-width: 1200px) {
+        .swiper {
+            width: 620px;
+        }
+        .swiper-slide {
+            width: 365px !important;
+        }
+    }
+    @media(max-width: 640px) {
+        .swiper {
+            width: 400px;
+        }
+        .swiper-slide {
+            width: 300px !important;
+        }
+    }
+</style>
+
+{% endblock content %}

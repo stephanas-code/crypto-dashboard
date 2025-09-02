@@ -1,0 +1,100 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d2c_main p-4">
+    <!-- Title -->
+    <div class="row align-items-center mb-4">
+        <div class="col-2 d-block d-lg-none">
+            <!-- Offcanvas Toggler -->
+            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                <i class="fa fa-bars p-0"></i>
+            </button>
+            <!-- End:Offcanvas Toggler -->
+        </div>
+        <div class="col">
+            <p class="mb-0">Welcome Back</p>
+            <h4 class="text-capitalize fw-bold">Copy Trading Settings</h4>
+        </div>
+    </div>
+    <!-- End:Title -->
+
+    <div class="row">
+        <div class="col-xxl-6">
+            <!-- Copy Settings Form -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="fw-semibold mb-3 text-capitalize">Copy Trading Settings for {{ form.instance.trader_profile }}</h5>
+
+                    <!-- Display Django messages -->
+                    {% if messages %}
+                        <div class="mb-3">
+                            {% for message in messages %}
+                                <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form class="forms-sample" method="post" action="{% url 'copy_settings' trader_id=form.instance.trader_profile.id %}">
+                        {% csrf_token %}
+                        <!-- Hidden trader_profile field -->
+                        {{ form.trader_profile.as_hidden }}
+
+                        <!-- Allocation USD -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Allocation</span>
+                            <input type="number" step="0.01" class="form-control" id="{{ form.allocation_usd.id_for_label }}" name="{{ form.allocation_usd.name }}" value="{{ form.allocation_usd.value|default:'0.00' }}" required>
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">USD</span>
+                            {% if form.allocation_usd.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.allocation_usd.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Capital reserved for copying this trader.</small>
+                        </div>
+
+                        <!-- Copy Ratio -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Copy Ratio</span>
+                            <input type="number" step="0.0001" min="0" max="5" class="form-control" id="{{ form.copy_ratio.id_for_label }}" name="{{ form.copy_ratio.name }}" value="{{ form.copy_ratio.value|default:'1.0000' }}" required>
+                            {% if form.copy_ratio.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.copy_ratio.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Position size multiplier (1 = same size as trader, max 5).</small>
+                        </div>
+
+                        <!-- Is Active -->
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="{{ form.is_active.id_for_label }}" name="{{ form.is_active.name }}" {% if form.is_active.value %}checked{% endif %}>
+                            <label for="{{ form.is_active.id_for_label }}" class="form-check-label">Active</label>
+                            {% if form.is_active.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.is_active.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Enable or disable copying this trader's trades.</small>
+                        </div>
+
+                        <!-- Submit and Cancel Buttons -->
+                        <div class="row">
+                            <div class="col-md">
+                                <button type="submit" class="btn btn-primary w-100 text-capitalize mb-1">Save Settings</button>
+                            </div>
+                            <div class="col-md">
+                                <a href="{% url 'copytrade' %}" class="btn btn-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- End:Copy Settings Form -->
+        </div>
+    </div>
+    <!-- row end -->
+</div>
+{% endblock content %}

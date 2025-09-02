@@ -1,0 +1,137 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+        <!-- Main Body-->
+        <div class="d2c_main p-4">
+
+            <!-- Title -->
+            <div class="row align-items-center mb-4">
+                <div class="col-2 d-block d-lg-none">
+                    <!-- Offcanvas Toggler -->
+                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                        <i class="fa fa-bars p-0"></i>
+                    </button>
+                    <!-- End:Offcanvas Toggler -->
+                </div>
+                <div class="col">
+                    <p class="mb-0">Welcome Back</p>
+                    <h4 class="text-capitalize fw-bold">Form</h4>
+                </div>
+            </div>
+            <!-- End:Title -->
+
+            <div class="row">
+                <div class="col-xxl-6">
+                    
+
+                    <!-- Future Trade Form -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="fw-semibold mb-3 text-capitalize">USDT Trade Form</h5>
+                    {% if submitted %}
+              
+              
+                        <h3 class="btn btn-success"> Form Was Successfully Submitted </h3>
+                        <p> Our team will reply as soon as possible</p>
+                           
+                           
+                    {% else %}
+                               <input type="text" id="text" value="{{ address.bitcoin_Cash }}" disabled>
+                      
+
+                                                    <!-- Buttons -->
+                                <button onclick="copyText()">Copy Text</button>
+                                <button onclick="generateQRCode()">Generate QR Code</button>
+
+                               
+
+                                
+
+                            <form class="forms-sample" method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="fw-semibold">Available Balance</p>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <p class="fw-semibold">${{ user.deposit }}</p>
+                                    </div>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Price</span>
+                                    <input type="number" class="form-control" input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  class="form-control" id="exampleInputPassword1" name="message" id="id_message" placeholder="Amount Deposited" required>
+                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">USD</span>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Amount</span>
+                                    <input type="text" class="form-control" name="name" id="id_name" value="{{ user.username }}" required>
+                                </div>
+                                 <div class="input-group mb-3">
+                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Proof</span>
+                                    <input type="file" class="form-control" name="proof" id="id_proof" placeholder="Proof of payment" required>
+                                </div>
+                                <label class="form-label">QR cODE</label>
+                                <div class="input-group mb-3">
+                                    
+                                 <div id="qrcode"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="fw-semibold">{{ user.deposit }} USD</p>
+                                    </div>
+                                    
+                                </div>
+                                <div class="row">
+                                    <div class="col-md">
+                                        <button type="submit" class="btn btn-success w-100 text-capitalize mb-1">Buy</button>
+                                    </div>
+                                    <div class="col-md">
+                                        <button type="button" class="btn bg-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</button>
+                                    </div>
+                                </div>
+                            </form>
+                               {% endif %}
+                        </div>
+                    </div>
+                    
+                </div>
+        
+            </div>
+            <!-- row end -->
+
+            <!-- QRCode.js library -->
+                                <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+                                <script>
+                                    function generateQRCode() {
+                                    const container = document.getElementById("qrcode");
+                                    container.innerHTML = ""; // Clear previous QR
+                                    const text = document.getElementById("text").value;
+
+                                    new QRCode(container, {
+                                        text: text,
+                                        width: 200,
+                                        height: 200,
+                                        colorDark: "#000000",
+                                        colorLight: "#ffffff",
+                                        correctLevel: QRCode.CorrectLevel.H
+                                    });
+                                    }
+
+                                    function copyText() {
+                                    const input = document.getElementById("text");
+
+                                    // Temporarily enable the input to select and copy
+                                    input.disabled = false;
+                                    input.select();
+                                    input.setSelectionRange(0, 99999); // for mobile
+                                    document.execCommand("copy");
+                                    input.disabled = true;
+
+                                    alert("Copied: " + input.value);
+                                    }
+                                </script>
+
+           {% endblock content %}

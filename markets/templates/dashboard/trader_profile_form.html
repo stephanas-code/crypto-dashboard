@@ -1,0 +1,109 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d2c_main p-4">
+    <!-- Title -->
+    <div class="row align-items-center mb-4">
+        <div class="col-2 d-block d-lg-none">
+            <!-- Offcanvas Toggler -->
+            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                <i class="fa fa-bars p-0"></i>
+            </button>
+            <!-- End:Offcanvas Toggler -->
+        </div>
+        <div class="col">
+            <p class="mb-0">Welcome Back</p>
+            <h4 class="text-capitalize fw-bold">Edit Trader Profile</h4>
+        </div>
+    </div>
+    <!-- End:Title -->
+
+    <div class="row">
+        <div class="col-xxl-6">
+            <!-- Trader Profile Form -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="fw-semibold mb-3 text-capitalize">Trader Profile Form</h5>
+
+                    <!-- Display Django messages -->
+                    {% if messages %}
+                        <div class="mb-3">
+                            {% for message in messages %}
+                                <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form class="forms-sample" method="post">
+                        {% csrf_token %}
+                        <!-- Display Name -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Display Name</span>
+                            <input type="text" class="form-control" id="{{ form.display_name.id_for_label }}" name="{{ form.display_name.name }}" value="{{ form.display_name.value|default_if_none:'' }}" maxlength="60" required>
+                            {% if form.display_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.display_name.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Public name for your trader profile (max 60 characters).</small>
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label for="{{ form.bio.id_for_label }}" class="form-label">Bio</label>
+                            <textarea class="form-control" id="{{ form.bio.id_for_label }}" name="{{ form.bio.name }}" rows="5">{{ form.bio.value|default_if_none:'' }}</textarea>
+                            {% if form.bio.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.bio.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Describe your trading strategy or background.</small>
+                        </div>
+
+                        <!-- Fee Percent -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Fee Percent</span>
+                            <input type="number" step="0.01" min="0" max="50" class="form-control" id="{{ form.fee_percent.id_for_label }}" name="{{ form.fee_percent.name }}" value="{{ form.fee_percent.value|default:'0.00' }}" required>
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">%</span>
+                            {% if form.fee_percent.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.fee_percent.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Performance fee share paid by followers (0–50%).</small>
+                        </div>
+
+                        <!-- Risk Score -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Risk Score</span>
+                            <input type="number" min="1" max="10" class="form-control" id="{{ form.risk_score.id_for_label }}" name="{{ form.risk_score.name }}" value="{{ form.risk_score.value|default:'5' }}" required>
+                            {% if form.risk_score.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.risk_score.errors.as_text }}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Your trading risk level (1 = low, 10 = high).</small>
+                        </div>
+
+                        <!-- Submit and Cancel Buttons -->
+                        <div class="row">
+                            <div class="col-md">
+                                <button type="submit" class="btn btn-primary w-100 text-capitalize mb-1">Save Profile</button>
+                            </div>
+                            <div class="col-md">
+                                <a href="{% url 'copytrade' %}" class="btn btn-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- End:Trader Profile Form -->
+        </div>
+    </div>
+    <!-- row end -->
+
+{% endblock content %}

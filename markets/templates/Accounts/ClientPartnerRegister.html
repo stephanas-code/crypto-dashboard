@@ -1,0 +1,298 @@
+{% extends 'TradingEnglish/Layout.html' %}
+{% load static %}
+{% block content %}
+            
+
+<meta name="description" content="Create a Live Trading Account with FusionGlobalTrade Markets to gain more profits with lowest spread in the Forex Market. Start trading now to take benefit of promotions.">
+<meta name="keywords" content="Open Live Trading Account, Register Account, Open Trading Account, Trading Account" />
+
+
+<div>
+    <br />
+    <div class="container">
+        <div class="form-horizontal">
+            <div class="row form-group">
+                <div class="col-md-10">
+                    <div class="row form-group">
+                        &nbsp;
+                        <div class="col-md-12">
+                            <h5>Create your Account (in 1 min)</h5>
+                        </div>
+                        &nbsp;
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 ">
+                            <h5>
+                                <label class="head_line">&nbsp;Personal Information&nbsp;</label>
+                            </h5>
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div id="regForm">
+                        {% for message in form.errors %}
+                        <h5 style="color: red; text-align: left;">{{ message }}</h5>
+                        {% endfor %}   
+                        <form enctype="multipart/form-data" id="frmRegister" method="post"> 
+                    
+                            {% csrf_token %}   
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Username :</label>
+                                    <br />
+                                    <input class="form-control" id="id_username" name="username" type="email" isrequired="true" validationtype="text" required  placeholder="Use your email"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">First Name :</label>
+                                    <br />
+                                    <input class="form-control" id="id_first_name" name="first_name" type="text" isrequired="true" validationtype="text" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Last Name :</label>
+                                    <br />
+                                    <input class="form-control" id="id_last_name" name="last_name" type="text" isrequired="true" validationtype="text" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Full Name</label>
+                                    <br />
+                                    <input class="form-control" id="id_traders" name="traders" type="text" placeholder="Mr. Alex Rooney" isrequired="true" validationtype="email" />
+                                </div>
+                            </div>                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Email Address :</label>
+                                    <br />
+                                    <input class="form-control" id="id_email" name="email" type="email" isrequired="true" validationtype="email" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Date of Birth</label>
+                                    <br />
+                                    <div class="row">
+                                        <input type="date" class="form-control" name="date_of_birth" id="date_of_birth" max="{{ date.today|date:'Y-m-d' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">ID</label>
+                                    <br />
+                                    <input class="form-control" id="id_id_photo" name="id_photo" type="file" isrequired="true" required />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">ID Type</label>
+                                    <br />                                   
+                                    <select id="id_identity" name="identity" class="form-control" required onchange="GLOBAL.getState(this,1)" isrequired="true" >
+                                        {% for choice in form.identity.field.choices %}
+                                        <option value="{{ choice.0 }}" {% if form.identity.value == choice.0 %}selected{% endif %}>
+                                            {{ choice.1 }}
+                                        </option>
+                                       {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Plan</label>
+                                    <br />                                   
+                                    <select id="id_package" name="package" class="form-control" required onchange="GLOBAL.getState(this,1)" isrequired="true" >
+                                        {% for choice in form.package.field.choices %}
+                                        <option value="{{ choice.0 }}" {% if form.package.value == choice.0 %}selected{% endif %}>
+                                            {{ choice.1 }}
+                                        </option>
+                                       {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Picture</label>
+                                    <br />
+                                    <input class="form-control" id="id_photo" name="photo" type="file" isrequired="true" validationtype="email" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Country</label>
+                                    <br />                                   
+                                    <select id="id_country" name="country" class="form-control" required onchange="GLOBAL.getState(this,1)" isrequired="true">
+                                        {% for choice in form.country.field.choices %}
+                                        <option value="{{ choice.0 }}" {% if form.country.value == choice.0 %}selected{% endif %}>
+                                            {{ choice.1 }}
+                                        </option>
+                                       {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Phone Number :</label>
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-md-9 top_mg">
+                                            <input class="form-control" id="id_mobile_number" name="mobile_number" type="text" onkeypress="return GLOBAL.PhoneValidation(event,this)" isrequired="true" validationtype="text" maxlength="20" required placeholder="+123" required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="col-form-label">City</label>
+                                    <br />
+                                    <input class="form-control" id="id_city" name="city" type="text" isrequired="true" validationtype="text" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Address line 1</label>
+                                    <br />
+                                    <input class="form-control" id="Id_Address1" name="Address1" type="text" isrequired="true" validationtype="text" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Address line 2</label>
+                                    <br />
+                                    <input class="form-control" id="Id_Address2" name="Address2" type="text" isrequired="false" validationtype="text" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Zip Code</label>
+                                    <br />
+                                    <input class="form-control" id="id_zip_code" name="zip_code" type="text" isrequired="true" validationtype="text" maxlength="10" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="col-form-label">Based Currency</label>
+                                    <br />
+                                    <select id="Currency" name="Currency" class="form-control">
+                                        <option value="1">USD</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="col-form-label">Account Type</label>
+                                    <br />
+                                    <select id="id_groups" name="groups" class="form-control" isrequired="true">
+                                        {% for choice in form.groups.field.choices %}
+                                        <option value="{{ choice.0 }}" {% if form.groups.value == choice.0 %}selected{% endif %}>
+                                            {{ choice.1 }}
+                                        </option>
+                                       {% endfor %}
+                                    </select>
+                                </div>                          
+    
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Password</label>
+                                    <br />
+                                    <input class="form-control" id="id_password1" aria-describedby="id_password1_helptext"  autocomplete="new-password" name="password1" type="password" isrequired="true" validationtype="text"  />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="col-form-label">Confirm Password</label>
+                                    <br />
+                                    <input class="form-control" id="id_password2" aria-describedby="id_password2_helptext"  autocomplete="new-password" name="password2" type="password" isrequired="true" validationtype="text"  />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>
+                                        <label>Terms and Conditions </label>
+                                    </h4>
+                                </div>
+                                <div class="col-md-12">
+                                    <input type="checkbox" id="chkterm" class="custom-check" value="0" />
+                                    &nbsp;
+                                    <label class="col-form-label">I have read and accepted the <a class="head1" href="{% static 'css/privacy%20policy/FusionGlobalTrade%20MARKETS%20PRIVACY%20POLICY.pdf' %}" target="_blank">Privacy Policy</a> & <a class="head1" href="{% static 'css/privacy%20policy/Account%20Opening%20Agreement.pdf" target="_blank">Client Agreement </a></label>
+                                </div>
+                                <div class="col-md-5 text-right form-group top_mg">
+                                    <button type="submit" onclick="ACCOUNT.Registration()" class="btn btn-success" style="width: 100%;">Create Account</button>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row form-group">
+                                    <div class="col-md-6">
+                                        <span id="Cap" style="color: red"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+</form>                    </div>
+                </div>
+
+                <div class="col-md-2 text-right pad head web-hdr">
+                    <div class="col-md-12">
+                        <img src="{% static 'html/images/002-increasing-stocks-graphic-of-bars.png' %}" />
+                    </div>
+                    <div class="col-md-12">
+                        <label>Best Spreads in the Market </label>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+
+                    <div class="col-md-12">
+                        <img src="{% static 'html/images/001-group.png' %}" />
+                    </div>
+                    <div class="col-md-12">
+                        <label>Multi-Asset Broker </label>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+
+                    <div class="col-md-12">
+                        <img src="{% static 'html/images/003-protection-shield-with-a-check-mark.png' %}" />
+                    </div>
+                    <div class="col-md-12">
+                        <label>Negative Balance Protection </label>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+
+                    <div class="col-md-12">
+                        <img src="{% static 'html/images/004-wallet-filled-money-tool.png' %}" />
+                    </div>
+                    <div class="col-md-12">
+                        <label>No Deposit Fees </label>
+                    </div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+
+                    <div class="col-md-12">
+                        <img src="{% static 'html/images/005-24-hours-support.png' %}" />
+                    </div>
+                    <div class="col-md-12">
+                        <label class="">24/5 Support </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script data-cfasync="false" src="{% static 'cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js' %}"></script><script>
+    $(document).ready(function () {
+        $.dobPicker({
+            daySelector: '#dobday', /* Required */
+            monthSelector: '#dobmonth', /* Required */
+            yearSelector: '#dobyear', /* Required */
+            dayDefault: 'Day', /* Optional */
+            monthDefault: 'Month', /* Optional */
+            yearDefault: 'Year', /* Optional */
+            minimumAge: 3, /* Optional */
+            maximumAge: 80 /* Optional */
+        });
+
+        $('.default-date-picker').datepicker({
+            format: 'mm/dd/yyyy',
+            autoclose: true,
+        })
+        // $('#CaptchaInputText').addClass('form-control').attr('isrequired', 'true').attr('validationtype', 'text');
+
+        $('#frmRegister input[isrequired="true"]').change(function () {
+            RemoveValidations(this, 'input');
+        });
+        $('#frmRegister select[isrequired="true"]').change(function () {
+            RemoveValidations(this, 'select');
+        });
+    });
+</script>
+
+
+        </div>
+    </div>
+
+   
+    {% endblock content %}

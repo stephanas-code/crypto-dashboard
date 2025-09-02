@@ -1,0 +1,369 @@
+﻿{% extends 'TradingEnglish/Layout.html' %}
+{% load static %}
+{% block content %}
+
+ <section class="licenses_layout">
+    <div class="background_image_login" style="position: absolute; height: 100%; width: 100%; display: flex; justify-content: space-between;">
+        <img src="{% static 'front/images/leftside-bottom-mark.webp' %}" alt="no">
+        <img src="{% static 'front/images/rightside-bottom-mark.webp' %}" alt="no">
+    </div>
+    <div class="licenses_container">
+        <div class="left_content">
+            <h2 class="left_content_title">License & Regulations</h2>
+            <div class="left_content_subtitle">We believe in 100% transparency and strict adherence to legal requirements and standards.</div>
+        </div>
+        <div class="right_content">
+            <div class="right_content_container_img">
+                <img class="right_content_img" src="{% static 'front/images/regulations-animated.svg' %}" alt="none">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .Footer_footer__YH-aA, .Header_header__3k6GO {
+        background-color: black;
+    }
+    .licenses_layout {
+        position: relative;
+        width: 100%;
+        height: auto;
+        background-color: black;
+    }
+    .licenses_container {
+        padding: 50px 0 100px 0;
+        position: relative;
+        max-width: 1180px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .left_content {
+        max-width: 580px;
+    }
+    .left_content_title {
+        font-size: 4rem;
+        font-weight: 600;
+    }
+    .left_content_subtitle {
+        margin-top: 30px;
+        font-size: 1.35rem;
+        font-weight: 400;
+    }
+    .right_content_img {
+        width: 500px;
+    }
+    
+    @media (max-width: 1200px) {
+        .background_image_login img {
+            display: none !important;
+        }
+        .licenses_container {
+            padding: 50px 10px 100px 20px;
+            margin-top: -30px;
+        }
+        .background_image_login {
+            display: block !important;
+        }
+    }
+    @media (max-width: 992px) {
+        .right_content_img {
+            width: 400px;
+        }
+        .left_content_title {
+             font-size: 3em;
+         }
+    }
+    @media (max-width: 768px) {
+        .right_content_img {
+            width: 350px;
+        }
+    }
+    @media (max-width: 576px) {
+        .licenses_container {
+            padding: 40px 0 80px 0;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .left_content {
+            padding: 10px 15px 35px 22px;
+        }
+        .left_content_subtitle {
+            margin-top: 10px;
+        }
+    }
+</style>    <section class="licensesSecurities_layout">
+    <div class="licensesSecurities_container">
+        <div class="licensesSecurities_left">
+            <img class="licensesSecurities_left_img" src="{% static 'front/images/certificate-new.png' %}" alt="none">
+        </div>
+        <div class="licensesSecurities_right">
+            <div class="licensesSecurities_right_line"></div>
+            <h2 class="licensesSecurities_right_title">Securities Dealer Licence</h2>
+            <div class="licensesSecurities_right_subtitle">We are fully regulated by Seychelles Financial Services Authority (FSA), ensuring that your trades are secure and transparent. META-UPHOLD CAPITALS Ltd operates and complies with the Securities Dealer License with number SD-031, in accordance with Section 46(1) of the Securities Act, 2007.</div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .licensesSecurities_layout {
+        position: relative;
+        width: 100%;
+        max-height: 950px;
+        background-color: #d7d7d9;
+    }
+    .licensesSecurities_container {
+        position: relative;
+        padding-top: 100px;
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+    }
+    .licensesSecurities_left {
+        position: relative;
+        width: 50%;
+        z-index: 1;
+    }
+    .licensesSecurities_right {
+        position: absolute;
+        width: 50%;
+        padding: 30px 30px 30px 90px;
+        background-color: white;
+        margin-left: 499px;
+        margin-top: 200px;
+        z-index: 0;
+    }
+    .licensesSecurities_right_title {
+        color: black;
+        font-size: 52px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .licensesSecurities_right_subtitle {
+        color: black;
+        font-size: 1.28rem;
+        line-height: 2rem;
+        font-weight: 400;
+    }
+    .licensesSecurities_left_img {
+        width: 100%;
+    }
+    .licensesSecurities_right_line {
+        position: absolute;
+        margin: -30px 0 0 -90px;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, #297aab -3.71%, #f7f8fa 103.46%);
+    }
+
+    @media (max-width: 1400px) {
+        .licensesSecurities_right {
+            padding: 30px 40px 20px 90px;
+            margin-left: 489px;
+            margin-top: 150px;
+        }
+    }
+    @media (max-width: 1200px) {
+    .licensesSecurities_right {
+        padding: 30px 40px 20px 90px;
+        margin-left: 439px;
+        margin-top: 120px;
+    }
+    .licensesSecurities_left_img {
+        width: 500px;
+    }
+    }
+    @media (max-width: 992px) {
+        .licensesSecurities_right {
+            padding: 30px 40px 20px 90px;
+            margin-left: 339px;
+            margin-top: 90px;
+        }
+        .licensesSecurities_left_img {
+            width: 400px;
+        }
+        .licensesSecurities_right_title {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .licensesSecurities_right_subtitle {
+            font-size: 1.1rem;
+            line-height: 1.4rem;
+        }
+    }
+    @media (max-width: 768px) {
+        .licensesSecurities_container {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .licensesSecurities_right_line {
+            margin: -40px 0 0 -40px;
+        }
+        .licensesSecurities_right {
+            position: relative;
+            padding: 40px;
+            margin-left: 3px;
+            margin-top: -120px;
+            width: 450px;
+            margin-bottom: 100px;
+        }
+        .licensesSecurities_left {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .licensesSecurities_left img {
+            max-width: 520px
+        }
+    }
+    @media (max-width: 576px) {
+        .licensesSecurities_right {
+            width: 100%;
+            margin-bottom: 100px;
+        }
+    }
+</style>
+    <section class="licensesCertificate_layout">
+    <div class="licensesCertificate_container">
+        <div class="licensesCertificate_left">
+            <div class="licensesCertificate_left_line"></div>
+            <h2 class="licensesCertificate_left_title">ISO/IEC 27001:2013</h2>
+            <div class="licensesCertificate_left_subtitle">Proudly achieving ISO/IEC 27001:2013 certification from MSECB, we prioritize the safeguarding of your financial data by adhering to the highest security standards, reinforcing our commitment to ensuring your information remains secure.</div>
+        </div>
+        <div class="licensesCertificate_right">
+            <img class="licensesCertificate_right_img" src="{% static 'front/images/msecb-certificate.png' %}" alt="none">
+        </div>
+    </div>
+</section>
+
+<style>
+    .licensesCertificate_layout {
+        position: relative;
+        width: 100%;
+        height: 970px;
+        background-color: #e8e8eb;
+    }
+    .licensesCertificate_container {
+        position: relative;
+        padding-top: 100px;
+        max-width: 1180px;
+        margin: 0 auto;
+
+    }
+    .licensesCertificate_left {
+        position: relative;
+        width: 50%;
+        padding: 30px 90px 30px 30px;
+        background-color: white;
+        margin-top: 200px;
+        z-index: 0;
+    }
+    .licensesCertificate_right {
+        position: relative;
+        left: 490px;
+        top: -450px;
+        width: 50%;
+        z-index: 1;
+    }
+
+    .licensesCertificate_left_title {
+        color: black;
+        font-size: 52px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .licensesCertificate_left_subtitle {
+        color: black;
+        font-size: 1.28rem;
+        line-height: 2rem;
+        font-weight: 400;
+    }
+
+    .licensesCertificate_right_img {
+        width: 100%;
+    }
+    .licensesCertificate_left_line {
+        position: absolute;
+        margin: -30px 0 0 -30px;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, #297aab -3.71%, #f7f8fa 103.46%);
+    }
+
+    @media (max-width: 1200px) {
+        .licensesCertificate_right_img {
+            width: 500px;
+        }
+        .licensesCertificate_left {
+            padding: 30px 96px 30px 30px;
+            margin-left: 45px;
+        }
+    }
+    @media (max-width: 992px) {
+        .licensesCertificate_layout {
+            height: 800px;
+        }
+        .licensesCertificate_container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .licensesCertificate_right_img {
+            width: 400px;
+        }
+        .licensesCertificate_left {
+            width: 400px;
+            margin-top: 0;
+            padding-right: 35px;
+        }
+        .licensesCertificate_left_title {
+            font-size: 38px;
+        }
+        .licensesCertificate_left_subtitle {
+            font-size: 1.13rem;
+            line-height: 1.5rem;
+        }
+        .licensesCertificate_right {
+            left: -50px;
+            top: 70px;
+        }
+    }
+    @media (max-width: 768px)  {
+        .licensesCertificate_layout {
+            height: 100%;
+            padding-bottom: 100px;
+        }
+        .licensesCertificate_container {
+            flex-direction: column-reverse;
+        }
+        .licensesCertificate_right {
+            left: 0;
+            top: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .licensesCertificate_left {
+            width: 500px;
+            margin-top: -90px;
+            margin-right: 0;
+            margin-left: 0;
+            padding-right: 35px;
+        }
+    }
+    @media (max-width: 576px) {
+        .licensesCertificate_left {
+            width: 100%;
+            padding: 30px 20px;
+        }
+        .licensesCertificate_container {
+            padding-top: 70px;
+        }
+    }
+</style>
+
+{% endblock content %}
