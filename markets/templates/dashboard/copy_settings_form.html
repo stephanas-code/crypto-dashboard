@@ -1,100 +1,73 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
+{% block title %}Copy Settings - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.form-wrap{max-width:540px;margin:0 auto}
+.form-card{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.85rem;overflow:hidden}
+.form-card-header{padding:1.25rem;background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(124,58,237,.05));border-bottom:1px solid var(--vx-border);display:flex;justify-content:space-between;align-items:center}
+.form-card-body{padding:1.5rem}
+.trader-info-bar{background:rgba(0,0,0,.2);border-radius:.5rem;padding:.85rem;display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.trader-info-bar .tib-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--vx-accent),var(--vx-accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.trader-info-bar .tib-name{font-weight:700;font-size:.85rem}
+.trader-info-bar .tib-sub{font-size:.68rem;color:var(--vx-muted)}
+.toggle-switch{position:relative;display:inline-block;width:44px;height:24px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.1);border-radius:24px;transition:.25s}
+.toggle-slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s}
+.toggle-switch input:checked+.toggle-slider{background:var(--vx-green)}
+.toggle-switch input:checked+.toggle-slider::before{transform:translateX(20px)}
+</style>
+{% endblock %}
 {% block content %}
-<div class="d2c_main p-4">
-    <!-- Title -->
-    <div class="row align-items-center mb-4">
-        <div class="col-2 d-block d-lg-none">
-            <!-- Offcanvas Toggler -->
-            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                <i class="fa fa-bars p-0"></i>
-            </button>
-            <!-- End:Offcanvas Toggler -->
-        </div>
-        <div class="col">
-            <p class="mb-0">Welcome Back</p>
-            <h4 class="text-capitalize fw-bold">Copy Trading Settings</h4>
-        </div>
-    </div>
-    <!-- End:Title -->
-
-    <div class="row">
-        <div class="col-xxl-6">
-            <!-- Copy Settings Form -->
-            <div class="card mb-4">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-3 text-capitalize">Copy Trading Settings for {{ form.instance.trader_profile }}</h5>
-
-                    <!-- Display Django messages -->
-                    {% if messages %}
-                        <div class="mb-3">
-                            {% for message in messages %}
-                                <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
-                                    {{ message }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-
-                    <form class="forms-sample" method="post" action="{% url 'copy_settings' trader_id=form.instance.trader_profile.id %}">
-                        {% csrf_token %}
-                        <!-- Hidden trader_profile field -->
-                        {{ form.trader_profile.as_hidden }}
-
-                        <!-- Allocation USD -->
-                        <div class="input-group mb-3">
-                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Allocation</span>
-                            <input type="number" step="0.01" class="form-control" id="{{ form.allocation_usd.id_for_label }}" name="{{ form.allocation_usd.name }}" value="{{ form.allocation_usd.value|default:'0.00' }}" required>
-                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">USD</span>
-                            {% if form.allocation_usd.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.allocation_usd.errors.as_text }}
-                                </div>
-                            {% endif %}
-                            <small class="form-text text-muted">Capital reserved for copying this trader.</small>
-                        </div>
-
-                        <!-- Copy Ratio -->
-                        <div class="input-group mb-3">
-                            <span class="input-group-text bg-primary bg-opacity-25 text-primary border-0 px-3">Copy Ratio</span>
-                            <input type="number" step="0.0001" min="0" max="5" class="form-control" id="{{ form.copy_ratio.id_for_label }}" name="{{ form.copy_ratio.name }}" value="{{ form.copy_ratio.value|default:'1.0000' }}" required>
-                            {% if form.copy_ratio.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.copy_ratio.errors.as_text }}
-                                </div>
-                            {% endif %}
-                            <small class="form-text text-muted">Position size multiplier (1 = same size as trader, max 5).</small>
-                        </div>
-
-                        <!-- Is Active -->
-                        <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="{{ form.is_active.id_for_label }}" name="{{ form.is_active.name }}" {% if form.is_active.value %}checked{% endif %}>
-                            <label for="{{ form.is_active.id_for_label }}" class="form-check-label">Active</label>
-                            {% if form.is_active.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {{ form.is_active.errors.as_text }}
-                                </div>
-                            {% endif %}
-                            <small class="form-text text-muted">Enable or disable copying this trader's trades.</small>
-                        </div>
-
-                        <!-- Submit and Cancel Buttons -->
-                        <div class="row">
-                            <div class="col-md">
-                                <button type="submit" class="btn btn-primary w-100 text-capitalize mb-1">Save Settings</button>
-                            </div>
-                            <div class="col-md">
-                                <a href="{% url 'copytrade' %}" class="btn btn-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</a>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <!-- End:Copy Settings Form -->
-        </div>
-    </div>
-    <!-- row end -->
+<div class="vx-ph">
+    <div style="display:flex;align-items:center;gap:.75rem"><a href="{% url 'copytrade' %}" class="vx-btn vx-btn-outline" style="padding:.4rem .7rem;font-size:.72rem"><i class="fas fa-arrow-left"></i></a><h1 style="margin:0">Copy Settings</h1></div>
 </div>
-{% endblock content %}
+
+<div class="form-wrap">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h6 style="font-weight:700;margin:0"><i class="fas fa-cog" style="color:var(--vx-accent)"></i> Configure Copy Trading</h6>
+        </div>
+        <div class="form-card-body">
+            <!-- Trader Display -->
+            <div class="trader-info-bar">
+                <div class="tib-avatar">{{ form.instance.trader_profile.display_name|first|default:"T" }}</div>
+                <div><div class="tib-name">{{ form.instance.trader_profile.display_name|default:"Trader" }}</div><div class="tib-sub">Copy trading settings</div></div>
+            </div>
+
+            <form method="post" action="{% url 'copy_settings' trader_id %}">{% csrf_token %}
+                {{ form.trader_profile }}
+
+                <div class="vx-fg">
+                    <label class="vx-label">Allocation (USD)</label>
+                    <input type="number" class="vx-input" name="allocation_usd" id="id_allocation_usd" step="0.01" min="0" placeholder="e.g. 500.00" value="{{ form.allocation_usd.value|default:'' }}" required>
+                    <div style="font-size:.65rem;color:var(--vx-muted);margin-top:.3rem">Maximum capital allocated for copy trading this trader</div>
+                </div>
+
+                <div class="vx-fg">
+                    <label class="vx-label">Copy Ratio (0 — 5)</label>
+                    <input type="number" class="vx-input" name="copy_ratio" id="id_copy_ratio" step="0.1" min="0" max="5" placeholder="1.0" value="{{ form.copy_ratio.value|default:'1.0' }}" required>
+                    <div style="font-size:.65rem;color:var(--vx-muted);margin-top:.3rem">Multiplier for trade size — 1.0 copies exact size, 2.0 doubles it</div>
+                </div>
+
+                <div class="vx-fg" style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0">
+                    <div>
+                        <label class="vx-label" style="margin:0">Active</label>
+                        <div style="font-size:.65rem;color:var(--vx-muted)">Enable or disable copy trading</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" name="is_active" id="id_is_active" {% if form.is_active.value %}checked{% endif %}>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-save"></i> Save Settings</button>
+                    <a href="{% url 'copytrade' %}" class="vx-btn vx-btn-outline justify-content-center"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

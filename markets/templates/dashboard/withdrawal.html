@@ -1,113 +1,174 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
+{% block nav_withdrawal %}active{% endblock %}
+{% block title %}Withdrawal - Glean Capital Core Markets{% endblock %}
+
+{% block extra_css %}
+<style>
+.method-card{background:rgba(0,0,0,.2);border:1px solid var(--vx-border);border-radius:.7rem;padding:.75rem;cursor:pointer;transition:all .25s;text-align:center}
+.method-card:hover{border-color:rgba(0,212,255,.2);background:rgba(0,212,255,.03)}
+.method-card.selected{border-color:var(--vx-accent);background:rgba(0,212,255,.06);box-shadow:0 0 16px rgba(0,212,255,.1)}
+.method-card i{font-size:1.3rem;margin-bottom:.35rem;display:block}
+.method-card span{font-size:.72rem;font-weight:600}
+.balance-bar{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,58,237,.06));border:1px solid rgba(0,212,255,.1);border-radius:.7rem;padding:.85rem 1.1rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+</style>
+{% endblock %}
 
 {% block content %}
-<!-- Main Body -->
-<div class="d2c_main p-4">
-    <!-- Title -->
-    <div class="row align-items-center mb-4">
-        <div class="col-2 d-block d-lg-none">
-            <!-- Offcanvas Toggler -->
-            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                <i class="fa fa-bars p-0"></i>
-            </button>
-            <!-- End:Offcanvas Toggler -->
-        </div>
-        <div class="col">
-            <p class="mb-0">Welcome Back</p>
-            <h4 class="text-capitalize fw-bold">Withdrawal Form</h4>
+<div class="vx-ph">
+    <h1><i class="fas fa-arrow-up-from-bracket" style="color:var(--vx-accent2)"></i> Withdraw Funds</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Request a withdrawal to your bank account or crypto wallet</p>
+</div>
+
+{% if submitted %}
+<div class="vx-card" style="text-align:center;padding:2.5rem;max-width:520px;margin:0 auto">
+    <div style="width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;color:var(--vx-green)"><i class="fas fa-check"></i></div>
+    <h4 style="font-weight:700;margin-bottom:.5rem">Withdrawal Submitted</h4>
+    <p style="color:var(--vx-muted);font-size:.85rem;margin-bottom:1.5rem">Your withdrawal request is being processed. You'll be notified once it's completed.</p>
+    <a href="{% url 'dashboard' %}" class="vx-btn vx-btn-primary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+{% else %}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="vx-card">
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                <div style="background:{% if 'error' in message.tags %}rgba(239,68,68,.1);border-color:rgba(239,68,68,.2);color:var(--vx-red){% elif 'success' in message.tags %}rgba(16,185,129,.1);border-color:rgba(16,185,129,.2);color:var(--vx-green){% else %}rgba(0,212,255,.1);border-color:rgba(0,212,255,.2);color:var(--vx-accent){% endif %};border:1px solid;border-radius:.6rem;padding:.65rem 1rem;margin-bottom:1rem;font-size:.8rem;display:flex;align-items:center;gap:.5rem">
+                    <i class="fas fa-{% if 'error' in message.tags %}exclamation-circle{% else %}check-circle{% endif %}"></i> {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="balance-bar">
+                <div>
+                    <div style="font-size:.7rem;color:var(--vx-muted)">Available Balance</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.15rem;color:var(--vx-accent)">${{ user.deposit }}</div>
+                </div>
+                <div class="ci" style="background:rgba(0,212,255,.1);color:var(--vx-accent);width:36px;height:36px"><i class="fas fa-wallet"></i></div>
+            </div>
+
+            <form method="post" id="withdrawForm">
+                {% csrf_token %}
+
+                <div class="vx-fg">
+                    <label class="vx-label">Withdrawal Method</label>
+                    <div style="display:none">{{ form.method }}</div>
+                    <div class="row g-2 mb-1" id="methodGrid">
+                        <div class="col-4 col-md-3"><div class="method-card" data-method="BANK" onclick="selectMethod('BANK',this)"><i class="fas fa-university" style="color:var(--vx-accent)"></i><span>Bank</span></div></div>
+                        <div class="col-4 col-md-3"><div class="method-card" data-method="BTC" onclick="selectMethod('BTC',this)"><i class="fab fa-btc" style="color:#f7931a"></i><span>Bitcoin</span></div></div>
+                        <div class="col-4 col-md-3"><div class="method-card" data-method="ETH" onclick="selectMethod('ETH',this)"><i class="fab fa-ethereum" style="color:#627eea"></i><span>Ethereum</span></div></div>
+                        <div class="col-4 col-md-3"><div class="method-card" data-method="LTC" onclick="selectMethod('LTC',this)"><i class="fas fa-coins" style="color:#bfbbbb"></i><span>Litecoin</span></div></div>
+                        <div class="col-4 col-md-3"><div class="method-card" data-method="BCH" onclick="selectMethod('BCH',this)"><i class="fab fa-btc" style="color:#8dc351"></i><span>BCH</span></div></div>
+                    </div>
+                </div>
+
+                <!-- Bank Fields -->
+                <div class="bank-field" style="display:none">
+                    <div class="vx-fg">
+                        <label class="vx-label"><i class="fas fa-university"></i> Bank Name</label>
+                        {{ form.bank_name }}
+                    </div>
+                    <div class="vx-fg">
+                        <label class="vx-label"><i class="fas fa-hashtag"></i> Account Number</label>
+                        {{ form.account_number }}
+                    </div>
+                </div>
+
+                <!-- Crypto Fields -->
+                <div class="crypto-field" style="display:none">
+                    <div class="vx-fg">
+                        <label class="vx-label"><i class="fas fa-wallet"></i> Wallet Address</label>
+                        {{ form.wallet_address }}
+                    </div>
+                </div>
+
+                <div class="vx-fg">
+                    <label class="vx-label"><i class="fas fa-user"></i> Account Holder</label>
+                    {{ form.account_holder }}
+                </div>
+
+                <div class="vx-fg">
+                    <label class="vx-label"><i class="fas fa-dollar-sign"></i> Amount (USD)</label>
+                    <div style="position:relative">
+                        {{ form.amount }}
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-paper-plane"></i> Submit Withdrawal</button>
+                    <a href="{% url 'dashboard' %}" class="vx-btn vx-btn-outline justify-content-center" style="color:var(--vx-red);border-color:rgba(239,68,68,.2)"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
         </div>
     </div>
-    <!-- End:Title -->
 
-    <div class="row">
-        <div class="col-xxl-6">
-            <!-- Withdrawal Form -->
-            <div class="card mb-4">
-                <div class="card-body">
-                    <h5 class="fw-semibold mb-3 text-capitalize">Withdrawal Request Form</h5>
-                    {% if submitted %}
-                        <h3 class="btn btn-success">Form Was Successfully Submitted</h3>
-                        <p>Our team will process your withdrawal as soon as possible.</p>
-                    {% else %}
-                        <!-- Display messages -->
-                        {% if messages %}
-                            {% for message in messages %}
-                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                                    {{ message }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            {% endfor %}
-                        {% endif %}
-
-                        <div class="row">
-                            <div class="col-6">
-                                <p class="fw-semibold">Available Balance</p>
-                            </div>
-                            <div class="col-6 text-end">
-                                <p class="fw-semibold">${{ user.deposit }}</p>
-                            </div>
-                        </div>
-
-                        <form class="forms-sample" method="post">
-                            {% csrf_token %}
-                            <div class="input-group mb-3">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Method</span>
-                                {{ form.method }}
-                            </div>
-                            <div class="input-group mb-3 bank-field" style="display: none;">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Bank Name</span>
-                                {{ form.bank_name }}
-                            </div>
-                            <div class="input-group mb-3 bank-field" style="display: none;">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Account Number</span>
-                                {{ form.account_number }}
-                            </div>
-                            <div class="input-group mb-3 crypto-field" style="display: none;">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Wallet Address</span>
-                                {{ form.wallet_address }}
-                            </div>
-                            <div class="input-group mb-3">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Account Holder</span>
-                                {{ form.account_holder }}
-                            </div>
-                            <div class="input-group mb-3">
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Amount</span>
-                                {{ form.amount }}
-                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">USD</span>
-                            </div>
-                            <div class="row">
-                                <div class="col-md">
-                                    <button type="submit" class="btn btn-success w-100 text-capitalize mb-1">Withdraw</button>
-                                </div>
-                                <div class="col-md">
-                                    <button type="button" class="btn bg-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</button>
-                                </div>
-                            </div>
-                        </form>
-                    {% endif %}
+    <!-- Sidebar Info -->
+    <div class="col-lg-5">
+        <div class="vx-card mb-3">
+            <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-clock" style="color:var(--vx-gold)"></i> Processing Times</h6>
+            <div style="font-size:.78rem;color:var(--vx-muted)">
+                <div class="d-flex justify-content-between py-2" style="border-bottom:1px solid var(--vx-border)">
+                    <span><i class="fas fa-university" style="width:16px;color:var(--vx-accent)"></i> Bank Transfer</span>
+                    <span style="color:#fff">1-3 business days</span>
+                </div>
+                <div class="d-flex justify-content-between py-2" style="border-bottom:1px solid var(--vx-border)">
+                    <span><i class="fab fa-btc" style="width:16px;color:#f7931a"></i> Bitcoin</span>
+                    <span style="color:#fff">~30 minutes</span>
+                </div>
+                <div class="d-flex justify-content-between py-2" style="border-bottom:1px solid var(--vx-border)">
+                    <span><i class="fab fa-ethereum" style="width:16px;color:#627eea"></i> Ethereum</span>
+                    <span style="color:#fff">~15 minutes</span>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span><i class="fas fa-coins" style="width:16px;color:#bfbbbb"></i> Litecoin / BCH</span>
+                    <span style="color:#fff">~20 minutes</span>
                 </div>
             </div>
         </div>
+
+        <div class="vx-card">
+            <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-shield-alt" style="color:var(--vx-green)"></i> Security Notice</h6>
+            <div style="font-size:.78rem;color:var(--vx-muted);line-height:1.7">
+                <p><i class="fas fa-check-circle" style="color:var(--vx-green)"></i> All withdrawals are reviewed for security</p>
+                <p><i class="fas fa-check-circle" style="color:var(--vx-green)"></i> Two-step verification may be required</p>
+                <p><i class="fas fa-check-circle" style="color:var(--vx-green)"></i> Funds sent only to verified accounts</p>
+                <p style="margin:0"><i class="fas fa-check-circle" style="color:var(--vx-green)"></i> 24/7 fraud monitoring active</p>
+            </div>
+        </div>
     </div>
-    <!-- row end -->
-
-    <!-- JavaScript for dynamic form fields -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const methodSelect = document.getElementById('id_method');
-            const bankFields = document.querySelectorAll('.bank-field');
-            const cryptoFields = document.querySelectorAll('.crypto-field');
-
-            function toggleFields() {
-                const method = methodSelect.value;
-                bankFields.forEach(field => field.style.display = method === 'BANK' ? 'flex' : 'none');
-                cryptoFields.forEach(field => field.style.display = ['BTC', 'BCH', 'LTC', 'ETH'].includes(method) ? 'flex' : 'none');
-            }
-
-            methodSelect.addEventListener('change', toggleFields);
-            toggleFields(); // Initial call to set correct visibility
-        });
-    </script>
 </div>
-{% endblock content %}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function selectMethod(method,el){
+    // Update hidden select
+    const sel=document.getElementById('id_method');
+    if(sel){sel.value=method;}
+    // UI
+    document.querySelectorAll('.method-card').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    // Toggle fields
+    const bankFields=document.querySelectorAll('.bank-field');
+    const cryptoFields=document.querySelectorAll('.crypto-field');
+    bankFields.forEach(f=>f.style.display=method==='BANK'?'block':'none');
+    cryptoFields.forEach(f=>f.style.display=['BTC','BCH','LTC','ETH'].includes(method)?'block':'none');
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+    // Style Django form widgets
+    document.querySelectorAll('#withdrawForm select, #withdrawForm input[type="text"], #withdrawForm input[type="number"]').forEach(el=>{
+        el.classList.add('vx-input');
+    });
+    // Init from current value
+    const sel=document.getElementById('id_method');
+    if(sel && sel.value){
+        const card=document.querySelector(`.method-card[data-method="${sel.value}"]`);
+        if(card)selectMethod(sel.value,card);
+    }
+});
+</script>
+{% endblock %}

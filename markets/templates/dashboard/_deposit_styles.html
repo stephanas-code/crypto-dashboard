@@ -1,0 +1,16 @@
+{% comment %}
+Reusable deposit template fragment. Include with:
+  coin_name, coin_sym, coin_icon, coin_color, wallet_address, deposit_url_name
+{% endcomment %}
+
+{% block extra_css %}
+<style>
+.wallet-addr-box{background:rgba(0,0,0,.3);border:1px solid var(--vx-border);border-radius:.7rem;padding:.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;word-break:break-all;position:relative}
+.wallet-addr-box .copy-btn{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);border-radius:.4rem;padding:.3rem .65rem;font-size:.68rem;cursor:pointer;transition:all .2s;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.15);color:var(--vx-accent)}
+.wallet-addr-box .copy-btn:hover{background:rgba(0,212,255,.2)}
+.qr-container{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.qr-container #qrcode{background:#fff;padding:.65rem;border-radius:.5rem}
+.upload-zone{border:2px dashed var(--vx-border);border-radius:.7rem;padding:1.5rem;text-align:center;background:rgba(0,0,0,.15);cursor:pointer;transition:all .25s}
+.upload-zone:hover{border-color:var(--vx-accent);background:rgba(0,212,255,.03)}
+</style>
+{% endblock %}

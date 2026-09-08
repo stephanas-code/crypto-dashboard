@@ -521,6 +521,7 @@ class BankDepositForm(forms.ModelForm):
         fields = ["name", "proof", "message"]
 
 
+
 # ───────────────────────────────────────────────
 #  WITHDRAWAL FORMS
 # ───────────────────────────────────────────────

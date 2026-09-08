@@ -1,826 +1,290 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
+{% block nav_dashboard %}active{% endblock %}
+{% block title %}Dashboard - Glean Capital Core Markets{% endblock %}
 
+{% block content %}
+<!-- Page Header -->
+<div class="vx-ph">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+            <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Welcome back,</p>
+            <h1>{{ user.traders|default:user.username }} <span style="font-size:.85rem;color:var(--vx-accent)">🤖</span></h1>
+        </div>
+        <div class="ai-pill" style="font-size:.72rem"><span class="dot"></span> AI Market Analysis Running</div>
+    </div>
+</div>
 
-{% block content %}          
-
-          <!-- Main Body-->
-        <div class="d2c_main p-4">
-
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
+<!-- Portfolio Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="vx-card" style="background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.06));border-color:rgba(0,212,255,.12)">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="ct">Total Balance</div>
+                    <div class="cv" style="color:var(--vx-accent)">${{ user.deposit }}</div>
+                    <div style="font-size:.72rem;color:var(--vx-green);margin-top:.35rem"><i class="fas fa-arrow-up"></i> Available</div>
                 </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Traders home</h4>
+                <div class="ci" style="background:rgba(0,212,255,.1);color:var(--vx-accent)"><i class="fas fa-wallet"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="vx-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="ct">Profit / P&L</div>
+                    <div class="cv" style="color:var(--vx-green)">${{ user.profit }}</div>
+                    <div style="font-size:.72rem;color:var(--vx-green);margin-top:.35rem"><i class="fas fa-chart-line"></i> Unrealized</div>
+                </div>
+                <div class="ci" style="background:rgba(16,185,129,.1);color:var(--vx-green)"><i class="fas fa-arrow-trend-up"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="vx-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="ct">Loss</div>
+                    <div class="cv" style="color:var(--vx-red)">${{ user.loss }}</div>
+                    <div style="font-size:.72rem;color:var(--vx-muted);margin-top:.35rem"><i class="fas fa-shield-alt"></i> Managed</div>
+                </div>
+                <div class="ci" style="background:rgba(239,68,68,.1);color:var(--vx-red)"><i class="fas fa-arrow-trend-down"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="vx-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="ct">Account Plan</div>
+                    <div class="cv" style="font-size:1.1rem;color:var(--vx-gold)">{{ user.package|default:"Micro" }}</div>
+                    <div style="font-size:.72rem;color:var(--vx-muted);margin-top:.35rem"><i class="fas fa-crown"></i> {{ user.first_name }} {{ user.last_name }}</div>
+                </div>
+                <div class="ci" style="background:rgba(245,158,11,.1);color:var(--vx-gold)"><i class="fas fa-gem"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Market Prices Grid -->
+<div class="vx-card mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 style="font-weight:700;margin:0"><i class="fas fa-bolt" style="color:var(--vx-gold)"></i> Live Market Prices</h6>
+        <span class="vx-badge vx-badge-green"><i class="fas fa-circle" style="font-size:.4rem;vertical-align:middle"></i> Real-time</span>
+    </div>
+    <div class="row g-3" id="livePriceGrid">
+        <!-- Populated by JS -->
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-3 mb-4">
+    <!-- TradingView Chart -->
+    <div class="col-lg-6">
+        <div class="vx-card" style="padding:0;overflow:hidden">
+            <div style="padding:1rem 1.25rem .5rem">
+                <h6 style="font-weight:700;margin:0"><i class="fas fa-chart-candlestick" style="color:var(--vx-accent)"></i> BTC/USD — Live Chart</h6>
+            </div>
+            <div id="tvChart" style="height:420px;background:#0a0e17;overflow:hidden;max-width:100%"></div>
+        </div>
+    </div>
+    <!-- Quick Actions -->
+    <div class="col-lg-6">
+        <div class="vx-card mb-3" style="background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,58,237,.06))">
+            <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-zap" style="color:var(--vx-gold)"></i> Quick Actions</h6>
+            <div class="d-grid gap-2">
+                <a href="{% url 'DepositBitcoin' %}" class="vx-btn vx-btn-green w-100 justify-content-center"><i class="fas fa-arrow-down"></i> Deposit Funds</a>
+                <a href="{% url 'withdrawal' %}" class="vx-btn vx-btn-outline w-100 justify-content-center"><i class="fas fa-arrow-up"></i> Withdraw</a>
+                <a href="{% url 'copytrade' %}" class="vx-btn vx-btn-primary w-100 justify-content-center"><i class="fas fa-users"></i> Copy Trade</a>
+                <a href="{% url 'package' %}" class="vx-btn vx-btn-outline w-100 justify-content-center"><i class="fas fa-robot"></i> AI Bots</a>
+            </div>
+        </div>
+        <!-- AI Sentiment -->
+        <div class="vx-card">
+            <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-brain" style="color:var(--vx-accent2)"></i> AI Market Sentiment</h6>
+            <div id="sentimentBars">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between" style="font-size:.75rem;margin-bottom:.3rem">
+                        <span>Bitcoin</span><span style="color:var(--vx-green)">Bullish 72%</span>
+                    </div>
+                    <div style="height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden">
+                        <div style="width:72%;height:100%;background:linear-gradient(90deg,var(--vx-green),var(--vx-accent));border-radius:3px"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between" style="font-size:.75rem;margin-bottom:.3rem">
+                        <span>Ethereum</span><span style="color:var(--vx-green)">Bullish 65%</span>
+                    </div>
+                    <div style="height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden">
+                        <div style="width:65%;height:100%;background:linear-gradient(90deg,var(--vx-green),var(--vx-accent));border-radius:3px"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between" style="font-size:.75rem;margin-bottom:.3rem">
+                        <span>EUR/USD</span><span style="color:var(--vx-gold)">Neutral 51%</span>
+                    </div>
+                    <div style="height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden">
+                        <div style="width:51%;height:100%;background:linear-gradient(90deg,var(--vx-gold),#fbbf24);border-radius:3px"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between" style="font-size:.75rem;margin-bottom:.3rem">
+                        <span>S&P 500</span><span style="color:var(--vx-green)">Bullish 68%</span>
+                    </div>
+                    <div style="height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden">
+                        <div style="width:68%;height:100%;background:linear-gradient(90deg,var(--vx-green),var(--vx-accent));border-radius:3px"></div>
+                    </div>
                 </div>
             </div>
-            <!-- End:Title -->
+        </div>
+    </div>
+</div>
 
-            <div class="row">
-                <div class="col-md-6 col-xxl-4 d2c_balance_card">
-                    <!-- card item 1 -->
-                    <div class="card d2c_wallet_card mb-4" style="background: linear-gradient(180deg, #6271ebe0 0%, #fc76b7 373.31%), url('./assets/images/triangle_bg.png');background-repeat: no-repeat;background-size: cover;">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-4">
-                                        <p class="mb-1 text-white">Balance</p>
-                                        <h5 class="fw-semibold">${{ user.deposit }}</h5>
-                                    </div>
-                                </div>
-                                <div class="col-3">
-                                    <div class="bg-white text-primary d-flex align-items-center justify-content-center rounded ms-auto" style="width: 40px;height: 40px;">
-                                        <i class="fab fa-btc"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-5">
-                                <div class="col">
-                                    <small>Username</small>
-                                    <h6>{{ user.traders }}</h6>
-                                </div>
-                                <div class="col-5 col-xxl-4">
-                                    <small>Valid Thru</small>
-                                    <h6>N/A</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-xxl-4 d2c_balance_card">
-                    <!-- card item 2 -->
-                    <div class="card d2c_wallet_card mb-4" style="background: linear-gradient(180deg, #23cb62e0 0%, #6271ebd6 270.67%), url(./assets/images/triangle_bg.png);background-repeat: no-repeat;background-size: cover;">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-4">
-                                        <p class="mb-1 text-white">Package</p>
-                                        <h5 class="fw-semibold">{{ user.package }}</h5>
-                                    </div>
-                                </div>
-                                <div class="col-3">
-                                    <div class="bg-white text-success d-flex align-items-center justify-content-center rounded ms-auto" style="width: 40px;height: 40px;">
-                                        <i class="fab fa-btc"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-5">
-                                <div class="col">
-                                    <small>Card Holder</small>
-                                    <h6>{{ user.first_name }} {{ user.last_name }}</h6>
-                                </div>
-                                <div class="col-5 col-xxl-4">
-                                    <small>Valid Thru</small>
-                                    <h6>Deposit within 3 weeks</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Profit & Loss-->
-                
-                <div class="col-md-6 col-xxl-4 d2c_balance_card">
-                    <!-- card item 2 -->
-                    <div class="card d2c_wallet_card mb-4" style="background: linear-gradient(100deg, #17cb62e0 0%, #3641ebd6 270.67%), url(./assets/images/triangle_bg.png);background-repeat: no-repeat;background-size: cover;">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-4">
-                                        <p class="mb-1 text-white">Account Profit</p>
-                                        <h5 class="fw-semibold">Free Margin</h5>
-                                    </div>
-                                </div>
-                                <div class="col-3">
-                                    <div class="bg-white text-success d-flex align-items-center justify-content-center rounded ms-auto" style="width: 40px;height: 40px;">
-                                        <i class="fas fa-arrow-up text-success"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-5">
-                                <div class="col">
-                                    <small>profit</small>
-                                    <h6>{{ user.profit }} </h6>
-                                </div>
-                                <div class="col-5 col-xxl-4">
-                                    <small>Withdrawable </small>
-                                    <small>contact support</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-xxl-4 d2c_balance_card">
-                    <!-- card item 1 -->
-                    <div class="card d2c_wallet_card mb-4" style="background: linear-gradient(180deg, #6271ebe0 0%, #fc76b7 373.31%), url('./assets/images/triangle_bg.png');background-repeat: no-repeat;background-size: cover;">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-4">
-                                        <p class="mb-1 text-white">Account Loss</p>
-                                        <h5 class="fw-semibold">Net Loss</h5>
-                                    </div>
-                                </div>
-                                <div class="col-3">
-                                    <div class="bg-white text-primary d-flex align-items-center justify-content-center rounded ms-auto" style="width: 40px;height: 40px;">
-                                        <i class="fas fa-arrow-down text-danger"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-5">
-                                <div class="col">
-                                    <small>deficit</small>
-                                    <h6>{{ user.loss }}</h6>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<!-- Forex & Stock Prices -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="vx-card">
+            <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-exchange-alt" style="color:var(--vx-accent)"></i> Forex Pairs — Live</h6>
+            <div id="forexWidget" style="height:320px;overflow:hidden;max-width:100%"></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="vx-card">
+            <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-building" style="color:var(--vx-gold)"></i> Top Stocks — Live</h6>
+            <div id="stockWidget" style="height:320px;overflow:hidden;max-width:100%"></div>
+        </div>
+    </div>
+</div>
 
+<!-- Bot Trading History -->
+{% if trades %}
+<div class="vx-card mb-4">
+    <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-robot" style="color:var(--vx-accent2)"></i> Bot Trading History</h6>
+    <div class="table-responsive">
+        <table class="vx-table">
+            <thead><tr><th>#</th><th>Amount</th><th>Type</th></tr></thead>
+            <tbody>
+            {% for trade in trades %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td style="font-family:'JetBrains Mono',monospace;color:var(--vx-accent)">${{ trade.amount }}</td>
+                    <td><span class="vx-badge vx-badge-green">Bot Trade</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
 
-                <div class="col-xxl-4 d2c_balance_card d2c_balance_card_3">
-                                    <!-- Live Crypto Prices Card -->
-                    <!-- Live Crypto Prices Card with Logos -->
-                    <div class="col-md-12 col-xxl-12">
-                      <div class="card bg-dark text-white mb-4 p-3">
-                        <div class="card-body">
-                          <h5 class="mb-4 fw-bold">Live Crypto Prices (USD)</h5>
-                          <div class="row g-4">
-                            <!-- Bitcoin -->
-                            <div class="col-md-3 col-sm-6 text-start d-flex align-items-center">
-                              <img src="https://logos-world.net/wp-content/uploads/2020/08/Bitcoin-Logo.png" alt="BTC" width="30" class="me-2">
-                              <div>
-                                <strong>Bitcoin</strong><br>
-                                <span class="text-info">$<span id="btc-price">...</span></span>
-                              </div>
-                            </div>
-                            <!-- Ethereum -->
-                            <div class="col-md-3 col-sm-6 text-start d-flex align-items-center">
-                              <img src="https://cdn.pixabay.com/photo/2021/12/03/10/32/ethereum-6842405_1280.png" alt="ETH" width="30" class="me-2">
-                              <div>
-                                <strong>Ethereum</strong><br>
-                                <span class="text-info">$<span id="eth-price">...</span></span>
-                              </div>
-                            </div>
-                            <!-- Tether -->
-                            <div class="col-md-3 col-sm-6 text-start d-flex align-items-center">
-                              <img src="https://www.gg-promo.com/assets/images/contents/red-envelope/tether-usdt-logo.png" alt="USDT" width="30" class="me-2">
-                              <div>
-                                <strong>Tether</strong><br>
-                                <span class="text-info">$<span id="usdt-price">...</span></span>
-                              </div>
-                            </div>
-                            <!-- Binance Coin -->
-                            <div class="col-md-3 col-sm-6 text-start d-flex align-items-center">
-                              <img src="https://th.bing.com/th/id/OIP.Mm_Y6PFr7DCGP1dyIZLM_gHaHW?rs=1&pid=ImgDetMain" alt="BNB" width="30" class="me-2">
-                              <div>
-                                <strong>BNB</strong><br>
-                                <span class="text-info">$<span id="bnb-price">...</span></span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+{% endblock %}
 
-                    <!-- card item 3 -->
-                <div class="col-xxl-8 mb-5 d2c_exchange_chart_and_table">
-                    <div class="card bg-success bg-opacity-10" style="width: 100%">
-                        <div class="card-body">
-
-                            <div class="stock-chart stock-dash-chart" style="background-color: black; ">
-                                <!-- TradingView Widget BEGIN (https://www.tradingview.com/widget/advanced-chart/) -->
-                                <div class="tradingview-widget-container">
-                                <div id="tradingview_169f9" style="height: 500px;"></div>
-                                <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/CURRENCYCOM-OIL_CRUDE/" rel="noopener" target="_blank"><span class="blue-text"></span></a></div>
-                                <script src="https://s3.tradingview.com/tv.js"></script>
-                                <script>
-                                new TradingView.widget(
-                                {
-                                "autosize": true,
-                                "symbol": "OANDA:BTCUSD",
-                                "interval": "5",
-                                "timezone": "exchange",
-                                "theme": "dark",
-                                "style": "1",
-                                "locale": "en",
-                                "toolbar_bg": "#f1f3f6",
-                                "enable_publishing": false,
-                                "hide_top_toolbar": true,
-                                "save_image": false,
-                                "container_id": "tradingview_169f9"
-                                }
-                                );
-                                </script>
-                                </div>
-                                <!-- TradingView Widget END -->  
-                            </div>
-
-
-
-
-
-                            
-                        </div>
-                    </div>
-
-    
+{% block extra_js %}
 <script>
-  async function fetchPrices() {
-    try {
-      const url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin&vs_currencies=usd";
-      const response = await fetch(url);
-      const data = await response.json();
+// Live price grid (Crypto)
+const coins = [
+    {id:'bitcoin',sym:'BTC',name:'Bitcoin',icon:'fab fa-btc',color:'#f7931a'},
+    {id:'ethereum',sym:'ETH',name:'Ethereum',icon:'fab fa-ethereum',color:'#627eea'},
+    {id:'binancecoin',sym:'BNB',name:'BNB',icon:'fas fa-coins',color:'#f3ba2f'},
+    {id:'solana',sym:'SOL',name:'Solana',icon:'fas fa-sun',color:'#9945ff'},
+    {id:'ripple',sym:'XRP',name:'Ripple',icon:'fas fa-water',color:'#00aae4'},
+    {id:'cardano',sym:'ADA',name:'Cardano',icon:'fas fa-cube',color:'#0033ad'},
+    {id:'polkadot',sym:'DOT',name:'Polkadot',icon:'fas fa-circle-nodes',color:'#e6007a'},
+    {id:'litecoin',sym:'LTC',name:'Litecoin',icon:'fab fa-litecoin-sign',color:'#bfbbbb'},
+];
 
-      document.getElementById("btc-price").innerText = data.bitcoin.usd.toLocaleString();
-      document.getElementById("eth-price").innerText = data.ethereum.usd.toLocaleString();
-      document.getElementById("usdt-price").innerText = data.tether.usd.toLocaleString();
-      document.getElementById("bnb-price").innerText = data.binancecoin.usd.toLocaleString();
-    } catch (err) {
-      console.error("Failed to fetch crypto prices:", err);
+async function fetchGrid(){
+    try{
+        const ids=coins.map(c=>c.id).join(',');
+        const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+        const d=await r.json();
+        const el=document.getElementById('livePriceGrid');
+        let h='';
+        coins.forEach(c=>{
+            const v=d[c.id];if(!v)return;
+            const ch=v.usd_24h_change?v.usd_24h_change.toFixed(2):'0.00';
+            const up=parseFloat(ch)>=0;
+            h+=`<div class="col-6 col-md-4 col-xl-3">
+                <div style="background:rgba(0,0,0,.2);border:1px solid var(--vx-border);border-radius:.7rem;padding:.85rem;transition:all .2s" onmouseover="this.style.borderColor='${c.color}40'" onmouseout="this.style.borderColor='var(--vx-border)'">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:32px;height:32px;background:${c.color}18;border-radius:.5rem;display:flex;align-items:center;justify-content:center;color:${c.color};font-size:.85rem"><i class="${c.icon}"></i></div>
+                        <div>
+                            <div style="font-weight:700;font-size:.8rem">${c.sym}</div>
+                            <div style="font-size:.65rem;color:var(--vx-muted)">${c.name}</div>
+                        </div>
+                    </div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1rem">$${v.usd.toLocaleString()}</div>
+                    <div style="font-size:.72rem;color:${up?'var(--vx-green)':'var(--vx-red)'};margin-top:.2rem">${up?'▲':'▼'} ${ch}%</div>
+                </div>
+            </div>`;
+        });
+        el.innerHTML=h;
+    }catch(e){console.error(e)}
+}
+fetchGrid();setInterval(fetchGrid,25000);
+
+// TradingView Chart
+document.addEventListener('DOMContentLoaded',function(){
+    if(typeof TradingView!=='undefined'){
+        new TradingView.widget({
+            autosize:true,
+            symbol:"BINANCE:BTCUSDT",
+            interval:"15",
+            timezone:"exchange",
+            theme:"dark",
+            style:"1",
+            locale:"en",
+            toolbar_bg:"#0a0e17",
+            enable_publishing:false,
+            hide_top_toolbar:false,
+            hide_side_toolbar:false,
+            save_image:false,
+            container_id:"tvChart",
+            backgroundColor:"#0a0e17",
+            gridColor:"rgba(255,255,255,0.03)"
+        });
     }
-  }
 
-  fetchPrices(); // Initial load
-  setInterval(fetchPrices, 30000); // Refresh every 30 seconds
+    // Forex widget via TradingView Mini chart
+    if(document.getElementById('forexWidget') && typeof TradingView!=='undefined'){
+        const fDiv=document.getElementById('forexWidget');
+        fDiv.innerHTML='';
+        const pairs=['FX:EURUSD','FX:GBPUSD','FX:USDJPY','FX:AUDUSD','FX:USDCHF','FX:USDCAD'];
+        let fhtml='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;height:100%">';
+        pairs.forEach((p,i)=>{
+            fhtml+=`<div id="fxw${i}" style="min-height:140px"></div>`;
+        });
+        fhtml+='</div>';
+        fDiv.innerHTML=fhtml;
+        pairs.forEach((p,i)=>{
+            new TradingView.widget({
+                autosize:true,symbol:p,interval:"60",timezone:"exchange",theme:"dark",style:"3",locale:"en",
+                enable_publishing:false,hide_top_toolbar:true,hide_side_toolbar:true,save_image:false,
+                container_id:`fxw${i}`,backgroundColor:"transparent",gridColor:"rgba(255,255,255,0.02)"
+            });
+        });
+    }
+
+    // Stock widget
+    if(document.getElementById('stockWidget') && typeof TradingView!=='undefined'){
+        const sDiv=document.getElementById('stockWidget');
+        sDiv.innerHTML='';
+        const stocks=['NASDAQ:AAPL','NASDAQ:TSLA','NASDAQ:AMZN','NASDAQ:MSFT','NYSE:JPM','NASDAQ:GOOGL'];
+        let shtml='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;height:100%">';
+        stocks.forEach((s,i)=>{
+            shtml+=`<div id="stw${i}" style="min-height:140px"></div>`;
+        });
+        shtml+='</div>';
+        sDiv.innerHTML=shtml;
+        stocks.forEach((s,i)=>{
+            new TradingView.widget({
+                autosize:true,symbol:s,interval:"D",timezone:"exchange",theme:"dark",style:"3",locale:"en",
+                enable_publishing:false,hide_top_toolbar:true,hide_side_toolbar:true,save_image:false,
+                container_id:`stw${i}`,backgroundColor:"transparent",gridColor:"rgba(255,255,255,0.02)"
+            });
+        });
+    }
+});
 </script>
-
-
-                    
-                </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <!-- small card item -->
-                <div class="col-md-6 col-xxl-3 mb-4 d2c_balance_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-5">
-                                <div class="me-3">
-                                    <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-btc"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">BTC-USD</h6>
-                                    <small class="mb-0 text-muted">Bitcoin USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <button class="btn px-3 py-1 me-2 bg-success bg-opacity-25 rounded-pill text-secondary">+1256.25%</button>
-                                    <span class="text-success fs-4" style="transform: rotate(45deg);">
-                                        <i class="fas fa-arrow-alt-circle-up"></i>
-                                    </span>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- <div id="d2c_market_lineChart"></div> -->
-                                </div>
-                            </div>
-
-                            <h4 class="mb-0 fw-semibold mt-2">$12,208.73</h4>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (2) -->
-                <div class="col-md-6 col-xxl-3 mb-4 d2c_balance_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-5">
-                                <div class="me-3">
-                                    <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-bitcoin"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">BNB-USD</h6>
-                                    <small class="mb-0 text-muted">Binance USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <button class="btn px-3 py-1 me-2 bg-success bg-opacity-25 rounded-pill text-secondary">+453.25%</button>
-                                    <span class="text-success fs-4" style="transform: rotate(45deg);">
-                                        <i class="fas fa-arrow-alt-circle-up"></i>
-                                    </span>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- <div id="d2c_market_lineChart"></div> -->
-                                </div>
-                            </div>
-
-                            <h4 class="mb-0 fw-semibold mt-2">$34,212.73</h4>
-                            
-                        </div>
-                    </div>
-                </div>
-                <!-- small card item (3) -->
-                <div class="col-md-6 col-xxl-3 mb-4 d2c_balance_card">
-                    <div class="card bg-danger bg-opacity-10">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-5">
-                                <div class="me-3">
-                                    <div class="rounded bg-danger bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-ethereum"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">ETH-USD</h6>
-                                    <small class="mb-0 text-muted">Ethereum USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <button class="btn px-3 py-1 me-2 bg-danger bg-opacity-25 rounded-pill text-secondary">-765.25%</button>
-                                    <span class="text-danger fs-4" style="transform: rotate(-45deg);">
-                                        <i class="fas fa-arrow-alt-circle-down"></i>
-                                    </span>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- <div id="d2c_market_lineChart"></div> -->
-                                </div>
-                            </div>
-
-                            <h4 class="mb-0 fw-semibold mt-2">$22,143.71</h4>
-                            
-                        </div>
-                    </div>
-                </div>
-                <!-- small card item (4) -->
-                <div class="col-md-6 col-xxl-3 mb-4 d2c_balance_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-5">
-                                <div class="me-3">
-                                    <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-monero"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">XMR-USD</h6>
-                                    <small class="mb-0 text-muted">Monero USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <button class="btn px-3 py-1 me-2 bg-success bg-opacity-25 rounded-pill text-secondary">+223.25%</button>
-                                    <span class="text-success fs-4" style="transform: rotate(45deg);">
-                                        <i class="fas fa-arrow-alt-circle-up"></i>
-                                    </span>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- <div id="d2c_market_lineChart"></div> -->
-                                </div>
-                            </div>
-
-                            <h4 class="mb-0 fw-semibold mt-2">$21,212.73</h4>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (5) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_balance_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                <div class="me-3">
-                                    <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-monero"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">XMR-USD</h6>
-                                    <small class="mb-0 text-muted">Monero USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <button class="btn px-3 py-1 me-2 bg-success bg-opacity-25 rounded-pill text-secondary">+223.25%</button>
-                                            <span class="text-success fs-4" style="transform: rotate(45deg);">
-                                                <i class="fas fa-arrow-alt-circle-up"></i>
-                                            </span>
-                                        </div>
-                                        <h4 class="mb-0 fw-semibold mt-2">$21,212.73</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div id="d2c_dashboard_small_chart_1"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (6) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_balance_card">
-                    <div class="card bg-danger bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                <div class="me-3">
-                                    <div class="rounded bg-danger bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-ethereum"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">ETH-USD</h6>
-                                    <small class="mb-0 text-muted">Ethereum USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <button class="btn px-3 py-1 me-2 bg-danger bg-opacity-25 rounded-pill text-secondary">-765.25%</button>
-                                            <span class="text-danger fs-4" style="transform: rotate(-45deg);">
-                                                <i class="fas fa-arrow-alt-circle-down"></i>
-                                            </span>
-                                        </div>
-                                        <h4 class="mb-0 fw-semibold mt-2">$22,143.71</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div id="d2c_dashboard_small_chart_2"></div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card  (7) -->
-                <div class="col-xxl-4 mb-4 d2c_balance_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                <div class="me-3">
-                                    <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                        <i class="fab fa-btc"></i>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0">BTC-USD</h6>
-                                    <small class="mb-0 text-muted">Bitcoin USD</small>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <button class="btn px-3 py-1 me-2 bg-success bg-opacity-25 rounded-pill text-secondary">+1256.25%</button>
-                                            <span class="text-success fs-4" style="transform: rotate(45deg);">
-                                                <i class="fas fa-arrow-alt-circle-up"></i>
-                                            </span>
-                                        </div>
-                                        <h4 class="mb-0 fw-semibold mt-2">$12,208.73</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div id="d2c_dashboard_small_chart_3"></div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="row">
-                <div class="col-xxl-8 mb-4 d2c_market_overview_column">
-                    <div class="row mb-4">
-                        <div class="col-md-6 mb-4 mb-md-0">
-                            <!-- wallet balance -->
-                            <div class="card bg-danger bg-opacity-10">
-                                <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-4">
-                                            <div class="d2c_progress_bar_wrapper text-center">
-                                                <!-- you can change progressbar value from css -->
-                                                <div class="d2c_progress_bar d2c_dashboard_progressbar_1 fw-bold text-danger"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-8 d-flex align-items-center">
-                                            <div>
-                                                <h6 class="mb-1">Wallet Balance Holding</h6>
-                                                <h3 class="fw-semibold mb-0">$91,785,094.78</h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <!-- wallet balance -->
-                            <div class="card bg-success bg-opacity-10">
-                                <div class="card-body">
-                                    <div class="row align-items-center">
-                                        <div class="col-4">
-                                            <div class="d2c_progress_bar_wrapper text-center">
-                                                <!-- you can change progressbar value from css -->
-                                                <div class="d2c_progress_bar d2c_dashboard_progressbar_2 fw-bold text-success"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-8">
-                                            <div>
-                                                <h6 class="mb-1">Earn Balance Withdrawn</h6>
-                                                <h3 class="fw-semibold mb-0">$12,899,008.73</h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- market overview chart -->
-                    <div class="card bg-primary bg-opacity-10">
-                        <div class="card-body">
-                            <h5 class="text-capitalize fw-semibold">Market Overview</h5>
-                            <div id="d2c_overview_chart"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-4 mb-4 d2c_buy_sell_column">
-                    <div class="card bg-warning bg-opacity-10 overflow-hidden">
-                        <div class="card-body">
-                            <h5 class="text-capitalize fw-semibold mb-4">Buy / Sell</h5>
-                            <ul class="nav nav-pills d2c_buy_sell__tab mb-3 bg-warning bg-opacity-25 rounded" id="pills-tab" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-buy-tab" data-bs-toggle="pill" data-bs-target="#pills-buy" type="button" role="tab" aria-controls="pills-buy" aria-selected="true">Buy</button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-sell-tab" data-bs-toggle="pill" data-bs-target="#pills-sell" type="button" role="tab" aria-controls="pills-sell" aria-selected="false">Sell</button>
-                                </li>
-                            </ul>
-                            <div class="tab-content d2c_transaction_table_content" id="pills-tabContent">
-                                <div class="tab-pane show active animate__animated animate__zoomIn" id="pills-buy" role="tabpanel" aria-labelledby="pills-buy-tab">
-                                    <form action="#">
-                                        <div class="row">
-                                            <div class="col">
-                                                <p class="text-secondary fw-semibold">Buy Coin</p>
-                                            </div>
-                                            <div class="col-7 text-end">
-                                                <p class="text-secondary fw-semibold">$4235.23</p>
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Payment method :</label>
-                                            <div class="input-group">
-                                                <span class="input-group-text w-100 p-0 border-0 bg-transparent">
-                                                    <select class="form-select rounded rounded-end bg-warning bg-opacity-25 form-control pe-5" aria-label="Default select example">
-                                                        <option selected>Credit Card</option>
-                                                        <option value="1">Debit Card</option>
-                                                    </select>
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Add Amount :</label>
-                                            <div class="input-group">
-                                                <span class="input-group-text p-0 border-0 bg-transparent">
-                                                    <select class="form-select rounded-0 text-secondary rounded-start bg-warning bg-opacity-50 form-control pe-5" aria-label="Default select example">
-                                                        <option selected>BTC</option>
-                                                        <option value="1">ETH</option>
-                                                        <option value="2">BNB</option>
-                                                    </select>
-                                                </span>
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="Amount">
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Price</label>
-                                            <div class="input-group">
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$0.00" required>
-                                                <span class="input-group-text border-0 bg-warning bg-opacity-25">USD</span>
-                                            </div>
-                                        </div>
-        
-                                        <div class="mb-3">
-                                            <label class="form-label">To</label>
-                                            <div class="input-group">
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$0.00" required>
-                                                <span class="input-group-text border-0 bg-warning bg-opacity-25">USD</span>
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Buy Total Amount :</label>
-                                            <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$10,775" required>
-                                        </div>
-                                        
-                                        <button type="submit" class="btn btn-primary w-100 fw-semibold text-capitalize">Buy Coin</button>
-                                    </form>
-                                </div>
-                                <div class="tab-pane animate__animated animate__zoomIn" id="pills-sell" role="tabpanel" aria-labelledby="pills-sell-tab">
-                                    <form action="#">
-                                        <div class="row">
-                                            <div class="col">
-                                                <p class="text-secondary fw-semibold">Sell Coin</p>
-                                            </div>
-                                            <div class="col-7 text-end">
-                                                <p class="text-secondary fw-semibold">$7869.12</p>
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Payment method :</label>
-                                            <div class="input-group">
-                                                <span class="input-group-text w-100 p-0 border-0 bg-transparent">
-                                                    <select class="form-select rounded rounded-end bg-warning bg-opacity-25 form-control pe-5" aria-label="Default select example">
-                                                        <option selected>Credit Card</option>
-                                                        <option value="1">Debit Card</option>
-                                                    </select>
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Add Amount :</label>
-                                            <div class="input-group">
-                                                <span class="input-group-text p-0 border-0 bg-transparent">
-                                                    <select class="form-select rounded-0 text-secondary rounded-start bg-warning bg-opacity-50 form-control pe-5" aria-label="Default select example">
-                                                        <option selected>BTC</option>
-                                                        <option value="1">ETH</option>
-                                                        <option value="2">BNB</option>
-                                                    </select>
-                                                </span>
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="Amount">
-                                            </div>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label">Price</label>
-                                            <div class="input-group">
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$0.00">
-                                                <span class="input-group-text border-0 bg-warning bg-opacity-25">USD</span>
-                                            </div>
-                                        </div>
-        
-                                        <div class="mb-3">
-                                            <label class="form-label">To</label>
-                                            <div class="input-group">
-                                                <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$0.00">
-                                                <span class="input-group-text border-0 bg-warning bg-opacity-25">USD</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label class="form-label">Sell Total Amount :</label>
-                                            <input type="number" class="form-control bg-warning bg-opacity-25" placeholder="$6,775">
-                                        </div>
-                                        
-                                        <button type="submit" class="btn btn-primary w-100 fw-semibold text-capitalize">Sell Coin</button>
-                                    </form>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card d2c_trading_activities_wrapper bg-primary bg-opacity-10">
-                <div class="card-body">
-                    <h5 class="text-capitalize fw-semibold mb-4">Recent Trading Activities</h5>
-                    <div class="table-responsive">
-                        <table class="table align-middle" id="d2c_trading_activities">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 12.5rem;">Transaction ID</th>
-                                    <th>Type</th>
-                                    <th>Coins</th>
-                                    <th style="min-width: 12.5rem;">To</th>
-                                    <th style="min-width: 150px;">Date</th>
-                                    <th>Amount</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>TRX001</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>Bitcoin</td>
-                                    <td>John Doe</td>
-                                    <td>2022-03-01</td>
-                                    <td>$10,000</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>ETH002</td>
-                                    <td class="text-danger">Sold</td>
-                                    <td>Ethereum</td>
-                                    <td>Jane Smith</td>
-                                    <td>2022-02-28</td>
-                                    <td>$5,500</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>BTC003</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>Bitcoin</td>
-                                    <td>Michael Johnson</td>
-                                    <td>2022-02-27</td>
-                                    <td>$7,200</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>XRP004</td>
-                                    <td class="text-danger">Sold</td>
-                                    <td>Ripple</td>
-                                    <td>Sarah Davis</td>
-                                    <td>2023-02-26</td>
-                                    <td>$2,300</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>LTC005</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>Litecoin</td>
-                                    <td>Andrew Thompson</td>
-                                    <td>2023-02-25</td>
-                                    <td>$3,800</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                                <tr>
-                                    <td>ETH006</td>
-                                    <td class="text-danger">Sold</td>
-                                    <td>Ethereum</td>
-                                    <td>Emily Wilson</td>
-                                    <td>2023-02-24</td>
-                                    <td>$6,000</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                                <tr>
-                                    <td>BTC007</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>Bitcoin</td>
-                                    <td>David Johnson</td>
-                                    <td>2024-02-23</td>
-                                    <td>$4,500</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>XRP008</td>
-                                    <td class="text-danger">Sold</td>
-                                    <td>Ripple</td>
-                                    <td>Emma Thompson</td>
-                                    <td>2024-02-22</td>
-                                    <td>$1,800</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                                <tr>
-                                    <td>LTC009</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>Litecoin</td>
-                                    <td>Oliver Smith</td>
-                                    <td>2025-02-21</td>
-                                    <td>$2,200</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                                <tr>
-                                    <td>BTC010</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>YEN</td>
-                                    <td>David Malan</td>
-                                    <td>2025-03-21</td>
-                                    <td>$8,500</td>
-                                    <td class="text-success">Complete</td>
-                                </tr>
-                                <tr>
-                                    <td>XRP011</td>
-                                    <td class="text-danger">Sold</td>
-                                    <td>LIRA</td>
-                                    <td>Emma Alex</td>
-                                    <td>2025-04-12</td>
-                                    <td>$2,600</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                                <tr>
-                                    <td>LTC012</td>
-                                    <td class="text-success">Buy</td>
-                                    <td>EURO</td>
-                                    <td>Steven Smith</td>
-                                    <td>2025-02-30</td>
-                                    <td>$4,200</td>
-                                    <td class="text-danger">Pending</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-          
-
-
-{% endblock content %}
+{% endblock %}

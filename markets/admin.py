@@ -98,7 +98,7 @@ class ClientUserAdmin(BaseUserAdmin):
                 )
             }),
             (_("Account Status"), {
-                "fields": ("status", "package", "deposit", "profit", "loss", "Bitcoin", "Ethereum","Binance", "Other_asset","Rate_Of_Return",)
+                "fields": ("status", "package", "deposit", "profit", "loss", "Bitcoin", "Ethereum","Binance", "Other_asset", "Rate_Of_Return",)
             }),
             (_("Permissions"), {
                 "fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")
@@ -230,12 +230,14 @@ class TradeAdmin(admin.ModelAdmin):
 
 
 
+    
+
 admin.site.register(Bitcoin, SimpleNameAdmin)
 admin.site.register(Ethereum, SimpleNameAdmin)
 admin.site.register(Bitcoin_Cash, SimpleNameAdmin)
 admin.site.register(Litecoin, SimpleNameAdmin)
-admin.site.register(XRP_Wallet, SimpleNameAdmin)
 admin.site.register(Bank_Deposit, SimpleNameAdmin)
+admin.site.register(XRP_Wallet, SimpleNameAdmin)
 
 # New coins
 admin.site.register(Solana, SimpleNameAdmin)
@@ -243,7 +245,6 @@ admin.site.register(Avalanche, SimpleNameAdmin)
 admin.site.register(Polkadot, SimpleNameAdmin)
 admin.site.register(Cardano, SimpleNameAdmin)
 admin.site.register(Toncoin, SimpleNameAdmin)
-
 
 admin.site.register(Withdrawal)
 

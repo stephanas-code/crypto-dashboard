@@ -1,229 +1,84 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
-
+{% block title %}Profile - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.profile-banner{background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.08));border:1px solid var(--vx-border);border-radius:.85rem;padding:2rem;display:flex;gap:1.5rem;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.profile-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.06),transparent);pointer-events:none}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--vx-accent),var(--vx-accent2));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;flex-shrink:0;box-shadow:0 0 24px rgba(0,212,255,.15)}
+.profile-name{font-size:1.3rem;font-weight:700;margin-bottom:.15rem}
+.profile-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.35rem}
+.profile-meta .pm-tag{font-size:.68rem;padding:.2rem .6rem;border-radius:2rem;border:1px solid var(--vx-border);color:var(--vx-muted)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.info-card{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;overflow:hidden}
+.info-card-header{padding:.85rem 1rem;border-bottom:1px solid var(--vx-border);font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:.5rem}
+.info-card-body{padding:1rem}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--vx-border);font-size:.78rem}
+.info-row:last-child{border-bottom:none}
+.info-row .ir-label{color:var(--vx-muted)}
+.info-row .ir-value{font-weight:600;text-align:right;max-width:60%;word-break:break-word}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.stat-mini{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.65rem;padding:1rem;text-align:center}
+.stat-mini .sm-val{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700}
+.stat-mini .sm-lbl{font-size:.65rem;color:var(--vx-muted);text-transform:uppercase;letter-spacing:.3px;margin-top:.2rem}
+</style>
+{% endblock %}
 {% block content %}
+<div class="vx-ph">
+    <h1><i class="fas fa-user-circle" style="color:var(--vx-accent)"></i> Profile</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Your account details and settings</p>
+</div>
 
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
+<!-- Banner -->
+<div class="profile-banner">
+    <div class="profile-avatar">{{ user.username|first|upper }}</div>
+    <div>
+        <div class="profile-name">{{ user.username }}</div>
+        <div style="font-size:.78rem;color:var(--vx-muted)">{{ user.email }}</div>
+        <div class="profile-meta">
+            <span class="pm-tag"><i class="fas fa-shield-alt" style="color:var(--vx-green)"></i> {{ user.status|default:"Active" }}</span>
+            <span class="pm-tag"><i class="fas fa-box" style="color:var(--vx-accent)"></i> {{ user.package|default:"Standard" }}</span>
+            {% for group in user.groups.all %}
+            <span class="pm-tag"><i class="fas fa-users" style="color:var(--vx-accent2)"></i> {{ group.name }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
 
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">User profile</h4>
-                </div>
-            </div>
-            <!-- End:Title -->
+<!-- Quick Stats -->
+<div class="stats-row">
+    <div class="stat-mini"><div class="sm-val" style="color:var(--vx-green)">${{ user.deposit }}</div><div class="sm-lbl">Balance</div></div>
+    <div class="stat-mini"><div class="sm-val" style="color:var(--vx-accent)">{{ user.traders|default:"0" }}</div><div class="sm-lbl">Traders</div></div>
+    <div class="stat-mini"><div class="sm-val" style="color:var(--vx-green)">${{ user.profit|default:"0" }}</div><div class="sm-lbl">Total Profit</div></div>
+    <div class="stat-mini"><div class="sm-val" style="color:var(--vx-red)">${{ user.loss|default:"0" }}</div><div class="sm-lbl">Total Loss</div></div>
+</div>
 
-            <div class="row">
-                <div class="col-xxl-3 mb-4 mb-xxl-0 d2c_profile_details">
-                    <div class="card bg-success bg-opacity-10 d2c_profile_info">
-                        <img src="{% static 'fundrow/assets/images/profile_info_bg.jpg' %}" class="img-fluid rounded-top" alt="profile info bg" style="height: 150px; object-fit: cover;">
-                        <div class="card-body">
-                            <img src="https://th.bing.com/th/id/OIP.wl8oXwc1eOW4pzuIAZTBtgHaHa?rs=1&pid=ImgDetMain" class="img-fluid rounded-circle" style="width: 68px;height: 68px; object-fit: cover;margin-top: -60px;" alt="profile image">
-                            <h5 class="fw-semibold mt-3">{{ user.traders }}</h5>
-                            <h6 class="fw-semibold text-muted">ID: #0165466584</h6>
-                            <h6 class="mt-4 fw-semibold">Important</h6>
-                            <p>Do not trade or deposit if
-                          <br> Account Type : Null  &  Status : Not Verified.</p>
-                            <!-- contact details -->
-                            <div>
-                                 {% for group in user.groups.all %}
-                                <p class="mb-2 text-secondary d-flex align-items-baseline">
-                                   <button class="btn btn-success">{{ group.name }}</button>
-                                </p>
-                                <p class="mb-2 text-secondary d-flex align-items-baseline text-break">
-                                    
-                                     {% empty %}
-                                     <button class="btn btn-danger">Account Type : Null</button>
-                                    
-                                    {% endfor %}
-                         
-                                    <button class="btn btn-success">  {{ user.status }}</button>
-                                </p>
-                                <p class="text-secondary d-flex align-items-baseline">
-                                    <i class="fas fa-map-marker-alt me-2"></i>
-                                  {{ user.Address1}}, {{ user.city}},  {{ user.country.name}}
-                                </p>
-                            </div>
-                            <!-- payment method -->
-                            <div class="d2c_payment_method py-3">
-                                <h6 class="fw-bold">Package:</h6>
-                                <h6 class="">
-                                    <i class="fas fa-credit-card"></i>
-                                    {{ user.package }}
-                                </h6>
-
-                                <h6 class="fw-bold">Status:</h6>
-                                <h6 class="">
-                                    <i class="fas fa-search"></i>
-                                    {{ user.status }}
-                                </h6>
-                                <h6 class="fw-bold"> DOB:</h6>
-                                <h6 class="">
-                                    <i class="fas fa-arrow-alt-circle-up"></i>
-                                     {{ user.date_of_birth }}
-                                </h6>
-                                <h6 class="fw-bold"> Phone:</h6>
-                                <h6 class="">
-                                    <i class="fas fa-bell"></i>
-                                     {{ user.mobile_number}}
-                                </h6>
-                                <h6 class="fw-bold"> Mail:</h6>
-                                <h6 class="">
-                                    <i class="fas fa-home"></i>
-                                     {{ user.email}}
-                                </h6>
-                                
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-
-       
-
-    <script>
-
-        // Area Chart
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_liquidity_chart') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'series1',
-                            data: [31, 40, 28, 51, 42, 109, 100],
-                        },
-                    ],
-                    colors: ['#23CB62'],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#ccc',
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    grid:{
-                        borderColor: '#00000014',  
-                        enabled: false,
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    stroke: {
-                        curve: 'smooth',
-                    },
-                    legend: {
-                        show: false,
-                    },
-                    xaxis: {
-                        type: 'datetime',
-                        categories: ['15 Nov','17 Nov','19 Nov','21 Nov','23 Nov','25 Nov','27 Nov'],
-                    },
-                    tooltip: {
-                        x: {
-                            format: 'dd/MM/yy HH:mm',
-                        },
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-        // volume chart
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_volume_chart') ?? '';
-
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    chart: {
-                        foreColor: '#232323',
-                        type: 'bar',
-                        toolbar: {
-                            show: false,
-                        },
-                        fontFamily: 'Poppins, sans-serif',
-                    },
-                    grid:{
-                        borderColor: '#00000014',  
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    series: [
-                        {
-                            name: 'Income',
-                            data: [300, 350, 500, 200, 750, 600, 350],
-                        },
-                    ],
-                    colors: ['#6271eb'],
-                    legend: {
-                        show: false,
-                        position: 'top',
-                        horizontalAlign: 'right',
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July'],
-                        axisTicks:{
-                            show: false,
-                        }
-                    },
-                    yaxis: {
-                        axisTicks: {
-                            show: false,
-                        },
-                    },
-                    plotOptions: {
-                        bar: {
-                            horizontal: false,
-                            borderRadius: 8,
-                            dataLabels: {
-                                position: 'center',
-                            },
-                        },
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-    </script>
-
-
-{% endblock content %}
+<!-- Info Cards -->
+<div class="info-grid">
+    <div class="info-card">
+        <div class="info-card-header"><i class="fas fa-id-card" style="color:var(--vx-accent)"></i> Personal Information</div>
+        <div class="info-card-body">
+            <div class="info-row"><span class="ir-label">Full Name</span><span class="ir-value">{{ user.first_name }} {{ user.last_name }}</span></div>
+            <div class="info-row"><span class="ir-label">Date of Birth</span><span class="ir-value">{{ user.date_of_birth|default:"Not set" }}</span></div>
+            <div class="info-row"><span class="ir-label">Email</span><span class="ir-value">{{ user.email }}</span></div>
+            <div class="info-row"><span class="ir-label">Mobile</span><span class="ir-value">{{ user.mobile_number|default:"Not set" }}</span></div>
+        </div>
+    </div>
+    <div class="info-card">
+        <div class="info-card-header"><i class="fas fa-map-marker-alt" style="color:var(--vx-accent2)"></i> Address</div>
+        <div class="info-card-body">
+            <div class="info-row"><span class="ir-label">Street</span><span class="ir-value">{{ user.Address1|default:"Not set" }}</span></div>
+            <div class="info-row"><span class="ir-label">City</span><span class="ir-value">{{ user.city|default:"Not set" }}</span></div>
+            <div class="info-row"><span class="ir-label">Country</span><span class="ir-value">{{ user.country.name|default:"Not set" }}</span></div>
+        </div>
+    </div>
+    <div class="info-card">
+        <div class="info-card-header"><i class="fas fa-cog" style="color:var(--vx-gold)"></i> Account Details</div>
+        <div class="info-card-body">
+            <div class="info-row"><span class="ir-label">Status</span><span class="ir-value"><span class="vx-badge vx-badge-green" style="font-size:.65rem">{{ user.status|default:"Active" }}</span></span></div>
+            <div class="info-row"><span class="ir-label">Package</span><span class="ir-value">{{ user.package|default:"Standard" }}</span></div>
+            <div class="info-row"><span class="ir-label">Member Since</span><span class="ir-value">{{ user.date_joined|date:"M d, Y" }}</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

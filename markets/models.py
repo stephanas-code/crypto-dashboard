@@ -24,6 +24,9 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from decimal import Decimal
 
 
+
+
+
 # ───────────────────────────────────────────────
 # General user-account choices
 # ───────────────────────────────────────────────
@@ -246,8 +249,6 @@ class Bank_Deposit(models.Model):
 
 
 
-from django.conf import settings  # points to the AUTH_USER_MODEL
-
 class DepositHistory(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -267,7 +268,6 @@ class DepositHistory(models.Model):
 
 
 
-
 # ───────────────────────────────────────────────
 # Withdrawal records
 # ───────────────────────────────────────────────
@@ -280,11 +280,6 @@ class Withdrawal(models.Model):
         ('BCH', 'Bitcoin Cash'),
         ('LTC', 'Litecoin'),
         ('ETH', 'Ethereum'),
-        ('SOL', 'Solana'),
-        ('AVAX', 'Avalanche'),
-        ('DOT', 'Polkadot'),
-        ('ADA', 'Cardano'),
-        ('TON', 'Toncoin'),
     )
 
     method = models.CharField(_("Withdrawal Method"), max_length=10, choices=WITHDRAWAL_METHODS)
@@ -302,20 +297,18 @@ class Withdrawal(models.Model):
     def __str__(self):
         return f"{self.account_holder} - {self.method} - ${self.amount}"
 
-
 class CryptoAddress(models.Model):
     ethereum = models.CharField(_("Ethereum"), max_length=100, blank=True)
     bitcoin = models.CharField(_("Bitcoin"), max_length=100, blank=True)
     usdt = models.CharField(_("USDT"), max_length=100, blank=True)
     bitcoin_Cash = models.CharField(_("Bitcoin Cash"), max_length=100, blank=True)
-    xrp_wallet = models.CharField("XRP Wallet", max_length=255, blank=True, null=True)
+    XRP_Wallet = models.CharField(_("XRP Wallet"), max_length=100, blank=True)
     solana = models.CharField(_("Solana"), max_length=100, blank=True)
     avalanche = models.CharField(_("Avalanche"), max_length=100, blank=True)
-    polkadot = models.CharField(_("Polkadot (DOT)"), max_length=100, blank=True)
-    litecoin = models.CharField(_("Litecoin"), max_length=100, blank=True)  # already in Withdrawal but added here too
-    cardano = models.CharField(_("Cardano"), max_length=100, blank=True)
-    toncoin = models.CharField(_("Toncoin"), max_length=100, blank=True)
-
+    polkadot = models.CharField(_("Polkadot"), max_length=100, blank=True)
+    litecoin = models.CharField(_("Litecoin"), max_length=100, blank=True)
+    cardano = models.CharField(_("Cardano"), max_length=100, blank=True)   
+    toncoin = models.CharField(_("Toncoin"), max_length=100, blank=True)       
 
 # ═══════════════════════════════════════════════
 # COPY-TRADING SCHEMA
@@ -457,6 +450,9 @@ class CopiedTrade(models.Model):
     def __str__(self):
         return f"{self.copy_rel.follower} copy of {self.trade_signal}"
 
+
+
+
 # ═══════════════════════════════════════════════
 # BOT TRADING
 # ═══════════════════════════════════════════════
@@ -540,3 +536,4 @@ class Trade(models.Model):
                 self.profit = (Decimal(self.open_price) - Decimal(self.close_price)) * Decimal(self.volume)
         self.status = self.STATUS_CLOSED
         self.save()
+

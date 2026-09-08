@@ -1,68 +1,58 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
-
+{% block title %}Autobot Trading - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.single-bot{max-width:480px;margin:0 auto}
+.bot-card{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.85rem;overflow:hidden;transition:all .3s}
+.bot-card:hover{border-color:var(--vx-accent);box-shadow:0 8px 32px rgba(0,212,255,.08)}
+.bot-header{padding:1.5rem;background:linear-gradient(135deg,rgba(98,126,234,.06),rgba(124,58,237,.06));border-bottom:1px solid var(--vx-border);text-align:center}
+.bot-avatar{width:64px;height:64px;border-radius:50%;background:rgba(98,126,234,.1);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#627eea;margin:0 auto .75rem}
+.bot-name{font-weight:800;font-size:1.1rem;margin-bottom:.2rem}
+.bot-version{font-size:.72rem;color:var(--vx-muted)}
+.bot-body{padding:1.5rem}
+.bot-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem}
+.bot-stat{background:rgba(0,0,0,.2);border-radius:.5rem;padding:.65rem .8rem;text-align:center}
+.bs-label{font-size:.62rem;color:var(--vx-muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:.15rem}
+.bs-value{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700}
+.bot-price-box{text-align:center;padding:.85rem;background:rgba(0,0,0,.15);border-radius:.5rem;margin-bottom:1.25rem}
+.bp-label{font-size:.65rem;color:var(--vx-muted)}
+.bp-price{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:800;color:var(--vx-accent)}
+.win-bar{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:.3rem}
+.win-bar-fill{height:100%;border-radius:2px;background:var(--vx-accent)}
+</style>
+{% endblock %}
 {% block content %}
+<div class="vx-ph">
+    <h1><i class="fas fa-robot" style="color:var(--vx-accent)"></i> Autobot Trading</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">AI-powered automated trading solution</p>
+</div>
 
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
-
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Trading Bot</h4>
-                </div>
+<div class="single-bot">
+    <div class="bot-card">
+        <div class="bot-header">
+            <div class="bot-avatar"><i class="fas fa-microchip"></i></div>
+            <div class="bot-name">Morgan Autobot</div>
+            <div class="bot-version">v9.8 — Professional Grade AI</div>
+        </div>
+        <div class="bot-body">
+            <div class="bot-stats">
+                <div class="bot-stat"><div class="bs-label">Trades/Day</div><div class="bs-value">2</div></div>
+                <div class="bot-stat"><div class="bs-label">Win Rate</div><div class="bs-value" style="color:var(--vx-green)">50%</div><div class="win-bar"><div class="win-bar-fill" style="width:50%"></div></div></div>
+                <div class="bot-stat"><div class="bs-label">Min Balance</div><div class="bs-value">$999.99</div></div>
+                <div class="bot-stat"><div class="bs-label">AI Model</div><div class="bs-value" style="font-size:.72rem">GPT-Pro</div></div>
             </div>
-            <!-- End:Title -->
+            <div class="bot-price-box"><div class="bp-label">Price</div><div class="bp-price">$459.99</div></div>
 
-            <!-- Row -->
-            <div class="row">
-                <div class="col-xxl-4 mb-4">
-                    <!-- basic modal -->
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="text-capitalize mb-4">Morgan autobot v9.8 software</h5>
-                            <!-- Button trigger modal -->
-                            <button type="button" class="btn bg-primary bg-opacity-10 text-primary" data-bs-toggle="modal" data-bs-target="#basicModal">
-                                Click here
-                            </button>
-                            
-                            <!-- Modal -->
-                            <div class="modal fade" id="basicModal" aria-labelledby="basicModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="basicModalLabel">Morgan autobot: $459.99</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <img width="300px"  height="150px"  src="https://img1.wsimg.com/isteam/ip/8a37bab2-f5bb-48cd-8ff2-0cf9faf19e8d/tradingbotimage.jpg">
-                                            2 Daily Trades | 50% Winning | Automated Trading <br>
-                                            Min Deposit: $999.99
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
-                                          <a href="{% url 'DepositBitcoin' %}"> <button type="button" class="btn btn-success">Purchase</button> </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- basic modal -->
-                </div>
-                                
+            <div style="font-size:.78rem;color:var(--vx-muted);margin-bottom:1.25rem;line-height:1.6">
+                <p>Morgan Autobot uses advanced market analysis with GPT-powered sentiment tracking. Features adaptive position sizing, multi-timeframe analysis, and real-time risk management.</p>
             </div>
-            <!-- End:Row -->
 
-            
-
-        {% endblock content %}
+            <div class="d-flex gap-2">
+                <a href="{% url 'DepositBitcoin' %}" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-shopping-cart"></i> Purchase — $459.99</a>
+                <a href="{% url 'package' %}" class="vx-btn vx-btn-outline justify-content-center"><i class="fas fa-th-list"></i> All Bots</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

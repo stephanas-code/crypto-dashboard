@@ -1,1277 +1,245 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
+{% block nav_market %}active{% endblock %}
+{% block title %}Markets - Glean Capital Core Markets{% endblock %}
 
+{% block extra_css %}
+<style>
+.market-tab{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;border-radius:.6rem;font-size:.78rem;font-weight:600;color:var(--vx-muted);background:transparent;border:1px solid transparent;cursor:pointer;transition:all .25s}
+.market-tab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.market-tab.active{color:#fff;background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.18)}
+.pair-card{background:rgba(0,0,0,.2);border:1px solid var(--vx-border);border-radius:.75rem;padding:.85rem;transition:all .3s}
+.pair-card:hover{border-color:rgba(0,212,255,.25);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ticker-row{display:flex;align-items:center;justify-content:space-between;padding:.65rem .85rem;border-bottom:1px solid var(--vx-border);transition:background .2s}
+.ticker-row:last-child{border-bottom:none}
+.ticker-row:hover{background:rgba(0,212,255,.03)}
+.exchange-link{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;background:rgba(0,0,0,.2);border:1px solid var(--vx-border);border-radius:.7rem;text-decoration:none;color:#fff;transition:all .25s}
+.exchange-link:hover{border-color:var(--vx-accent);background:rgba(0,212,255,.04);color:#fff;transform:translateY(-1px)}
+</style>
+{% endblock %}
 
 {% block content %}
+<div class="vx-ph">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+            <h1><i class="fas fa-globe" style="color:var(--vx-accent)"></i> Markets</h1>
+            <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Real-time prices across Forex, Crypto & Stocks</p>
+        </div>
+        <div class="ai-pill" style="font-size:.72rem"><span class="dot"></span> Live Feed Active</div>
+    </div>
+</div>
 
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
+<!-- Market Tabs -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <button class="market-tab active" onclick="showTab('crypto',this)"><i class="fab fa-bitcoin"></i> Crypto</button>
+    <button class="market-tab" onclick="showTab('forex',this)"><i class="fas fa-exchange-alt"></i> Forex</button>
+    <button class="market-tab" onclick="showTab('stocks',this)"><i class="fas fa-chart-bar"></i> Stocks</button>
+    <button class="market-tab" onclick="showTab('exchanges',this)"><i class="fas fa-building-columns"></i> Exchanges</button>
+</div>
 
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Market</h4>
-                </div>
+<!-- CRYPTO TAB -->
+<div id="tab-crypto" class="tab-panel">
+    <!-- Live Crypto Prices -->
+    <div class="vx-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 style="font-weight:700;margin:0"><i class="fab fa-bitcoin" style="color:#f7931a"></i> Cryptocurrency Prices</h6>
+            <span class="vx-badge vx-badge-green"><i class="fas fa-circle" style="font-size:.35rem;vertical-align:middle"></i> Live</span>
+        </div>
+        <div id="cryptoLiveTable"></div>
+    </div>
+    <!-- TradingView Heatmap -->
+    <div class="vx-card">
+        <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-chart-candlestick" style="color:var(--vx-accent)"></i> Crypto Market Chart</h6>
+        <div id="tvCryptoChart" style="height:460px"></div>
+    </div>
+</div>
+
+<!-- FOREX TAB -->
+<div id="tab-forex" class="tab-panel" style="display:none">
+    <div class="vx-card mb-4">
+        <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-exchange-alt" style="color:var(--vx-accent)"></i> Major Forex Pairs — Live Charts</h6>
+        <div class="row g-3">
+            <div class="col-md-6"><div id="fxChart1" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="fxChart2" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="fxChart3" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="fxChart4" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="fxChart5" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="fxChart6" style="height:320px"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- STOCKS TAB -->
+<div id="tab-stocks" class="tab-panel" style="display:none">
+    <div class="vx-card mb-4">
+        <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-building" style="color:var(--vx-gold)"></i> Top Stocks — Live Charts</h6>
+        <div class="row g-3">
+            <div class="col-md-6"><div id="stkChart1" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="stkChart2" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="stkChart3" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="stkChart4" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="stkChart5" style="height:320px"></div></div>
+            <div class="col-md-6"><div id="stkChart6" style="height:320px"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- EXCHANGES TAB -->
+<div id="tab-exchanges" class="tab-panel" style="display:none">
+    <div class="vx-card">
+        <h6 style="font-weight:700;margin-bottom:.85rem"><i class="fas fa-building-columns" style="color:var(--vx-accent2)"></i> Trusted Exchange Platforms</h6>
+        <p style="color:var(--vx-muted);font-size:.78rem;margin-bottom:1.2rem">Purchase cryptocurrencies from these trusted platforms and deposit to your Veltrix wallet.</p>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://www.coinbase.com" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(0,82,255,.15);display:flex;align-items:center;justify-content:center;color:#0052ff;font-size:1.1rem"><i class="fas fa-coins"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">Coinbase</div><div style="font-size:.68rem;color:var(--vx-muted)">Buy BTC, ETH & more</div></div>
+                </a>
             </div>
-            <!-- End:Title -->
-
-            <div class="row">
-                <!-- small card item -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                               
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0"><a href="https://www.coinbase.com/" class="image-tile">Coinbase.com</h6>
-                                    
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="w-100 d-flex align-items-center">
-                                            <img width="400px" height="150px" src="https://images.ctfassets.net/ss5kfr270og3/5D1NVpzSsVtOxMOvgWHhjd/bc08c498c91ef57e2b784075713ce892/Coinbase.png?fm=webp&w=1354&q=60" alt="image small"></a>
-                                        </div>
-        
-                                    </div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (2) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                <div>
-                                    <h6 class="text-uppercase fw-semibold mb-0"><a href="https://crypto.com/" class="image-tile">Crypto.com</h6>
-                                    
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <img width="400px" height="150px" src="data:image/jpeg;base64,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" alt="image small"></a>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-            
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-                <!-- small card item (3) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-danger bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                
-                                <div>
-                                    <a href="https://www.moonpay.com/" class="image-tile">Moonpay.com
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <img width="400px" height="150px" src="data:image/png;base64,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" alt="image small"></a>
-                                        </div>
-                                       
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (4) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                        
-                                <div>
-                                    <a href="https://cex.io/" class="image-tile">CEX.io
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <img width="400px" height="150px" src="data:image/jpeg;base64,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" alt="image small"></a>
-                                        </div>
-            
-                                    </div>
-                                </div>
-                                
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (5) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-danger bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                
-                                <div>
-                                    <a href="https://www.binance.com/en/crypto/BUY" class="image-tile">Binance.com
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                           <img width="400px" height="150px" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzQ84UszUWXXt-UD_PcgAVdwyQ_Z8axL_ECA&s" alt="image small"></a>
-
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card  (6) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                
-                                <div>
-                                    <a href="https://ramp.network/buy" class="image-tile">Ramp.network
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <img width="400px" height="150px" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP8-wB4WZpBU0Hq2PIzex180IAfiS-KahZEA&s" alt="image small"></a>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (7) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-danger bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                
-                                <div>
-                                    <a href="https://bitpay.com/buy-crypto/" class="image-tile">Bitpay.com
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div>
-                                           <img width="400px" height="150px" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIREBUQEBARERUQEBIVFhYWFRURFRcWFhUYFxUWFxUaHSggGBoxHRcWITEhJTUrLi4uFyIzODMsNygtMC4BCgoKDg0OGhAQGzIlHyUtMi0tNysyNy0rLTItLS8tLS0vLS0wLS0tLS0tKy0tLy0tLy0tLS0tLS0tLS0tLS0tLf/AABEIAKcBLgMBIgACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABAMFBgcIAQL/xABOEAABAwICAwcODAUEAgMBAAABAAIDBBESIQUTMQYiQVFUYdIHFhcyNHFydJGSlLLC0xQVIzM1UlVzgaGzwUKTosPRYoOE4bHwJVOCJP/EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAAxEQACAQIDBQcEAQUAAAAAAAAAAQIDEQQTURIUMYHwITJBUmFxoTM0kdEiBRVCYuH/2gAMAwEAAhEDEQA/AN4oiIAqU84ZtuSdgG0qqocO+c554HFg5g3I/ndAC+U/UZzZvPluF5ab67PNP+VXRSQULS/XZ5p/ylpfrs80/wCVS0xpSKlgfUzuLY4m3cQC42uALAbcyF7FpKJ1OKoO+SdCJQ4tcN4W4rltrjLg2oCpab67PNP+UtL9dnmn/Kx2u3SaLn1etnDtTMyZm9nbaRl8Lsmi+05HJXbRe6CmqXlkEwkc1uIjC9uVwL74DhIQkmWl+uzzT/lLS/XZ5p/yq6IQULTfXZ5p/wAoapzfnGgD6wzb+PF+arrxzQRY5goD7ZKCqisVNOWPMZPam34bR+VleYnXCgkqIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAKDQAhhub/KynyvdYKcsM3a6SmptEzTwSGORsjLPAaSMVQ1rsnAjYT5VaEXKSivEhuyuZai527IGlOXP8yHoJ2QNKcuk8yHoLs3CpquuRnmo6Ic0EWIBBGYOYP4L0LnbsgaU5dJ5kPQUzRO67S9TKIYq12Ise7NsDRvGF1rllhewaOdwUPA1ErtrrkM1G/bpdaROldP4WOFU5xkbiDP8A+ZsgHydiWPYDmZWNFr3JtttehUaf09GzWPnla3AXkltNk0XvcBtwQQQQcwcrXsq7pLzL8jMWhvVFzt2QNKcuk8yHoJ2QNKcuk8yHoK+4VNV1yGajolAuduyBpTl0nmQ9BZJ1Ot2FfUaShgnqnSRvEuJpZEAcMT3DNrQdoCrPBVIxcm12BVE3Y2FU3FTJne7gRzDC3L/3jV/ojkrFWN+Xef8AUP8AwFe6DYuM1JiIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCwfqh0736HqI42PkcZY7NY1z3G1SwmwFycgT+CzhQKPtP9x/rFWhLZkpaENXVjmn4jq+R1fo83RT4jq+R1fo83RXUNhYEm1+dABx7Nua7/AO4PymWT6nL3xHV8jq/R5uipOj6LSED9ZDTVbHFpbcU0jsiQf4mG2YBvtFl0zqwmrCh/1BvjEZXqc6trNLBhZqas4mtaHGlfja0W3rH4LtGTecFoIsb39qKvSkkL4JKapeJbXcaWQPAD8ZDS1gAu4AuNrm2ZXROrC91YVd8XkROX6nLnxHV8jq/R5uinxHV8jq/R5uiuotWE1YV/7g/KRk+py78R1fI6v0eborKephouoj0rA+SmqI2gTXc+KRjReGQC7nNAW+cAVGYWc3wvZcqzxzlFxtxJVKzvcs9SPlX+H7LVdaHYrVVD5R3O79grrQbFwGpMRap0j1X3RTSxCha7VTSR315F8Dy29tXls2KP2aH/AGe30g+6XTulbT5RnmxNvItQ9mh/2e30g+6Ts0P+z2+kH3SbnW0+UM2Jt5FqHs0P+z2+kH3Sdmh/2e30g+7Tc62nyhmxNvIrBu13RnR9J8JEQl+UYzCXYO24cVisA7ND/s9vpB90qU8PUmrxRMpxXE28i1D2aH/Z7fSD7pOzQ/7Pb6QfdK+51tPlEZsTbyLUPZof9nt9IPuk7ND/ALPb6QfdJudbT5QzYm3kWEbgt3p0lNJEaYQ6qMPuJNZe7rWtgFlA3W9U51FWSUooxLqsG/MxZfExru1wG3bcaosPU2ti3aW21a5sZFqHs0P+z2+kH3Sdmh/2e30g+6V9zrafKK5sTbyLUPZof9nt9IPuk7ND/s9vpB90m51tPlDNibeRah7ND/s9vpB90tn6A0j8JpYanDg18LJMN8WHE0G17C+1Z1KE6avJFozUuBPREWRYIiIAoFG67Ljhkd6xU9QKQ7w326x/rFAVK2gjnYGStxtBDgLkZgEA5d8qD1s0u3VuvY545CcxYnbkbZXVDdVph9NEwR2DpCRiILg0Nbcm3CVQ3IaclnL45i1xa1r2vAw3BJFnDgNwtlQm6eZ4FdtXsZMvbq3ubUAm0kJBcSMTSCBiNm3B+rw8a9h1+NuN0OHPEG4sWw2AusSxPREQBERAU3RAkOIzGxU5+3b3/Zcq91QqO3Z3/ZcgLNVn5Rw4nfsrpo/YrXVfOP8AD9lqutAMkBzPp/uyp8bqP1XKAp+n+7Knxuo/VcoC+ijwRxMyvcNuJfpPWkTiBsIaMWDWEvcCQMNxkLXPfVfqlbnI6GaIMez5WL5tkZYGNZZocXlxL3E3JJzuO8o24Pdi7Rkkh1eujmYA5mLAcTb4HA2PGQe/zZ1N3m7T4z1I+Dth1IcScQkcXOtcB+EWZls4TbiC57Vc7/Uv/HZ9TEkKIV0mZvbqy/Rf/Ih/daJW9urL9F/8iH91olceB+nzNaveDjktw7rupjA52KjcIHvO9Yc4XHiPDHwb4XHBa5F9PFZPun3c1ddia52piftjjJ3w4A9+1w25ZDPME5rWrGo5RcHbUrFqzuY9V07opHRvw4o3Fpwua9txts5pIKooi3KmyuoX3XUeLt/UCsPVV+l6j/Z/RYr91C+66jxdv6gVh6qv0vUf7P6LFxx+5l7fo0f00YmqtJTGV7Y22u9wAJOEDjJPAALkniCpqvRVRidibkeOwcLEEOaWna0g2IyuCRwrsd7dhmZBun1FTCyso6eKBkcjoJWxtwAXwugkLbDaC4Fx4RbPJYurpUaSYInQQNkjjkdie1zmSYnA3jOIMDgG8DePMkq1qkE0rEsLpbcH9F0fikHqBc0rpbcH9F0fikHqBceP7i9zSjxL6iIvLOgIiIAoFGd4bf8A2O/8lT1ApBvD96/1igGk9GR1EYZILjIjaCDxgjYvjQ+ho6YERjN20kkk8VyVC3U6YfTRM1dg6QkYiC4NDW4ibDaVQ3I6clnLo5i1xa1r2vAw3BJBBHAbhW25bOzfsOV4qkq6pf5dMvz6RhNy3j4+Ekn8yV7HSsacQFjnnc8JJ/dRntqLus+HDiNsQJIGdhlYcX5qrR6651urw/w4b375uqnUS0REAREQHij1Hbt8L2XKRdR6jtm+F7LkBZ6n5x/h+y1Xah2K01Pzj/D9lqu1DsQHM2n+7Knxuo/Vcvqno4XNbebA4sLnXIIBxEABptnYDh4VT3RG1XVEcqqf1XrK49zejS/D8Myzs74TTtDt84OuC0lgaA3PPFjuBYFe9KajFHGlcxx2jogcOuBOpc+4LLF4O9aBi4ecg8wVF9CwR49e2+AODbNJO8LiO3vwYcxe+VhtV40buap5oGP+HRRSBj5JmkseI2axrI3EF7bCxLn5ki7Ra5ANaLczSx1E0FRWD5KIODw6GDC/HI1zXNLn4nAMaQ0G/wAoAcJ2RmJePwTsstNRouIBxZUt3jXmzsJLiCcNsLuEW/7vlaCstfuTpdZh+NYGh0pa0lsT7DC5wLi2fZvcF7C7+CxBOK1DA17mhweGvc0OGxwBsHDmO38VaE0+DIasbz6sv0X/AMiH91olb26sv0X/AMiH91o+ija6WNkj8DHyxte/6rC4BzvwBJ/Bc+C+k/cvV7xJ0dRskBxSNYQQLucGgCx3xBG+zsLZd/MKq/R0YcW67FaF7gRhF3tcQGAF3EBlzq+TblKUuBbpGCK9gWGSGoLTq8RGsD42uN8tgb/qJsDVn3FU8cY1mkYWPfHrmFzQ1rmWO9a0yXNzmHG2QO9utc6OvwV2WYy+gYI8evbfAHBu9zu3ERfHfm2XuNgUBZZQaDoJo2MFaIZnRQOe6RzDGwviD3ixwXcHYmlocbWFzfJWXT+i20srYmzCa8UchIZq8OsGJrSMRzw4Xf8A64dqvGabt4kNGcdQvuuo8Xb+oFYeqr9L1H+z+ixX7qF911Hizf1ArF1Vfpeo/wBn9Fi54/cy9v0Xf00YkVen6JizIqGgAGzQ5sjnZuDTfeht7NNs9u1WVXrQei4Zm4pZ2RWmLXYpI47R6l7g4NcQXHWBjcr7fxXVN2VyiKEFFESy8tscVybts15DbA57BiuQbbFEradsZAa/Hdtzk0YTftSQ5wxZZ8XOsj606bg0tTkF1r4YmntXHNpn4wAOC7xsztigUQkpcGGrBdLbg/ouj8Ug9QLmldLbg/ouj8Ug9QLjx/cXuaUeJfURF5Z0BERAFApe1P3r/WKnqBS9qfvX+sUA0loxlRGGSC9rEcBB4wRsVPQ+ho6YHADd1rkkkm2zMqydUDdDNRwwMpWt1tVOyJrnDEG34bcJuQBfnOdlQ3C7oaiaeopKp0cpgbHJHMxuASRSC7C5uwGxafxI4LnZUJOnmeHzoZ7ENvat26+JlrqNh2t4SeHab9IqrGwNFhsCt5jqcRImjtjeQMN8s8LTl3r8K+iKnCLOhxWOWeHtttsycucfisTQuKKjTYrHGWk4js2W4FWQBERAeKPUds3wvZcpBKj1HbN8L2XICz1Hzj/D9lqu1DsVpqPnH+H7LVdaHYgNDaa3FaRdVTvbRSua+pnc0gssWukcQRvuIhQ+sXSfIZv6Oksz7ND/ALPb/PPu07M7+QN9IPu166niUu6uuZzWhqYZ1jaT5DN5WdJDuG0nyGbys6SzPszv5A3+efdp2aH8gb6QfdpmYnyLrmRaGphnWLpPkM39HSTrF0nyGbys6SzPszv5A3+efdqvQdWB0s0cRoWt1ssbL68m2N4be2rz2o6mJ8q65k2hqZN1UtFzVOjtVTxOlfronYW2vYE3OZWn+sXSfIZv6Okt07vd1Z0ZDHKIRNrZtXYv1dt45174TftbfisJ7M7+QN/nn3aww0qyh/CKa69S01G/azC+sXSfIZv6OkvesbSfIZvKzpLM+zO/kDf5592nZnfyBv8APPu1vt4nyrrmVtDUwzrF0nyGb+jpIdw2k+QzeVnSWZ9md/IG/wA8+7Tszv5A30g+7TMxPlXXMi0NST1IdztXS1Mz6mnfC18DWtLsOZx3tkTwKz9UXcpXT6SnmgpJJI36rC5uCxtEwHa7jBCz3qf7tTpMz3pxB8H1WyTWYtZj/wBItbB+asO6DqrOpaqamFE14hkLMRmLb24bas2XPGVbObUVe3XiaNR2V29hrzrF0nyGb+jpJ1i6T5DN/R0lmfZnfyBv88+7Tszv5A30g+7XRmYnyrrmUtDUwzrF0nyGb+jpJ1jaT5DN/R0lmfZnfyBv88+7Tszv5A30g+7TMxPlXXMWhqYZ1i6T5DN/R0lvncfSvi0fSxStLHx00TXNNrtcGAEGy1werQ/7Pb6QfdrbFBUa2KOW1tZGx9r3tiaDa/DtXLip1WkpqxpTUfBldERcRqEREAUCl7U/ev8AWKnqBS9qfvX+sUBR0zouGriEUwJAIc0jE1zXN2Oa5ti1w4wqO5/QVPRh2qDi6V2J73F8j3njc91yeHyq41FTHE1pkc1gcQ0FxsC4gm3kBVMaRp7XE0RGWYe0jfAlud+ENcfwKtty2dm/YD71Md72O0n+Lab/AOSvkU0XEdlv4l909ZDIbRyxvNr2a9rjbLOwOzMeVSMA4lUFCBkbL4QRfwiqutHP5CvrAOJMA4kB860c/kKa0c/kK+sA4kwDiQHzrRz+QqjM67m2+t3v4XKRgHEqE4s5vhey5AWeo+cf4fstV1oditVR84/w/ZarrQ7EByu3YvV43YvV9GcJt/cVo2ifoVr5aOOSYx1XyhpTIbiWUMOtwHYABe+VuZUuqvo+jjoWOpqSOB5qWAubTGAluCS4xlgvnbLmVj3O9URtLo4UBpXPIZO3GJA0fKve7tcJ2Y7fgvjdz1QW6Rpm04pnQ4ZmyYjIH7Guba2EfW/JeeqVXO2rdl9Tfajs2MEU7QfddP41T/qtUFTtB910/jVP+q1d8uDMTbXV17kp/G/7Ui0ut0dXbuSn8b/tSLS65sH9JF6veJuhNHmpqYacOw66VjMXECcyOe11unrYoGSt0d8X07i9oeJHC8mpAtI50nbiXFkLEXDrjtXAaOpp3RvbJG4tfG9r2uG0OabtPlC2M3qoxFmOSgLqjWMkxiUtZrGNwNcD2zG2uMAys5wzxG8YmFSTWyTBxXEwvddogUddPStcXNieMJO3C9jXtvzgOA/BWhStJ18lTNJUTHFJM8ucQLC+wADgAAAHMAoq6o3UVfiZvibX6gu2t71L/fWDbvPpSr8Yd+yznqC7a3vUv99YNu8+k6vxh37Lkp/cz9v0aPuIsK2J1L9zFFWQyy1cUsjo6jA3CZg3Dq2Oz1fDdx2rXaybclu2qdHMfHAyF7JJMbhI1xOLC1uRa4WFmjjW9eMpQtDiUi0n2mw9O7nNHxaKnkio2tlFE9wkMMhcHau+ISPG9z4brSy2BpDqnvnopaJ9I1utp3RCRspyu3CCWFuflWv1nhoTint/stNp8Dx+w95dTaB7lg8Xh9QLll2w95dTaB7lg8Xh9QLD+ocI8y9HxJyIi8w3CIiAKBS9qfvX+sVPUCl7U/ev9YoCVJC17QHta8ZGzgHC9ttiqQoIbW1MdsssDbZAgZW4ifKrdugqHtbExriwPeA9wOEhvMeDv8y+dz8z8b4y90jW4SCTiIJ2txcP/S53iFm5durXN8h5eZfq9i6U9DFGcTImMPGGgG2WV+LIZcykKEKqXGWmA4cdg4OFsPGQqTK2otnTZ24Ht28S6DAuSKnTvc5t3twHPK+LhyzVVAeIvUQHij1HbN8L2XKQTmo9R2zfC9lyAs9R84/w/ZarrQ7Faqj5x/h+y1XWh2IDlcbFd/i2I2tO1my93Rv2jtiQRhF8rZkZXsCrQ3YrtubpaaWYtq5TDGI3OxAgHE1zThzGZLcYA+sW94/Qy7Fc4ket0ZDexqmHO1960ZgEOuXc4uMthF8k+K4g3Ealh3shwgsDgWjeg788PFfmvtV6l3OUBc3V6SjAGtBaTE4uMTy27XmRobjFi24ta5JXxUbmaK7y3S0DWjE5gwteS3NwaC2XN1t7mGkuGwAgnLNWr/BbZLJNRRavG2YZRsOHekl5aC4dvcZ82Q4zkqWg+66fxqn/AFWr601QsgmMUc7KloDSJGWwm4BIyc4ZbNq+dB910/jVP+q1acY3Km2+rr3JT+N/2pFpylja57WucGtJ3x2WaM3fja9udbj6u3clP43/AGpFqnQuj4ZseuqhTBjbtu1ry82ccIDnsz3oHDm4LnwjtRuaVO8VRoqLM/Co7A3Au0EtvYZ4sjkeDi2Xsvs6KgB7oYQZBsczJm+vc4vBFwNp2cV0buWo2uaX6VgkaXNxBhiabEm5xOlOEZAXAcQXXLbAlfNToegDYS2fN9RE2VvwmCQsY5t5WtIFjhO91jrN2HMHLTMWr/BWxaG6OiDnMNQ1xAZhcMIBJxF2ReB/COH+MKBVRNY8ta8PAA3wFgSRc2zOXB+wWU1+5uhDXSM0lE0MY8mMOZUPJaZCGtdiYCSA0AW28OYvaNO6Jhgax0NbHVY3ytIaGtc0MdZriGyOydmRsyCtCom/+ENGf9QXbW96l/vrCN3IB0rVA5A1Lrnmyus36gu2t71L/fWEbuCPjWqxXLfhRxW24cr257XWFP7ift+i77iIztGQk5VDWDO93Mktb/U1wuSMxYcBF7r5GjIsx8JYSAdmAb4HY27wHXsbE4doKyGq3N6Mthj0mwHGN+XRvFs2mzcTb75pN79qW8eceTcxR2ZbSsDTgAe46twL3SOANhLdrcJaeEgNcXYbgLXNWr/BXZLLU6NjYxzvhDJCGAgNLdpdb61zlc2A79l9VGjoLvLagYW4yMmOJw7APlBiJ4LC2R2ZXuT9AUbJIf8A5GOoZJM5j8Grhc1ojc4OxOkNhiAbvgNvevVrtzlCLuj0lGGtZI7DeKdxcy+9aRIwuLtjd6L4CTbE0Gcxav8AAsYxXwtY4tZIJBY74ADYSNgJ4r94hdP6B7lg8Xh9QLmndBo+OnlMUVTHVNwA6xgAbc3uMnO4uPhXS2ge5YPF4fUC5Mc7xizSjxZOREXmm4REQBQKXtT96/1ip6gUvan71/rFASJqdsjcLhcWXlJSMjFmABU65z9U4RECQxO1dzYY8O9ubHhtwHvFUtC65sTGVLg+UB2Nw2HfHCdg4LeQqLK/qTd2sXFFBDqgPN2xlhfkbkODe9xr4x1QHawE24C7bwnvKSC4ooBdUWO9iviFszszvfizt+H5eE1Ibsic78Wjb+J2fvzIC4IqVPjsdZhviNsOy3AqqAKNUds3wvZcpB2qPUdszwvZcgLPUfOP8P2Wq60OxWqf5x/h+y1XWh2IDnwbgNKchk8+Hpr3rB0pyGTz4umujkXdv9TRdczHJRzj1g6U5DJ58XTTrB0pyGTz4umujkTf6mi65jJRzj1g6U5DJ58XTUrRG4XSTKmB7qKQNZUQuccUVg1sjST2/ECuhEUPH1H4LrmTkowPqu6FqKumhZSwumcypxOALRZureL74jhIWresHSnIZPPi6a6ORUpYudOOykiZU1J3OcesHSnIZPPi6adYOlOQyefF010ci03+pouuZXJRzj1g6U5DJ58XTTrB0pyGTz4umujkTf6mi65jJRrbqPbn6qjNV8KgdDrRT4LlhxYdbi7Vx+s3bxrEt2G4vSE2kKmWKjkeySZzmuDowCDaxzddb2RZRxUlNzsrss6atY5x6wdKchk8+Lpp1g6U5DJ58XTXRyLXf6mi65lclHOPWDpTkMnnxdNOsHSnIZPPi6a6ORN/qaLrmMlHODtwGlLdwyefF010JoiJzKeFjhZzIY2kcRDACPKpaLGtiJVbXXAvGCjwCIi5y4REQBW+l7U/ev8AWKuCg0QuD96/1igKr8xYgEd5eRDDk0NH4f8Aaoz1jGSNjOK7rZ5WF9n/AKFM1Q4ypaa4i58aw8ya08yiVVcyN5YRISADlh2HvlTtUOMqAfGsPMmtPMqUs7Wkg3uG32tFznvRc7e/lmM1WYwEAgnMX4EB5rTzJrTzKNX1bItokeS1zg1oFyG7Tc2HCNp4QpYj748iA+daeZU5HXc2/wBb2XKjpCsERaMLnF54CBkP34h5SFVBDhG9t7OIIvxFhKAtU/zj/D9lqutDsVqn+cf4fstV1odiAmIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAKBSOAaSdglf6xREBQqC1z8WFhzaQSXg3bsyAttU74azjPkRFJBBnDHPLi1rr22l4yFto2cAU1ta22Zz4ciiIChNO0kkAHE3Cb4gbXOWXfKrisZsv8AkiICNVyMeWnC1xbsLrgg3ByIGzIX41KFYzj/ACKIgIlW5khGJrHBuy+IHnGXBxjYeFVmTB2AAAEHYNgFiBb8kRCS1VB+Ud4fstV2odiIoBMREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf/9k=" alt="image small"></a>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (8) -->
-                <div class="col-md-6 col-xxl-4 mb-4 d2c_market_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="d-flex align-items-center mb-4">
-                                
-                                <div>
-                                    <a href="https://buy.bitcoin.com/" class="image-tile">buy.bitcoin.com
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div>
-                                        <div class="d-flex align-items-center">
-                                            <img width="400px" height="150px" src="data:image/jpeg;base64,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" alt="image small"></a>
-                                        </div>
-                                        
-                                    </div>
-                                </div>
-                               
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://crypto.com" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(17,52,143,.15);display:flex;align-items:center;justify-content:center;color:#11348f;font-size:1.1rem"><i class="fas fa-shield-halved"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">Crypto.com</div><div style="font-size:.68rem;color:var(--vx-muted)">Trade 250+ cryptos</div></div>
+                </a>
             </div>
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://www.binance.com" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(243,186,47,.15);display:flex;align-items:center;justify-content:center;color:#f3ba2f;font-size:1.1rem"><i class="fab fa-bitcoin"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">Binance</div><div style="font-size:.68rem;color:var(--vx-muted)">World's largest exchange</div></div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://www.moonpay.com" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(123,97,255,.15);display:flex;align-items:center;justify-content:center;color:#7b61ff;font-size:1.1rem"><i class="fas fa-moon"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">MoonPay</div><div style="font-size:.68rem;color:var(--vx-muted)">Buy with card</div></div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://cex.io" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(0,180,240,.15);display:flex;align-items:center;justify-content:center;color:#00b4f0;font-size:1.1rem"><i class="fas fa-bolt"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">CEX.IO</div><div style="font-size:.68rem;color:var(--vx-muted)">Instant purchases</div></div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://ramp.network" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(79,209,133,.15);display:flex;align-items:center;justify-content:center;color:#4fd185;font-size:1.1rem"><i class="fas fa-rocket"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">Ramp</div><div style="font-size:.68rem;color:var(--vx-muted)">On-ramp crypto</div></div>
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <a href="https://bitpay.com" target="_blank" class="exchange-link">
+                    <div style="width:40px;height:40px;border-radius:.5rem;background:rgba(26,54,93,.15);display:flex;align-items:center;justify-content:center;color:#1a365d;font-size:1.1rem"><i class="fas fa-credit-card"></i></div>
+                    <div><div style="font-weight:700;font-size:.85rem">BitPay</div><div style="font-size:.68rem;color:var(--vx-muted)">Crypto payments</div></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
 
-            
+{% block extra_js %}
+<script>
+function showTab(tab,btn){
+    document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');
+    document.querySelectorAll('.market-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-'+tab).style.display='block';
+    btn.classList.add('active');
+    // init charts on first view
+    if(tab==='forex' && !window._fxInit){initForex();window._fxInit=true;}
+    if(tab==='stocks' && !window._stkInit){initStocks();window._stkInit=true;}
+}
 
-          
+// Live crypto table
+const cryptos=[
+    {id:'bitcoin',sym:'BTC',name:'Bitcoin',color:'#f7931a'},
+    {id:'ethereum',sym:'ETH',name:'Ethereum',color:'#627eea'},
+    {id:'binancecoin',sym:'BNB',name:'BNB',color:'#f3ba2f'},
+    {id:'solana',sym:'SOL',name:'Solana',color:'#9945ff'},
+    {id:'ripple',sym:'XRP',name:'Ripple',color:'#00aae4'},
+    {id:'cardano',sym:'ADA',name:'Cardano',color:'#0033ad'},
+    {id:'polkadot',sym:'DOT',name:'Polkadot',color:'#e6007a'},
+    {id:'avalanche-2',sym:'AVAX',name:'Avalanche',color:'#e84142'},
+    {id:'the-open-network',sym:'TON',name:'Toncoin',color:'#0088cc'},
+    {id:'litecoin',sym:'LTC',name:'Litecoin',color:'#bfbbbb'},
+    {id:'dogecoin',sym:'DOGE',name:'Dogecoin',color:'#c2a633'},
+    {id:'tron',sym:'TRX',name:'TRON',color:'#ff0013'},
+];
 
-       
+async function fetchCryptoTable(){
+    try{
+        const ids=cryptos.map(c=>c.id).join(',');
+        const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true`);
+        const d=await r.json();
+        let h='';
+        cryptos.forEach((c,i)=>{
+            const v=d[c.id];if(!v)return;
+            const ch=v.usd_24h_change?v.usd_24h_change.toFixed(2):'0.00';
+            const up=parseFloat(ch)>=0;
+            const mc=v.usd_market_cap?(v.usd_market_cap/1e9).toFixed(1)+'B':'N/A';
+            const vol=v.usd_24h_vol?(v.usd_24h_vol/1e9).toFixed(2)+'B':'N/A';
+            h+=`<div class="ticker-row">
+                <div class="d-flex align-items-center gap-3" style="min-width:160px">
+                    <span style="font-size:.7rem;color:var(--vx-muted);width:18px">${i+1}</span>
+                    <div style="width:28px;height:28px;border-radius:50%;background:${c.color}18;display:flex;align-items:center;justify-content:center">
+                        <span style="font-weight:800;font-size:.55rem;color:${c.color}">${c.sym.slice(0,2)}</span>
+                    </div>
+                    <div>
+                        <div style="font-weight:700;font-size:.82rem">${c.name}</div>
+                        <div style="font-size:.65rem;color:var(--vx-muted)">${c.sym}</div>
+                    </div>
+                </div>
+                <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.88rem;min-width:100px;text-align:right">$${v.usd.toLocaleString()}</div>
+                <div style="font-size:.78rem;min-width:80px;text-align:right;color:${up?'var(--vx-green)':'var(--vx-red)'}">${up?'▲':'▼'} ${ch}%</div>
+                <div style="font-size:.72rem;color:var(--vx-muted);min-width:80px;text-align:right;display:none" class="d-md-block">$${mc}</div>
+                <div style="font-size:.72rem;color:var(--vx-muted);min-width:80px;text-align:right;display:none" class="d-lg-block">$${vol}</div>
+            </div>`;
+        });
+        document.getElementById('cryptoLiveTable').innerHTML=h;
+    }catch(e){console.error(e)}
+}
+fetchCryptoTable();setInterval(fetchCryptoTable,30000);
 
-    <script>
-        // market page currency chart 1
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_currency_chart_1') ?? '';
+// Crypto chart
+document.addEventListener('DOMContentLoaded',function(){
+    if(typeof TradingView!=='undefined'){
+        new TradingView.widget({
+            autosize:true,symbol:"BINANCE:BTCUSDT",interval:"60",timezone:"exchange",theme:"dark",
+            style:"1",locale:"en",enable_publishing:false,save_image:false,container_id:"tvCryptoChart",
+            backgroundColor:"#0a0e17",gridColor:"rgba(255,255,255,0.03)"
+        });
+    }
+});
 
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    chart: {
-                        foreColor: '#ccc',
-                        type: 'bar',
-                        toolbar: {
-                            show: false,
-                        },
-                        fontFamily: 'Poppins, sans-serif',
-                    },
-                    grid:{
-                        borderColor: '#00000014',
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        }, 
-                    },
-                    series: [
-                        {
-                            name: 'Income',
-                            data: [5343, 8532, 3012, 3002, 9277, 8012, 3203, 4027, 9887, 4509, 9234, 8255],
-                        },
-                    ],
-                    colors: ['#6271eb'],
-                    legend: {
-                        show: false,
-                        position: 'top',
-                        horizontalAlign: 'right',
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            formatter: function (y) {
-                                return y.toFixed(0) + '$';
-                            },
-                        },
-                    },
-                    plotOptions: {
-                        bar: {
-                            horizontal: false,
-                            borderRadius: 8,
-                            dataLabels: {
-                                position: 'center',
-                            },
-                        },
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        offsetY: -20,
-                        style: {
-                            fontSize: '0.75rem',
-                            colors: ['#FFFFFF'],
-                        },
-                    },
-                };
+function initForex(){
+    if(typeof TradingView==='undefined')return;
+    const pairs=[
+        {sym:'FX:EURUSD',id:'fxChart1'},{sym:'FX:GBPUSD',id:'fxChart2'},
+        {sym:'FX:USDJPY',id:'fxChart3'},{sym:'FX:AUDUSD',id:'fxChart4'},
+        {sym:'FX:USDCHF',id:'fxChart5'},{sym:'FX:USDCAD',id:'fxChart6'}
+    ];
+    pairs.forEach(p=>{
+        new TradingView.widget({
+            autosize:true,symbol:p.sym,interval:"60",timezone:"exchange",theme:"dark",style:"1",locale:"en",
+            enable_publishing:false,hide_side_toolbar:true,save_image:false,container_id:p.id,
+            backgroundColor:"#0a0e17",gridColor:"rgba(255,255,255,0.03)"
+        });
+    });
+}
 
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market page currency chart 2
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_currency_chart_2') ?? '';
-
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    chart: {
-                        foreColor: '#ccc',
-                        type: 'bar',
-                        toolbar: {
-                            show: false,
-                        },
-                        fontFamily: 'Poppins, sans-serif',
-                    },
-                    grid:{
-                        borderColor: '#00000014',
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        }, 
-                    },
-                    series: [
-                        {
-                            name: 'Income',
-                            data: [4343, 8532, 2012, 3002, 9277, 8012, 3203, 6565, 7676, 4545, 8765, 8255],
-                        },
-                    ],
-                    colors: ['#6271eb'],
-                    legend: {
-                        show: false,
-                        position: 'top',
-                        horizontalAlign: 'right',
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            formatter: function (y) {
-                                return y.toFixed(0) + '$';
-                            },
-                        },
-                    },
-                    plotOptions: {
-                        bar: {
-                            horizontal: false,
-                            borderRadius: 8,
-                            dataLabels: {
-                                position: 'center',
-                            },
-                        },
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        offsetY: -20,
-                        style: {
-                            fontSize: '0.75rem',
-                            colors: ['#FFFFFF'],
-                        },
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market page currency chart 3
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_currency_chart_3') ?? '';
-
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    chart: {
-                        foreColor: '#ccc',
-                        type: 'bar',
-                        toolbar: {
-                            show: false,
-                        },
-                        fontFamily: 'Poppins, sans-serif',
-                    },
-                    grid:{
-                        borderColor: '#00000014',
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },   
-                    },
-                    series: [
-                        {
-                            name: 'Income',
-                            data: [4343, 8532, 2012, 3002, 9277, 8012, 3203, 6565, 7676, 4545, 8765, 8255],
-                        },
-                    ],
-                    colors: ['#6271eb'],
-                    legend: {
-                        show: false,
-                        position: 'top',
-                        horizontalAlign: 'right',
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            formatter: function (y) {
-                                return y.toFixed(0) + '$';
-                            },
-                        },
-                    },
-                    plotOptions: {
-                        bar: {
-                            horizontal: false,
-                            borderRadius: 8,
-                            dataLabels: {
-                                position: 'center',
-                            },
-                        },
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        offsetY: -20,
-                        style: {
-                            fontSize: '0.75rem',
-                            colors: ['#FFFFFF'],
-                        },
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market page currency chart 4
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_currency_chart_4') ?? '';
-
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    chart: {
-                        foreColor: '#ccc',
-                        type: 'bar',
-                        toolbar: {
-                            show: false,
-                        },
-                        fontFamily: 'Poppins, sans-serif',
-                    },
-                    grid:{
-                        borderColor: '#00000014',
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },   
-                    },
-                    series: [
-                        {
-                            name: 'Income',
-                            data: [4343, 8532, 2012, 3002, 9277, 8012, 3203, 6565, 7676, 4545, 8765, 8255],
-                        },
-                    ],
-                    colors: ['#6271eb'],
-                    legend: {
-                        show: false,
-                        position: 'top',
-                        horizontalAlign: 'right',
-                    },
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    xaxis: {
-                        categories: ['Jan', 'Feb', 'Marc', 'April', 'May', 'Jun', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            formatter: function (y) {
-                                return y.toFixed(0) + '$';
-                            },
-                        },
-                    },
-                    plotOptions: {
-                        bar: {
-                            horizontal: false,
-                            borderRadius: 8,
-                            dataLabels: {
-                                position: 'center',
-                            },
-                        },
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        offsetY: -20,
-                        style: {
-                            fontSize: '0.75rem',
-                            colors: ['#FFFFFF'],
-                        },
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 1
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_1') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 2
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_2') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 3
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_3') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#FC76B7'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 4
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_4') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 5
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_5') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#FC76B7'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-        // market chart 6
-        (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_6') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-         // market chart 7
-         (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_7') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#FC76B7'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-         // market chart 8
-         (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_8') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-         // market chart 9
-         (() => {
-            'use strict';
-            const Chart = document.querySelector('#d2c_market_chart_9') ?? '';
-            if (Chart == '') {
-                return false;
-            } else {
-                var options = {
-                    series: [
-                        {
-                            name: 'Desktop',
-                            data: [90, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,90, 85, 105, 130, 92, 110, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82,80, 85, 105, 130, 92, 80, 120, 102, 98, 145, 92, 82],
-                        },
-                    ],
-                    chart: {
-                        type: 'area',
-                        foreColor: '#373D3F',
-                        stacked: false,
-                        zoom: {
-                            type: 'x',
-                            enabled: true,
-                            autoScaleYaxis: true,
-                        },
-                        toolbar: {
-                            show: false,
-                        },
-                    },
-                    colors: ['#23CB62'],
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    markers: {
-                        size: 0,
-                    },
-                    fill: {
-                        type: 'gradient',
-                        gradient: {
-                            shadeIntensity: 1,
-                            inverseColors: false,
-                            opacityFrom: 0,
-                            opacityTo: 0,
-                            stops: [0, 90, 100],
-                        },
-                    },
-                    grid: {
-                        show: false,
-                        padding: {
-                            top: 0,
-                            right: 0,
-                            bottom: 0,
-                            left: 0
-                        },
-                    },
-                    xaxis: {
-                        show: false,
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        },
-                        axisBorder: {
-                            show: false,
-                        },
-                    },
-                    yaxis: {
-                        labels: {
-                            show: false,
-                        },
-                        axisTicks: {
-                            show: false,
-                        }
-                    },
-                };
-
-                var chart = new ApexCharts(Chart, options);
-                chart.render();
-            }
-        })();
-
-    </script>
-
-  {% endblock %}
+function initStocks(){
+    if(typeof TradingView==='undefined')return;
+    const stocks=[
+        {sym:'NASDAQ:AAPL',id:'stkChart1'},{sym:'NASDAQ:TSLA',id:'stkChart2'},
+        {sym:'NASDAQ:AMZN',id:'stkChart3'},{sym:'NASDAQ:MSFT',id:'stkChart4'},
+        {sym:'NASDAQ:GOOGL',id:'stkChart5'},{sym:'NYSE:JPM',id:'stkChart6'}
+    ];
+    stocks.forEach(s=>{
+        new TradingView.widget({
+            autosize:true,symbol:s.sym,interval:"D",timezone:"exchange",theme:"dark",style:"1",locale:"en",
+            enable_publishing:false,hide_side_toolbar:true,save_image:false,container_id:s.id,
+            backgroundColor:"#0a0e17",gridColor:"rgba(255,255,255,0.03)"
+        });
+    });
+}
+</script>
+{% endblock %}

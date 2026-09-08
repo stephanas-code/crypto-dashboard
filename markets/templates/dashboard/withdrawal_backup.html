@@ -1,0 +1,113 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Main Body -->
+<div class="d2c_main p-4">
+    <!-- Title -->
+    <div class="row align-items-center mb-4">
+        <div class="col-2 d-block d-lg-none">
+            <!-- Offcanvas Toggler -->
+            <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                <i class="fa fa-bars p-0"></i>
+            </button>
+            <!-- End:Offcanvas Toggler -->
+        </div>
+        <div class="col">
+            <p class="mb-0">Welcome Back</p>
+            <h4 class="text-capitalize fw-bold">Withdrawal Form</h4>
+        </div>
+    </div>
+    <!-- End:Title -->
+
+    <div class="row">
+        <div class="col-xxl-6">
+            <!-- Withdrawal Form -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="fw-semibold mb-3 text-capitalize">Withdrawal Request Form</h5>
+                    {% if submitted %}
+                        <h3 class="btn btn-success">Form Was Successfully Submitted</h3>
+                        <p>Our team will process your withdrawal as soon as possible.</p>
+                    {% else %}
+                        <!-- Display messages -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-6">
+                                <p class="fw-semibold">Available Balance</p>
+                            </div>
+                            <div class="col-6 text-end">
+                                <p class="fw-semibold">${{ user.deposit }}</p>
+                            </div>
+                        </div>
+
+                        <form class="forms-sample" method="post">
+                            {% csrf_token %}
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Method</span>
+                                {{ form.method }}
+                            </div>
+                            <div class="input-group mb-3 bank-field" style="display: none;">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Bank Name</span>
+                                {{ form.bank_name }}
+                            </div>
+                            <div class="input-group mb-3 bank-field" style="display: none;">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Account Number</span>
+                                {{ form.account_number }}
+                            </div>
+                            <div class="input-group mb-3 crypto-field" style="display: none;">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Wallet Address</span>
+                                {{ form.wallet_address }}
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Account Holder</span>
+                                {{ form.account_holder }}
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Amount</span>
+                                {{ form.amount }}
+                                <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">USD</span>
+                            </div>
+                            <div class="row">
+                                <div class="col-md">
+                                    <button type="submit" class="btn btn-success w-100 text-capitalize mb-1">Withdraw</button>
+                                </div>
+                                <div class="col-md">
+                                    <button type="button" class="btn bg-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- row end -->
+
+    <!-- JavaScript for dynamic form fields -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const methodSelect = document.getElementById('id_method');
+            const bankFields = document.querySelectorAll('.bank-field');
+            const cryptoFields = document.querySelectorAll('.crypto-field');
+
+            function toggleFields() {
+                const method = methodSelect.value;
+                bankFields.forEach(field => field.style.display = method === 'BANK' ? 'flex' : 'none');
+                cryptoFields.forEach(field => field.style.display = ['BTC', 'BCH', 'LTC', 'ETH'].includes(method) ? 'flex' : 'none');
+            }
+
+            methodSelect.addEventListener('change', toggleFields);
+            toggleFields(); // Initial call to set correct visibility
+        });
+    </script>
+</div>
+{% endblock content %}

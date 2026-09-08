@@ -1,137 +1,169 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
+{% block title %}Deposit Bitcoin - Glean Capital Core Markets{% endblock %}
 
+{% block extra_css %}
+<style>
+.wallet-addr-box{background:rgba(0,0,0,.3);border:1px solid var(--vx-border);border-radius:.7rem;padding:.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--vx-accent);word-break:break-all;position:relative}
+.wallet-addr-box .copy-btn{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);color:var(--vx-accent);border-radius:.4rem;padding:.3rem .65rem;font-size:.68rem;cursor:pointer;transition:all .2s}
+.wallet-addr-box .copy-btn:hover{background:rgba(0,212,255,.2)}
+.qr-container{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.qr-container #qrcode{background:#fff;padding:.65rem;border-radius:.5rem}
+.deposit-step{display:flex;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--vx-border)}
+.deposit-step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;background:rgba(0,212,255,.1);color:var(--vx-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.72rem;flex-shrink:0}
+.upload-zone{border:2px dashed var(--vx-border);border-radius:.7rem;padding:1.5rem;text-align:center;background:rgba(0,0,0,.15);cursor:pointer;transition:all .25s}
+.upload-zone:hover{border-color:var(--vx-accent);background:rgba(0,212,255,.03)}
+</style>
+{% endblock %}
 
 {% block content %}
+<div class="vx-ph">
+    <h1><i class="fab fa-btc" style="color:#f7931a"></i> Bitcoin Deposit</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Send BTC to the address below and submit proof of payment</p>
+</div>
 
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
+{% if submitted %}
+<div class="vx-card" style="text-align:center;padding:2.5rem">
+    <div style="width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;color:var(--vx-green)"><i class="fas fa-check"></i></div>
+    <h4 style="font-weight:700;margin-bottom:.5rem">Deposit Submitted Successfully</h4>
+    <p style="color:var(--vx-muted);font-size:.85rem;margin-bottom:1.5rem">Our team will verify your payment and credit your account shortly.</p>
+    <a href="{% url 'dashboard' %}" class="vx-btn vx-btn-primary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+{% else %}
 
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Form</h4>
-                </div>
+<div class="row g-4">
+    <!-- Left: Wallet Address & QR -->
+    <div class="col-lg-5">
+        <div class="vx-card mb-3">
+            <h6 style="font-weight:700;margin-bottom:1rem"><i class="fas fa-wallet" style="color:var(--vx-accent)"></i> Wallet Address</h6>
+            <div class="wallet-addr-box" id="walletBox">
+                <span id="walletAddr">{{ address.bitcoin }}</span>
+                <button class="copy-btn" onclick="copyText()"><i class="fas fa-copy"></i> Copy</button>
             </div>
-            <!-- End:Title -->
+            <div style="font-size:.68rem;color:var(--vx-muted);margin-top:.5rem"><i class="fas fa-info-circle"></i> Only send BTC (Bitcoin) to this address</div>
+        </div>
 
-            <div class="row">
-                <div class="col-xxl-6">
-                    
+        <div class="vx-card">
+            <div class="qr-container">
+                <div style="font-weight:700;font-size:.82rem"><i class="fas fa-qrcode" style="color:var(--vx-accent)"></i> Scan QR Code</div>
+                <div id="qrcode"></div>
+                <button onclick="generateQRCode()" class="vx-btn vx-btn-outline" style="font-size:.72rem"><i class="fas fa-refresh"></i> Generate QR</button>
+            </div>
+        </div>
 
-                    <!-- Future Trade Form -->
-                    <div class="card mb-4">
-                        <div class="card-body">
-                            <h5 class="fw-semibold mb-3 text-capitalize">Bitcoin Trade Form</h5>
-                    {% if submitted %}
-              
-              
-                        <h3 class="btn btn-success"> Form Was Successfully Submitted </h3>
-                        <p> Our team will reply as soon as possible</p>
-                           
-                           
-                    {% else %}
-                               <input type="text" id="text" value="{{ address.bitcoin }}" disabled>
-                      
+        <div class="vx-card mt-3">
+            <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-list-ol" style="color:var(--vx-gold)"></i> How to Deposit</h6>
+            <div class="deposit-step">
+                <div class="step-num">1</div>
+                <div><div style="font-weight:600;font-size:.8rem">Copy wallet address</div><div style="font-size:.7rem;color:var(--vx-muted)">Click the copy button above</div></div>
+            </div>
+            <div class="deposit-step">
+                <div class="step-num">2</div>
+                <div><div style="font-weight:600;font-size:.8rem">Send BTC</div><div style="font-size:.7rem;color:var(--vx-muted)">Transfer from your exchange or wallet</div></div>
+            </div>
+            <div class="deposit-step">
+                <div class="step-num">3</div>
+                <div><div style="font-weight:600;font-size:.8rem">Upload proof</div><div style="font-size:.7rem;color:var(--vx-muted)">Screenshot or transaction hash</div></div>
+            </div>
+            <div class="deposit-step">
+                <div class="step-num">4</div>
+                <div><div style="font-weight:600;font-size:.8rem">Submit & wait</div><div style="font-size:.7rem;color:var(--vx-muted)">Your account will be credited after confirmation</div></div>
+            </div>
+        </div>
+    </div>
 
-                                                    <!-- Buttons -->
-                                <button onclick="copyText()">Copy Text</button>
-                                <button onclick="generateQRCode()">Generate QR Code</button>
+    <!-- Right: Deposit Form -->
+    <div class="col-lg-7">
+        <div class="vx-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 style="font-weight:700;margin:0"><i class="fas fa-paper-plane" style="color:var(--vx-green)"></i> Submit Deposit</h6>
+                <span class="vx-badge vx-badge-green" style="font-size:.68rem">Balance: ${{ user.deposit }}</span>
+            </div>
 
-                               
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
 
-                                
-
-                            <form class="forms-sample" method="post" enctype="multipart/form-data">
-                                {% csrf_token %}
-                                <div class="row">
-                                    <div class="col-6">
-                                        <p class="fw-semibold">Available Balance</p>
-                                    </div>
-                                    <div class="col-6 text-end">
-                                        <p class="fw-semibold">${{ user.deposit }}</p>
-                                    </div>
-                                </div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Price</span>
-                                    <input type="number" class="form-control" input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  class="form-control" id="exampleInputPassword1" name="message" id="id_message" placeholder="Amount Deposited" required>
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">USD</span>
-                                </div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Amount</span>
-                                    <input type="text" class="form-control" name="name" id="id_name" value="{{ user.username }}" required>
-                                </div>
-                                 <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Proof</span>
-                                    <input type="file" class="form-control" name="proof" id="id_proof" placeholder="Proof of payment" required>
-                                </div>
-                                <label class="form-label">QR cODE</label>
-                                <div class="input-group mb-3">
-                                    
-                                 <div id="qrcode"></div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <p class="fw-semibold">{{ user.deposit }} USD</p>
-                                    </div>
-                                    
-                                </div>
-                                <div class="row">
-                                    <div class="col-md">
-                                        <button type="submit" class="btn btn-success w-100 text-capitalize mb-1">Buy</button>
-                                    </div>
-                                    <div class="col-md">
-                                        <button type="button" class="btn bg-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</button>
-                                    </div>
-                                </div>
-                            </form>
-                               {% endif %}
-                        </div>
+                <div class="vx-fg">
+                    <label class="vx-label">Amount Deposited (USD)</label>
+                    <div style="position:relative">
+                        <span style="position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--vx-green);font-weight:700;font-size:.85rem">$</span>
+                        <input type="number" class="vx-input" name="message" id="id_message" placeholder="0.00" inputmode="numeric" oninput="this.value=this.value.replace(/\D+/g,'')" required style="padding-left:2rem">
                     </div>
-                    
                 </div>
-        
+
+                <div class="vx-fg">
+                    <label class="vx-label">Depositor Name</label>
+                    <input type="text" class="vx-input" name="name" id="id_name" value="{{ user.username }}" required>
+                </div>
+
+                <div class="vx-fg">
+                    <label class="vx-label">Proof of Payment</label>
+                    <label class="upload-zone" for="id_proof">
+                        <i class="fas fa-cloud-upload-alt" style="font-size:1.5rem;color:var(--vx-accent);margin-bottom:.5rem;display:block"></i>
+                        <div style="font-weight:600;font-size:.82rem">Click to upload proof</div>
+                        <div style="font-size:.68rem;color:var(--vx-muted);margin-top:.25rem">Screenshot, PDF, or image file</div>
+                    </label>
+                    <input type="file" style="display:none" name="proof" id="id_proof" required onchange="document.querySelector('.upload-zone div:first-child').textContent=this.files[0]?.name||'Click to upload proof'">
+                </div>
+
+                <div style="background:rgba(0,0,0,.2);border-radius:.6rem;padding:.75rem 1rem;margin-bottom:1.25rem;display:flex;justify-content:space-between">
+                    <span style="font-size:.78rem;color:var(--vx-muted)">Current Balance</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--vx-accent)">${{ user.deposit }}</span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-check-circle"></i> Submit Deposit</button>
+                    <a href="{% url 'dashboard' %}" class="vx-btn vx-btn-outline justify-content-center" style="color:var(--vx-red);border-color:rgba(239,68,68,.2)"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Other Deposit Methods -->
+        <div class="vx-card mt-3">
+            <h6 style="font-weight:700;margin-bottom:.75rem"><i class="fas fa-coins" style="color:var(--vx-gold)"></i> Other Deposit Methods</h6>
+            <div class="row g-2">
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Ethereum' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fab fa-ethereum"></i> ETH</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Litecoin' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-coins"></i> LTC</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_bitcoinCash' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fab fa-btc"></i> BCH</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Solana' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-sun"></i> SOL</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Avalanche' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-mountain"></i> AVAX</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Cardano' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-cube"></i> ADA</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Toncoin' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-paper-plane"></i> TON</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_Bank' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-university"></i> Bank</a></div>
+                <div class="col-6 col-md-4"><a href="{% url 'Deposit_XRP' %}" class="vx-btn vx-btn-outline w-100 justify-content-center" style="font-size:.72rem"><i class="fas fa-water"></i> XRP</a></div>
             </div>
-            <!-- row end -->
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
 
-            <!-- QRCode.js library -->
-                                <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-                                <script>
-                                    function generateQRCode() {
-                                    const container = document.getElementById("qrcode");
-                                    container.innerHTML = ""; // Clear previous QR
-                                    const text = document.getElementById("text").value;
-
-                                    new QRCode(container, {
-                                        text: text,
-                                        width: 200,
-                                        height: 200,
-                                        colorDark: "#000000",
-                                        colorLight: "#ffffff",
-                                        correctLevel: QRCode.CorrectLevel.H
-                                    });
-                                    }
-
-                                    function copyText() {
-                                    const input = document.getElementById("text");
-
-                                    // Temporarily enable the input to select and copy
-                                    input.disabled = false;
-                                    input.select();
-                                    input.setSelectionRange(0, 99999); // for mobile
-                                    document.execCommand("copy");
-                                    input.disabled = true;
-
-                                    alert("Copied: " + input.value);
-                                    }
-                                </script>
-
-           {% endblock content %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function generateQRCode(){
+    const c=document.getElementById("qrcode");
+    c.innerHTML="";
+    const t=document.getElementById("walletAddr").textContent.trim();
+    new QRCode(c,{text:t,width:180,height:180,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+}
+function copyText(){
+    const t=document.getElementById("walletAddr").textContent.trim();
+    navigator.clipboard.writeText(t).then(()=>{
+        const btn=document.querySelector('.copy-btn');
+        btn.innerHTML='<i class="fas fa-check"></i> Copied!';
+        btn.style.color='var(--vx-green)';
+        setTimeout(()=>{btn.innerHTML='<i class="fas fa-copy"></i> Copy';btn.style.color='var(--vx-accent)'},2000);
+    }).catch(()=>{
+        // Fallback
+        const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+        alert("Copied: "+t);
+    });
+}
+// Auto-generate QR on load
+document.addEventListener('DOMContentLoaded',function(){
+    if(document.getElementById('qrcode'))generateQRCode();
+});
+</script>
+{% endblock %}

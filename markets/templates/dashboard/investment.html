@@ -1,314 +1,133 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
-
+{% block title %}Investments - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.inv-card{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;padding:1.25rem;text-align:center;transition:all .25s;position:relative;overflow:hidden}
+.inv-card:hover{border-color:var(--vx-accent);transform:translateY(-2px)}
+.inv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.inv-card.btc::before{background:linear-gradient(90deg,#f7931a,#ffab40)}
+.inv-card.eth::before{background:linear-gradient(90deg,#627eea,#8c9eff)}
+.inv-card.bnb::before{background:linear-gradient(90deg,#f3ba2f,#ffd54f)}
+.inv-card.other::before{background:linear-gradient(90deg,var(--vx-accent),var(--vx-accent2))}
+.inv-card.ror::before{background:linear-gradient(90deg,var(--vx-green),#34d399)}
+.inv-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;font-size:1.2rem}
+.inv-card.btc .inv-icon{background:rgba(247,147,26,.1);color:#f7931a}
+.inv-card.eth .inv-icon{background:rgba(98,126,234,.1);color:#627eea}
+.inv-card.bnb .inv-icon{background:rgba(243,186,47,.1);color:#f3ba2f}
+.inv-card.other .inv-icon{background:rgba(0,212,255,.1);color:var(--vx-accent)}
+.inv-card.ror .inv-icon{background:rgba(16,185,129,.1);color:var(--vx-green)}
+.inv-label{font-size:.7rem;color:var(--vx-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.25rem}
+.inv-value{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:700}
+.chart-wrap{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;overflow:hidden;margin-bottom:1.5rem}
+.chart-header{padding:1rem 1.25rem;border-bottom:1px solid var(--vx-border);display:flex;justify-content:space-between;align-items:center}
+.chart-header h6{font-weight:700;margin:0;font-size:.88rem}
+.ts-row{display:flex;align-items:center;gap:.5rem;font-size:.72rem;flex-wrap:wrap}
+.ts-btn{padding:.2rem .6rem;border-radius:.35rem;border:1px solid var(--vx-border);background:transparent;color:var(--vx-muted);cursor:pointer;transition:all .15s;font-size:.68rem}
+.ts-btn:hover,.ts-btn.active{background:var(--vx-accent);color:#000;border-color:var(--vx-accent)}
+</style>
+{% endblock %}
 {% block content %}
+<div class="vx-ph">
+    <h1><i class="fas fa-chart-pie" style="color:var(--vx-accent)"></i> Investments</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Track your portfolio performance and active trades</p>
+</div>
 
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
+<!-- Portfolio Cards -->
+<div class="inv-grid">
+    <div class="inv-card btc">
+        <div class="inv-icon"><i class="fab fa-bitcoin"></i></div>
+        <div class="inv-label">Bitcoin</div>
+        <div class="inv-value">${{ user.Bitcoin }}</div>
+    </div>
+    <div class="inv-card eth">
+        <div class="inv-icon"><i class="fab fa-ethereum"></i></div>
+        <div class="inv-label">Ethereum</div>
+        <div class="inv-value">${{ user.Ethereum }}</div>
+    </div>
+    <div class="inv-card bnb">
+        <div class="inv-icon"><i class="fas fa-coins"></i></div>
+        <div class="inv-label">Binance</div>
+        <div class="inv-value">${{ user.Binance }}</div>
+    </div>
+    <div class="inv-card other">
+        <div class="inv-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="inv-label">Other Assets</div>
+        <div class="inv-value">${{ user.Other_asset }}</div>
+    </div>
+    <div class="inv-card ror">
+        <div class="inv-icon"><i class="fas fa-percentage"></i></div>
+        <div class="inv-label">Rate of Return</div>
+        <div class="inv-value" style="color:var(--vx-green)">{{ user.Rate_Of_Return }}%</div>
+    </div>
+</div>
 
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Investment</h4>
-                </div>
-            </div>
-            <!-- End:Title -->
+<!-- Chart -->
+<div class="chart-wrap">
+    <div class="chart-header">
+        <h6><i class="fas fa-chart-area" style="color:var(--vx-accent)"></i> Investment Chart</h6>
+        <div class="ts-row">
+            <button class="ts-btn active" onclick="setInterval_('1')">1D</button>
+            <button class="ts-btn" onclick="setInterval_('5')">1W</button>
+            <button class="ts-btn" onclick="setInterval_('60')">1M</button>
+            <button class="ts-btn" onclick="setInterval_('D')">1Y</button>
+        </div>
+    </div>
+    <div id="tradingview_chart" style="height:380px"></div>
+</div>
 
-            <div class="row">
-                <!-- small card item -->
-                <div class="col-xxl-4 mb-4 d2c_investment_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="mb-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3">
-                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                                    <i class="fab fa-btc"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h6 class="text-capitalize fw-semibold mb-0">Bitcoin USD</h6>
-                                                <small class="mb-0 text-muted">Total</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4 text-end">
-                                        <div class="dropdown">
-                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                BTC
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div class="w-100">
-                                        <p class="mb-0 text-secondary">Investment </p>
-                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Bitcoin }}</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- investment ratio chart -->
-                                    <div id="d2c_investment_ratio"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (2) -->
-                <div class="col-xxl-4 mb-4 d2c_investment_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="mb-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3">
-                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                                    <i class="fab fa-btc"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h6 class="text-capitalize fw-semibold mb-0">Ethereum</h6>
-                                                <small class="mb-0 text-muted">ETH-USD</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4 text-end">
-                                        <div class="dropdown">
-                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
-                                                ETH
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div class="w-100">
-                                        <p class="mb-0 text-secondary">Investments</p>
-                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Ethereum }}</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- investment chart -->
-                                    <div id="d2c_investment_chart"></div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item -->
-                <div class="col-xxl-4 mb-4 d2c_investment_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="mb-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3">
-                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                                    <i class="fab fa-btc"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h6 class="text-capitalize fw-semibold mb-0">Binance BNB</h6>
-                                                <small class="mb-0 text-muted">Total</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4 text-end">
-                                        <div class="dropdown">
-                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                BNB
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div class="w-100">
-                                        <p class="mb-0 text-secondary">Investment </p>
-                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Binance }}</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- investment ratio chart -->
-                                    <div id="d2c_investment_ratio"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- small card item (2) -->
-                <div class="col-xxl-4 mb-4 d2c_investment_card">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="mb-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3">
-                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                                    <i class="fab fa-btc"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h6 class="text-capitalize fw-semibold mb-0">Other Asset</h6>
-                                                <small class="mb-0 text-muted">USDT/LTC</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4 text-end">
-                                        <div class="dropdown">
-                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
-                                               USDT/LTC
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div class="w-100">
-                                        <p class="mb-0 text-secondary">Investments</p>
-                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Other_asset }}</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- investment chart -->
-                                    <div id="d2c_investment_chart"></div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-                <!-- small card item (3) -->
-                <div class="col-xxl-4 mb-4 d2c_investment_card d2c_investment_card_3">
-                    <div class="card bg-success bg-opacity-10">
-                        <div class="card-body pb-1">
-                            <div class="mb-4">
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3">
-                                                <div class="rounded bg-success bg-opacity-25 d-flex align-items-center justify-content-center fs-5 text-secondary d2c_card_icon_wrapper">
-                                                    <i class="fab fa-btc"></i>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h6 class="text-capitalize fw-semibold mb-0">Rate of Return</h6>
-                                                <small class="mb-0 text-muted">Bitcoin USD</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-4 text-end">
-                                        <div class="dropdown">
-                                            <button class="btn btn-outline-success dropdown-toggle px-3 py-1" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
-                                                BTC
-                                            </button>
-                                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
-                                                <li><a class="dropdown-item" href="#">ETH</a></li>
-                                                <li><a class="dropdown-item" href="#">BNB</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 d-flex align-items-center">
-                                    <div class="w-100">
-                                        <p class="mb-0 text-secondary">Rate of Return</p>
-                                        <h4 class="mb-0 fw-semibold mt-1">${{ user.Rate_Of_Return }}</h4>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- return chart -->
-                                    <div id="d2c_return_chart"></div>
-                                </div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <!-- investment trading chart -->
-                <div class="col-12 mb-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="text-capitalize fw-semibold mb-4">Investment Trading</h5>
-                            <div id="d2c_investment_trading_chart"></div>
-                        </div>
-                    </div>
-                </div>
-
-            
-
-                <!-- crypto investment -->
-                <div class="col-12">
-                    <div class="card bg-primary bg-opacity-10">
-                        <div class="card-body">
-                            <h5 class="text-capitalize fw-semibold mb-4">Crypto investment</h5>
-                            <div class="table-responsive">
-                                <table class="table align-middle">
-                                    <thead>
-                                        <tr>
-                                            <th style="min-width: 100px;">Instrument</th>
-                                            <th style="min-width: 100px;">Side</th>
-                                            <th style="min-width: 100px;">Volume</th>
-                                            <th style="min-width: 100px;">Open price</th>
-                                            <th style="min-width: 100px;">Status</th>
-                                            <th style="min-width: 100px;">Profit</th>
-                                            <th style="min-width: 100px;">Close price</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for trade in trades %}
-                                        <tr>
-                                            <td>{{ trade.instrument }}</td>
-                                            <td>{{ trade.side }}</td>
-                                            <td>{{ trade.volume }}</td>
-                                            <td>${{ trade.open_price }}</td>
-                                            <td>{{ trade.status }}</td>
-                                            <td>{{ trade.profit }}</td>
-                                            <td>${{ trade.close_price }}</td>
-                                        </tr>
-                                        {% empty %}
-                                        <tr>
-                                            <li class="list-group-item p-2 text-muted">
-                                                No trade placed at this moment
-                                            </li>
-                                        </tr>
-                                        {% endfor %}                                        
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-     {% endblock %}
+<!-- Active Trades Table -->
+<div class="vx-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 style="font-weight:700;margin:0"><i class="fas fa-exchange-alt" style="color:var(--vx-accent2)"></i> Active Trades</h6>
+        <a href="{% url 'place_trade' %}" class="vx-btn vx-btn-primary" style="font-size:.72rem;padding:.35rem .75rem"><i class="fas fa-plus"></i> New Trade</a>
+    </div>
+    {% if trades %}
+    <div style="overflow-x:auto">
+        <table class="vx-table">
+            <thead><tr><th>Instrument</th><th>Side</th><th>Volume</th><th>Open Price</th><th>Status</th><th>P&L</th><th>Close Price</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for trade in trades %}
+                <tr>
+                    <td style="font-weight:600">{{ trade.instrument }}</td>
+                    <td><span class="vx-badge {% if trade.side == 'BUY' %}vx-badge-green{% else %}vx-badge-red{% endif %}" style="font-size:.65rem">{{ trade.side }}</span></td>
+                    <td style="font-family:'JetBrains Mono',monospace;font-size:.78rem">{{ trade.volume }}</td>
+                    <td style="font-family:'JetBrains Mono',monospace;font-size:.78rem">${{ trade.open_price }}</td>
+                    <td><span class="vx-badge {% if trade.status == 'OPEN' %}vx-badge-green{% else %}vx-badge-red{% endif %}" style="font-size:.65rem">{{ trade.status }}</span></td>
+                    <td style="font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;color:{% if trade.profit >= 0 %}var(--vx-green){% else %}var(--vx-red){% endif %}">${{ trade.profit }}</td>
+                    <td style="font-family:'JetBrains Mono',monospace;font-size:.78rem">{% if trade.close_price %} ${{ trade.close_price }} {% else %} — {% endif %}</td>
+                    <td><a href="{% url 'trade_detail' trade.pk %}" class="vx-btn vx-btn-outline" style="font-size:.65rem;padding:.2rem .5rem"><i class="fas fa-eye"></i></a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:2rem;color:var(--vx-muted)">
+        <i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:.75rem;opacity:.3"></i>
+        <p style="font-size:.82rem;margin-bottom:1rem">No active trades yet</p>
+        <a href="{% url 'place_trade' %}" class="vx-btn vx-btn-primary" style="font-size:.78rem"><i class="fas fa-plus"></i> Place Your First Trade</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+let tvWidget;
+function setInterval_(interval){
+    document.querySelectorAll('.ts-btn').forEach(b=>b.classList.remove('active'));
+    event.target.classList.add('active');
+    if(tvWidget){document.getElementById('tradingview_chart').innerHTML='';}
+    tvWidget=new TradingView.widget({
+        container_id:'tradingview_chart',symbol:'COINBASE:BTCUSD',interval:interval,
+        theme:'dark',style:'1',locale:'en',
+        toolbar_bg:'#0a0e17',enable_publishing:false,hide_top_toolbar:false,
+        hide_legend:false,save_image:false,width:'100%',height:380,
+        backgroundColor:'rgba(10,14,23,0)',gridColor:'rgba(255,255,255,.04)'
+    });
+}
+document.addEventListener('DOMContentLoaded',function(){setInterval_('60')});
+</script>
+{% endblock %}

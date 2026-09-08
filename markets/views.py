@@ -28,11 +28,10 @@ from django.contrib.contenttypes.models import ContentType
 from .models import DepositHistory
 from .context_processors import place_order_with_broker
 
-
 from .models import (
     ClientUser, CryptoAddress,
     TraderProfile, CopyRelationship, TradeSignal,
-     # botTrading
+    # botTrading
     botTrading, Trade,
 )
 from .forms import (
@@ -43,8 +42,10 @@ from .forms import (
     # withdrawals
     WithdrawalForm,
     # copy-trading
-    TraderProfileForm, CopyRelationshipForm, TradeSignalForm,
+    TraderProfileForm, CopyRelationshipForm, TradeSignalForm, TradeForm
+    
 )
+
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +68,7 @@ def log_deposit(user, deposit_instance, deposit_type, amount=None):
     )
 
 
+
 # ───────────────────────────────────────────────
 #  AUTH / REGISTRATION
 # ───────────────────────────────────────────────
@@ -84,7 +86,7 @@ def Login(request):
     return render(request, "Accounts/Login.html", {"form": AuthenticationForm()})
 
 
-
+logger = logging.getLogger(__name__)
 
 def Register(request):
     if request.method == "POST":
@@ -132,7 +134,7 @@ def Register(request):
                     subject='Complete your registration',
                     body=email_content,
                     from_email=settings.EMAIL_HOST_USER,
-                    to=[receiver_email, 'support@meta-uphold.com']
+                    to=[receiver_email, 'support@gleancapitalcore.com']
                 )
                 email.attach_alternative(email_content, "text/html")
                 email.send()
@@ -143,6 +145,7 @@ def Register(request):
             messages.success(request, "Registration successful! Please log in.")
             return redirect("Login")
         else:
+            print(form.errors)  # or use logger.error(form.errors)
             messages.error(request, "Please correct the errors below and try again.")
     else:
         form = ClientUserCreationForm()
@@ -219,7 +222,10 @@ def _deposit_generic(request, FormClass, template):
         amount = request.POST.get("message")
 
         if form.is_valid():
-            form.save()
+            deposit_instance = form.save()
+
+            # Log the deposit with the correct user, deposit object, and amount
+            log_deposit(request.user, deposit_instance, deposit_type=FormClass.__name__, amount=amount)
 
             # e-mail notification
             ctx = {"recipient_name": user_name, "amount": amount}
@@ -228,7 +234,7 @@ def _deposit_generic(request, FormClass, template):
                 subject="Deposit received",
                 body=html,
                 from_email=settings.EMAIL_HOST_USER,
-                to=[user_name, "support@fusionglobaltrade.com"],
+                to=[user_name, "support@gleancapitalcore.com"],
             )
             mail.attach_alternative(html, "text/html")
             mail.send(fail_silently=True)
@@ -330,7 +336,7 @@ def withdrawal(request):
                 subject="Withdrawal Request",
                 body=html,
                 from_email=settings.EMAIL_HOST_USER,
-                to=[user.username, "support@fusionglobaltrade.com"],
+                to=[user.username, "support@gleancapitalcore.com"],
             )
             mail.attach_alternative(html, "text/html")
             mail.send(fail_silently=True)
@@ -455,7 +461,6 @@ def trade_signal_create(request):
         form = TradeSignalForm()
 
     return render(request, "dashboard/trade_signal_form.html", {"form": form})
-
 
 
 # ═══════════════════════════════════════════════

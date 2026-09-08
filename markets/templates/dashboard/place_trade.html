@@ -1,12 +1,90 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
+{% block title %}Place Trade - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.trade-form-wrap{max-width:640px;margin:0 auto}
+.trade-form-card{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.85rem;overflow:hidden}
+.trade-form-header{padding:1.25rem;background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(124,58,237,.05));border-bottom:1px solid var(--vx-border);display:flex;justify-content:space-between;align-items:center}
+.trade-form-body{padding:1.5rem}
+.side-selector{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+.side-btn{padding:.75rem;text-align:center;border-radius:.5rem;cursor:pointer;font-weight:700;font-size:.82rem;border:2px solid var(--vx-border);transition:all .2s}
+.side-btn.buy:hover,.side-btn.buy.selected{background:rgba(16,185,129,.1);border-color:var(--vx-green);color:var(--vx-green)}
+.side-btn.sell:hover,.side-btn.sell.selected{background:rgba(239,68,68,.1);border-color:var(--vx-red);color:var(--vx-red)}
+.msg-box{border-radius:.65rem;padding:.65rem 1rem;font-size:.78rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.msg-success{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15);color:var(--vx-green)}
+.msg-error{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);color:var(--vx-red)}
+.msg-info{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);color:var(--vx-accent)}
 
-
+/* Custom select styling */
+.vx-input option{background:#0f1420;color:#fff}
+.vx-input optgroup{background:#0a0e17;color:var(--vx-accent);font-weight:700;font-size:.75rem}
+</style>
+{% endblock %}
 {% block content %}
-  <h2>Place Trade</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Place Order</button>
-  </form>
+<div class="vx-ph">
+    <h1><i class="fas fa-exchange-alt" style="color:var(--vx-accent)"></i> Place Trade</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Open a new position on any instrument</p>
+</div>
+
+{% for message in messages %}
+<div class="msg-box {% if message.tags == 'success' %}msg-success{% elif message.tags == 'error' %}msg-error{% else %}msg-info{% endif %}">
+    <i class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i> {{ message }}
+</div>
+{% endfor %}
+
+<div class="trade-form-wrap">
+    <div class="trade-form-card">
+        <div class="trade-form-header">
+            <h6 style="font-weight:700;margin:0"><i class="fas fa-chart-bar" style="color:var(--vx-accent)"></i> New Order</h6>
+            <span class="vx-badge vx-badge-green" style="font-size:.68rem">Balance: ${{ user.deposit }}</span>
+        </div>
+        <div class="trade-form-body">
+            <form method="post" action="{% url 'place_trade' %}">{% csrf_token %}
+                <!-- Instrument -->
+                <div class="vx-fg">
+                    <label class="vx-label">Instrument</label>
+                    <select class="vx-input" name="instrument" id="id_instrument" required>
+                        {{ form.instrument }}
+                    </select>
+                </div>
+
+                <!-- Side -->
+                <div class="vx-fg">
+                    <label class="vx-label">Side</label>
+                    <select class="vx-input" name="side" id="id_side" required>
+                        {{ form.side }}
+                    </select>
+                </div>
+
+                <!-- Volume -->
+                <div class="vx-fg">
+                    <label class="vx-label">Volume (Lots)</label>
+                    <input type="number" class="vx-input" name="volume" id="id_volume" step="0.01" min="0.01" placeholder="0.01" required>
+                </div>
+
+                <!-- Comment -->
+                <div class="vx-fg">
+                    <label class="vx-label">Comment <span style="color:var(--vx-muted);font-weight:400">(optional)</span></label>
+                    <textarea class="vx-input" name="comment" id="id_comment" rows="2" placeholder="Add a note about this trade..." style="resize:vertical"></textarea>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-check-circle"></i> Place Order</button>
+                    <a href="{% url 'investment' %}" class="vx-btn vx-btn-outline justify-content-center"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Info -->
+    <div class="vx-card mt-3" style="padding:1rem">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center">
+            <div><div style="font-size:.62rem;color:var(--vx-muted);text-transform:uppercase">Leverage</div><div style="font-weight:700;font-size:.82rem;color:var(--vx-accent)">1:100</div></div>
+            <div><div style="font-size:.62rem;color:var(--vx-muted);text-transform:uppercase">Spread</div><div style="font-weight:700;font-size:.82rem">Variable</div></div>
+            <div><div style="font-size:.62rem;color:var(--vx-muted);text-transform:uppercase">Commission</div><div style="font-weight:700;font-size:.82rem;color:var(--vx-green)">$0.00</div></div>
+        </div>
+    </div>
+</div>
 {% endblock %}

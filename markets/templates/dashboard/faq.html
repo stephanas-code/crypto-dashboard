@@ -1,188 +1,93 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
-
+{% block title %}FAQ - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.faq-section{margin-bottom:1.5rem}
+.faq-section-title{font-weight:700;font-size:.9rem;padding:.75rem 0;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--vx-border)}
+.faq-item{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.65rem;margin-bottom:.5rem;overflow:hidden;transition:all .2s}
+.faq-item:hover{border-color:rgba(0,212,255,.15)}
+.faq-q{padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.82rem;transition:all .2s;user-select:none}
+.faq-q:hover{color:var(--vx-accent)}
+.faq-q i{transition:transform .25s;color:var(--vx-muted);font-size:.7rem}
+.faq-q.active i{transform:rotate(180deg);color:var(--vx-accent)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.25rem}
+.faq-a.open{max-height:500px;padding:0 1.25rem 1rem}
+.faq-a p{font-size:.78rem;color:var(--vx-muted);line-height:1.6;margin:0}
+.faq-contact{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,58,237,.06));border:1px solid var(--vx-border);border-radius:.85rem;padding:2rem;text-align:center;margin-top:1.5rem}
+</style>
+{% endblock %}
 {% block content %}
-      <div class="main-panel">          
-        <div class="content-wrapper">
-          <div class="page-header">
-            <h3 class="page-title">
-              FAQ
-            </h3>
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">FAQ pages</a></li>
-                <li class="breadcrumb-item active" aria-current="page">FAQ</li>
-              </ol>
-            </nav>
-          </div>
-          <div class="row">
-            <div class="col-lg-12">
-              <div class="card">
-                <div class="card-body">
-                  <div class="faq-section">
-                    <div class="container-fluid bg-success py-2">
-                      <p class="mb-0 text-white">Section 1</p>
-                    </div>
-                    <div id="accordion-1" class="accordion">
-                      <div class="card">
-                        <div class="card-header" id="headingOne">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                              What are the risks of investing in cryptocurrency?
-                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion-1">
-                          <div class="card-body">
-                            Investing in cryptocurrency comes with several risks:
-                              Volatility: Prices can fluctuate wildly in short periods, leading to potential losses.
-                              Regulatory Risks: Changes in regulations or legal status can affect the value of cryptocurrencies.
-                              Security Risks: Hacking, phishing, and scams are prevalent in the crypto space.
-                              Lack of Consumer Protection: Unlike traditional financial systems, there is often no recourse if you lose your cryptocurrency due to theft or loss of access.
-                                                        </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingTwo">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                              What is a smart contract?
-                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion-1">
-                          <div class="card-body">
-                            A smart contract is a self-executing contract with the terms of the agreement directly written into code. Smart contracts automatically execute actions when predefined conditions are met, eliminating the need for intermediaries. Ethereum is the most popular blockchain for deploying smart contracts.                          </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingThree">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                              How do I keep my cryptocurrency safe?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion-1">
-                          <div class="card-body">
-                            To keep your cryptocurrency secure:
+<div class="vx-ph">
+    <h1><i class="fas fa-question-circle" style="color:var(--vx-accent)"></i> FAQ</h1>
+    <p style="color:var(--vx-muted);font-size:.8rem;margin:0">Frequently asked questions about cryptocurrency and trading</p>
+</div>
 
-                            Use a Hardware Wallet: Store your assets offline using a hardware wallet.
-                            Enable Two-Factor Authentication (2FA): Add an extra layer of security to your exchange and wallet accounts.
-                            Beware of Phishing Attacks: Be cautious of fake websites and emails that attempt to steal your information.
-                            Keep Private Keys Secure: Never share your private keys with anyone and store them in a safe place.                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="faq-section mt-4">
-                    <div class="container-fluid bg-warning py-2 mt-5">
-                      <p class="mb-0 text-white">Section 2</p>
-                    </div>
-                    <div id="accordion-2" class="accordion">
-                      <div class="card">
-                        <div class="card-header" id="headingOne-2">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseOne-2" aria-expanded="true" aria-controls="collapseOne-2">
-                              Are cryptocurrencies legal?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseOne-2" class="collapse show" aria-labelledby="headingOne-2" data-parent="#accordion-2">
-                          <div class="card-body">
-                            The legality of cryptocurrencies varies by country:
+<!-- Section 1 -->
+<div class="faq-section">
+    <div class="faq-section-title"><i class="fas fa-shield-alt" style="color:var(--vx-accent)"></i> Fundamentals & Security</div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What are the risks of investing in cryptocurrencies? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Cryptocurrency investments carry several risks including: high price volatility, regulatory uncertainty, cybersecurity threats (such as exchange hacks), potential loss of access to wallets through lost or forgotten private keys, and the risk of fraud or Ponzi schemes. Market manipulation is also more common in crypto markets compared to regulated traditional financial markets. It's important to only invest what you can afford to lose and to conduct thorough research.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What are smart contracts and how do they work? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Smart contracts are self-executing programs stored on a blockchain that automatically enforce and execute the terms of an agreement when predetermined conditions are met. They were first introduced on the Ethereum blockchain and eliminate the need for intermediaries. Smart contracts can be used for decentralized finance (DeFi), NFTs, supply chain management, voting systems, and much more. They run exactly as programmed with no possibility of downtime, censorship, or third-party interference.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How can I secure my cryptocurrency investments? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>To secure your cryptocurrency: use hardware wallets (cold storage) for large holdings, enable two-factor authentication (2FA) on all exchange accounts, use strong unique passwords, never share your private keys or seed phrases, be cautious of phishing attacks, keep your software updated, use reputable exchanges, and consider diversifying across multiple wallets and platforms.</p></div>
+    </div>
+</div>
 
-                            Legal: Many countries like the United States, Canada, and the EU allow cryptocurrency use, though it may be regulated.
-                            Restricted: In some countries, like China, cryptocurrency transactions are heavily restricted or banned, but ownership is still allowed.
-                            Illegal: A few countries, such as Algeria and Bangladesh, have made owning or using cryptocurrencies illegal.
-                            Always check your local regulations before buying or using cryptocurrencies.                          </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingTwo-2">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseTwo-2" aria-expanded="false" aria-controls="collapseTwo-2">
-                              What is the difference between Bitcoin and Ethereum?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseTwo-2" class="collapse" aria-labelledby="headingTwo-2" data-parent="#accordion-2">
-                          <div class="card-body">
-                            Bitcoin and Ethereum are both decentralized, but they serve different purposes:
+<!-- Section 2 -->
+<div class="faq-section">
+    <div class="faq-section-title"><i class="fas fa-coins" style="color:var(--vx-gold)"></i> Cryptocurrencies & Technology</div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is cryptocurrency legal? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>The legality of cryptocurrency varies by country. In most developed nations (US, UK, EU, Japan, Australia), cryptocurrencies are legal and regulated. Some countries like El Salvador have adopted Bitcoin as legal tender. However, some countries have banned or heavily restricted crypto trading (China, Bangladesh, etc.). It's important to check the regulations in your specific jurisdiction before investing.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the difference between Bitcoin and Ethereum? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Bitcoin (BTC) was created as a decentralized digital currency — a peer-to-peer electronic cash system. Ethereum (ETH) is a blockchain platform that enables smart contracts and decentralized applications (dApps). While Bitcoin is primarily a store of value, Ethereum serves as programmable money. Ethereum supports tokens (ERC-20), NFTs, DeFi protocols, and DAOs. Bitcoin uses Proof of Work consensus, while Ethereum has transitioned to Proof of Stake for better energy efficiency.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is a cryptocurrency wallet? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>A cryptocurrency wallet is a digital tool that allows you to store, send, and receive cryptocurrencies. There are several types: hardware wallets (Ledger, Trezor) for maximum security, software wallets (desktop/mobile apps), web wallets (browser-based), and paper wallets. Each wallet has a public key (like an account number) for receiving crypto and a private key (like a password) for authorizing transactions. Never share your private keys.</p></div>
+    </div>
+</div>
 
-                            Bitcoin: Primarily a digital currency used for peer-to-peer transactions and as a store of value.
-                            Ethereum: A blockchain platform that enables developers to build decentralized applications (DApps) and smart contracts. Its native cryptocurrency, Ether (ETH), is used to pay for transaction fees and services on the Ethereum network.                          </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingThree-2">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseThree-2" aria-expanded="false" aria-controls="collapseThree-2">
-                              What is a crypto wallet, and do I need one?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseThree-2" class="collapse" aria-labelledby="headingThree-2" data-parent="#accordion-2">
-                          <div class="card-body">
-                            A crypto wallet is a digital tool that allows you to store, send, and receive cryptocurrencies. There are two main types of wallets:
+<!-- Section 3 -->
+<div class="faq-section">
+    <div class="faq-section-title"><i class="fas fa-chart-line" style="color:var(--vx-green)"></i> Trading & Investment</div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How can I buy cryptocurrency? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>You can buy cryptocurrency through: centralized exchanges (Coinbase, Binance, Kraken), peer-to-peer platforms (LocalBitcoins), Bitcoin ATMs, brokerages that support crypto trading, or through Glean Capital Core Markets by depositing funds and using our trading platform. Most exchanges accept bank transfers, credit/debit cards, and other payment methods. Always verify the platform's legitimacy before making any transactions.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Why is Bitcoin so important? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Bitcoin is important because it was the first successful decentralized digital currency, creating an entirely new asset class. It offers: censorship-resistant value transfer, a fixed supply of 21 million coins (deflationary), borderless transactions, financial inclusion for the unbanked, an alternative to inflation-prone fiat currencies, and a store of value (often called "digital gold"). Its blockchain technology has inspired thousands of other cryptocurrencies and blockchain projects.</p></div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is blockchain technology? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Blockchain is a distributed ledger technology that records transactions across a network of computers. Each block contains a list of transactions, a timestamp, and a cryptographic hash of the previous block — creating an immutable chain. This makes blockchain transparent, secure, and tamper-resistant. Beyond cryptocurrencies, blockchain is used in supply chain management, healthcare records, voting systems, identity verification, and many other applications.</p></div>
+    </div>
+</div>
 
-                            Hot Wallets: Connected to the internet (e.g., mobile apps, desktop wallets).
-                            Cold Wallets: Offline storage (e.g., hardware wallets like Ledger and Trezor). While you can store cryptocurrencies on exchanges, using a wallet gives you more control and security.                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="faq-section mt-4">
-                    <div class="container-fluid bg-danger py-2 mt-5">
-                      <p class="mb-0 text-white">Section 3</p>
-                    </div>
-                    <div id="accordion-3" class="accordion">
-                      <div class="card">
-                        <div class="card-header" id="headingOne-3">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseOne-3" aria-expanded="true" aria-controls="collapseOne-3">
-                              How do I buy cryptocurrency?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseOne-3" class="collapse show" aria-labelledby="headingOne-3" data-parent="#accordion-3">
-                          <div class="card-body">
-                            You can buy cryptocurrency on various platforms called exchanges. Some popular exchanges include Binance, Coinbase, and Kraken. To buy cryptocurrency, you need to:
-
-                            Create an account on an exchange.
-                            Verify your identity (KYC process).
-                            Deposit funds using a bank transfer, credit card, or another method.
-                            Choose the cryptocurrency you want to buy and place an order.
-                          </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingTwo-3">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseTwo-3" aria-expanded="false" aria-controls="collapseTwo-3">
-                              What is Bitcoin, and why is it important?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseTwo-3" class="collapse" aria-labelledby="headingTwo-3" data-parent="#accordion-3">
-                          <div class="card-body">
-                            Bitcoin is the first and most well-known cryptocurrency, created in 2009 by an anonymous person or group known as Satoshi Nakamoto. It was designed as a decentralized digital currency, allowing peer-to-peer transactions without the need for intermediaries like banks. Bitcoin's importance lies in its role as the pioneer of blockchain technology and the cryptocurrency market.
-                          </div>
-                        </div>
-                      </div>
-                      <div class="card">
-                        <div class="card-header" id="headingThree-3">
-                          <h5 class="mb-0">
-                            <a data-toggle="collapse" data-target="#collapseThree-3" aria-expanded="false" aria-controls="collapseThree-3">
-                              How does blockchain technology work?                            </a>
-                          </h5>
-                        </div>
-                        <div id="collapseThree-3" class="collapse" aria-labelledby="headingThree-3" data-parent="#accordion-3">
-                          <div class="card-body">
-                            Blockchain is a decentralized and immutable ledger that records all transactions across a network of computers. Each block in the chain contains a list of transactions. Once a block is verified and added to the chain, it is nearly impossible to alter, making the blockchain highly secure. This technology underpins most cryptocurrencies like Bitcoin and Ethereum.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        {% endblock content %}
+<!-- Contact -->
+<div class="faq-contact">
+    <i class="fas fa-headset" style="font-size:2rem;color:var(--vx-accent);display:block;margin-bottom:.75rem"></i>
+    <h5 style="font-weight:700;margin-bottom:.5rem">Still have questions?</h5>
+    <p style="font-size:.82rem;color:var(--vx-muted);margin-bottom:1rem">Our support team is available 24/7 to help you</p>
+    <a href="mailto:support@veltrixmarkets.com" class="vx-btn vx-btn-primary"><i class="fas fa-envelope"></i> Contact Support</a>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function toggleFaq(el){
+    const wasActive=el.classList.contains('active');
+    document.querySelectorAll('.faq-q').forEach(q=>{q.classList.remove('active');q.nextElementSibling.classList.remove('open')});
+    if(!wasActive){el.classList.add('active');el.nextElementSibling.classList.add('open')}
+}
+</script>
+{% endblock %}

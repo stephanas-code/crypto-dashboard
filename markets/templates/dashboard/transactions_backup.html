@@ -1,0 +1,78 @@
+{% extends 'dashboard/Layout.html' %}
+{% load static %}
+
+{% block content %}
+
+        <!-- Main Body-->
+        <div class="d2c_main p-4">
+
+            <!-- Title -->
+            <div class="row align-items-center mb-4">
+                <div class="col-2 d-block d-lg-none">
+                    <!-- Offcanvas Toggler -->
+                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+                        <i class="fa fa-bars p-0"></i>
+                    </button>
+                    <!-- End:Offcanvas Toggler -->
+                </div>
+                <div class="col">
+                    <p class="mb-0">Welcome Back</p>
+                    <h4 class="text-capitalize fw-bold">Transaction</h4>
+                </div>
+            </div>
+            <!-- End:Title -->
+
+            <div class="card bg-primary bg-opacity-10">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <h5 class="text-capitalize fw-semibold mb-4">Transactions</h5>
+                        </div>
+                        <div class="col">
+                            <ul class="nav nav-pills d2c_transaction_tab mb-3 justify-content-end" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="pills-yearly-tab" data-bs-toggle="pill" data-bs-target="#pills-yearly" type="button" role="tab" aria-controls="pills-yearly" aria-selected="true">Yearly</button>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-content d2c_transaction_table_content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-yearly" role="tabpanel" aria-labelledby="pills-yearly-tab">
+                            <div class="table-responsive">
+                                <table class="table align-middle" id="d2c_yearly_transaction_table">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-width: 120px;">Transaction ID</th>
+                                            <th style="min-width: 120px;">Type</th>
+                                            <th style="min-width: 120px;">Coins</th>
+                                            <th style="min-width: 120px;">To</th>
+                                            <th style="min-width: 120px;">Date</th>
+                                            <th style="min-width: 120px;">Amount</th>
+                                            <th style="min-width: 120px;">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for deposit in deposits %}
+                                        <tr>
+                                            <td>{{ deposit.deposit_type }}</td>
+                                            <td class="text-success">Deposit</td>
+                                            <td>{{ deposit.deposit_type }}</td>
+                                            <td>{{ deposit.depositor_name }}</td>
+                                            <td>{{ deposit.submitted_at.date }}</td>
+                                            <td>{{ deposit.amount }}</td>
+                                            <td class="text-success">{{ deposit.status }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            
+          {% endblock content %}

@@ -26,13 +26,13 @@ SECRET_KEY = 'django-insecure-lj_w6wh1^*h4a$ro^n1a=*p2v)llfa91ze471=g83qc$+49bld
 
 #DEBUG = False
 
-#ALLOWED_HOSTS = ["meta-uphold.com", "www.meta-uphold.com",]
+#ALLOWED_HOSTS = ["gleancapitalcore.com", "www.gleancapitalcore.com",]
 
 
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1']
 
 
 
@@ -42,6 +42,7 @@ AUTH_USER_MODEL = 'markets.ClientUser'
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'unfold',
     'trading',
     'markets',
@@ -148,11 +149,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Emailing settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'server111.web-hosting.com'  # Example: 'smtp.gmail.com'
-EMAIL_HOST_USER = 'support@meta-uphold.com'   # Your email address
-EMAIL_HOST_PASSWORD = 'Meta-Uphold'  # Your email password
-EMAIL_PORT = 587  # This is the default SMTP port. Change it if needed.
-EMAIL_USE_TLS = True  # Set it to False if your SMTP server doesn't use TLS.
+EMAIL_HOST = 'mail.gleancapitalcore.com'  # Example: 'mail.gmail.com'
+EMAIL_HOST_USER = 'support@gleancapitalcore.com'   # Your email address
+EMAIL_HOST_PASSWORD = 'Glean@$1234'  # Your email password
+EMAIL_PORT = 465  # Common SMTP port (587 for TLS, 465 for SSL)     
+EMAIL_USE_TLS = False # Set it to False if your SMTP server doesn't use TLS.
+EMAIL_USE_SSL = True # Set it to True if your SMTP server uses SSL (like Gmail on port 465).
 
 UNFOLD = {
     "SITE_TITLE": "Crypto Admin",
@@ -190,3 +192,122 @@ UNFOLD = {
     
 }
 
+
+JAZZMIN_SETTINGS = {
+    # ==============================
+    # General UI
+    # ==============================
+    "site_title": "Glean Capital Core Admin",
+    "site_header": "Glean Capital Core",
+    "site_brand": "Glean Capital Core",
+    "site_logo": 'front/images/logo-black.png',     # static/img/logo.png
+    "login_logo": 'front/images/logo-black.png',
+    "login_logo_dark": 'front/images/logo-black.png',
+    "site_logo_classes": "img-circle elevation-3",
+    "site_icon": 'front/images/logo-black.png',
+
+    # ==============================
+    # Welcome Message
+    # ==============================
+    "welcome_sign": "Welcome to Glean Capital Core Secure Admin",
+    "copyright": "Glean Capital Core © 2026",
+
+    # ==============================
+    # Search
+    # ==============================
+    "search_model": ["auth.User"],
+
+    # ==============================
+    # Top Menu
+    # ==============================
+    "topmenu_links": [
+        {"name": "Dashboard", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"model": "auth.User"},
+        {"app": "auth"},
+    ],
+
+    # ==============================
+    # User Menu
+    # ==============================
+    "usermenu_links": [
+        {"name": "Support", "url": "https://gleancapitalcore.com/contact_us", "new_window": True},
+    ],
+
+    # ==============================
+    # Sidebar
+    # ==============================
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "hide_apps": [],
+    "hide_models": [],
+
+    # ==============================
+    # Sidebar Order (Very Useful)
+    # ==============================
+    "order_with_respect_to": [
+        "auth",
+        "yourapp",
+    ],
+
+    # ==============================
+    # Icons (FontAwesome)
+    # ==============================
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+        "yourapp.ModelName": "fas fa-shield-alt",
+    },
+
+    # ==============================
+    # UI Tweaks
+    # ==============================
+    "custom_css": "css/admin_custom.css",
+    "custom_js": None,
+
+    "use_google_fonts_cdn": True,
+    "show_ui_builder": False,
+
+    # ==============================
+    # Buttons & Actions
+    # ==============================
+    "changeform_format": "horizontal_tabs",
+    "changeform_format_overrides": {
+        "auth.user": "collapsible",
+    },
+
+    # ==============================
+    # Language
+    # ==============================
+    
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "darkly",   # dark, modern look
+    "dark_mode_theme": "darkly",
+
+    "navbar": "navbar-dark",
+    "accent": "accent-primary",
+    "sidebar": "sidebar-dark-primary",
+    "brand_colour": "navbar-primary",
+
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_child_indent": True,
+
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+
+    "sidebar_nav_flat_style": False,
+    "sidebar_nav_legacy_style": False,
+
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    }
+}

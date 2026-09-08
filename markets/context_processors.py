@@ -2,7 +2,6 @@ from django.contrib.auth.models import User
 from .models import CopyRelationship
 from decimal import Decimal
 
-
 def copy_trading_context(request):
     if request.user.is_authenticated:
         active_copy_relationships = CopyRelationship.objects.filter(
@@ -13,6 +12,7 @@ def copy_trading_context(request):
     return {
         "active_copy_relationships": active_copy_relationships
     }
+
 
 
 def place_order_with_broker(instrument: str, side: str, volume: Decimal) -> dict:
@@ -30,3 +30,5 @@ def place_order_with_broker(instrument: str, side: str, volume: Decimal) -> dict
         "filled_price": fake_price,
         "timestamp": timezone.now(),
     }
+
+

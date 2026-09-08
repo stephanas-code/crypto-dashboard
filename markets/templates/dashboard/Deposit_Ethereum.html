@@ -1,137 +1,45 @@
 {% extends 'dashboard/Layout.html' %}
 {% load static %}
-
-
+{% block title %}Deposit Ethereum - Glean Capital Core Markets{% endblock %}
+{% block extra_css %}
+<style>
+.wallet-addr-box{background:rgba(0,0,0,.3);border:1px solid var(--vx-border);border-radius:.7rem;padding:.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#627eea;word-break:break-all;position:relative}
+.wallet-addr-box .copy-btn{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:rgba(98,126,234,.1);border:1px solid rgba(98,126,234,.2);color:#627eea;border-radius:.4rem;padding:.3rem .65rem;font-size:.68rem;cursor:pointer;transition:all .2s}
+.upload-zone{border:2px dashed var(--vx-border);border-radius:.7rem;padding:1.5rem;text-align:center;background:rgba(0,0,0,.15);cursor:pointer;transition:all .25s}
+.upload-zone:hover{border-color:#627eea;background:rgba(98,126,234,.03)}
+.qr-container{background:rgba(255,255,255,.03);border:1px solid var(--vx-border);border-radius:.75rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.qr-container #qrcode{background:#fff;padding:.65rem;border-radius:.5rem}
+</style>
+{% endblock %}
 {% block content %}
-
-        <!-- Main Body-->
-        <div class="d2c_main p-4">
-
-            <!-- Title -->
-            <div class="row align-items-center mb-4">
-                <div class="col-2 d-block d-lg-none">
-                    <!-- Offcanvas Toggler -->
-                    <button class="btn btn-primary px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
-                        <i class="fa fa-bars p-0"></i>
-                    </button>
-                    <!-- End:Offcanvas Toggler -->
-                </div>
-                <div class="col">
-                    <p class="mb-0">Welcome Back</p>
-                    <h4 class="text-capitalize fw-bold">Form</h4>
-                </div>
-            </div>
-            <!-- End:Title -->
-
-            <div class="row">
-                <div class="col-xxl-6">
-                    
-
-                    <!-- Future Trade Form -->
-                    <div class="card mb-4">
-                        <div class="card-body">
-                            <h5 class="fw-semibold mb-3 text-capitalize">Ethereum Trade Form</h5>
-                    {% if submitted %}
-              
-              
-                        <h3 class="btn btn-success"> Form Was Successfully Submitted </h3>
-                        <p> Our team will reply as soon as possible</p>
-                           
-                           
-                    {% else %}
-                               <input type="text" id="text" value="{{ address.ethereum }}" disabled>
-                      
-
-                                                    <!-- Buttons -->
-                                <button onclick="copyText()">Copy Text</button>
-                                <button onclick="generateQRCode()">Generate QR Code</button>
-
-                               
-
-                                
-
-                            <form class="forms-sample" method="post" enctype="multipart/form-data">
-                                {% csrf_token %}
-                                <div class="row">
-                                    <div class="col-6">
-                                        <p class="fw-semibold">Available Balance</p>
-                                    </div>
-                                    <div class="col-6 text-end">
-                                        <p class="fw-semibold">${{ user.deposit }}</p>
-                                    </div>
-                                </div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Price</span>
-                                    <input type="number" class="form-control" input inputmode="numeric" oninput="this.value = this.value.replace(/\D+/g, '')"  class="form-control" id="exampleInputPassword1" name="message" id="id_message" placeholder="Amount Deposited" required>
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">USD</span>
-                                </div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Amount</span>
-                                    <input type="text" class="form-control" name="name" id="id_name" value="{{ user.username }}" required>
-                                </div>
-                                 <div class="input-group mb-3">
-                                    <span class="input-group-text bg-success bg-opacity-25 text-success border-0 px-3">Proof</span>
-                                    <input type="file" class="form-control" name="proof" id="id_proof" placeholder="Proof of payment" required>
-                                </div>
-                                <label class="form-label">QR cODE</label>
-                                <div class="input-group mb-3">
-                                    
-                                 <div id="qrcode"></div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <p class="fw-semibold">{{ user.deposit }} USD</p>
-                                    </div>
-                                    
-                                </div>
-                                <div class="row">
-                                    <div class="col-md">
-                                        <button type="submit" class="btn btn-success w-100 text-capitalize mb-1">Buy</button>
-                                    </div>
-                                    <div class="col-md">
-                                        <button type="button" class="btn bg-danger bg-opacity-10 text-danger w-100 text-capitalize mb-1">Cancel</button>
-                                    </div>
-                                </div>
-                            </form>
-                               {% endif %}
-                        </div>
-                    </div>
-                    
-                </div>
-        
-            </div>
-            <!-- row end -->
-
-            <!-- QRCode.js library -->
-                                <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-                                <script>
-                                    function generateQRCode() {
-                                    const container = document.getElementById("qrcode");
-                                    container.innerHTML = ""; // Clear previous QR
-                                    const text = document.getElementById("text").value;
-
-                                    new QRCode(container, {
-                                        text: text,
-                                        width: 200,
-                                        height: 200,
-                                        colorDark: "#000000",
-                                        colorLight: "#ffffff",
-                                        correctLevel: QRCode.CorrectLevel.H
-                                    });
-                                    }
-
-                                    function copyText() {
-                                    const input = document.getElementById("text");
-
-                                    // Temporarily enable the input to select and copy
-                                    input.disabled = false;
-                                    input.select();
-                                    input.setSelectionRange(0, 99999); // for mobile
-                                    document.execCommand("copy");
-                                    input.disabled = true;
-
-                                    alert("Copied: " + input.value);
-                                    }
-                                </script>
-
-           {% endblock content %}
+<div class="vx-ph"><h1><i class="fab fa-ethereum" style="color:#627eea"></i> Ethereum Deposit</h1><p style="color:var(--vx-muted);font-size:.8rem;margin:0">Send ETH to the address below and submit proof of payment</p></div>
+{% if submitted %}
+<div class="vx-card" style="text-align:center;padding:2.5rem"><div style="width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;color:var(--vx-green)"><i class="fas fa-check"></i></div><h4 style="font-weight:700;margin-bottom:.5rem">Deposit Submitted Successfully</h4><p style="color:var(--vx-muted);font-size:.85rem;margin-bottom:1.5rem">Our team will verify your payment and credit your account shortly.</p><a href="{% url 'dashboard' %}" class="vx-btn vx-btn-primary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a></div>
+{% else %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="vx-card mb-3"><h6 style="font-weight:700;margin-bottom:1rem"><i class="fas fa-wallet" style="color:#627eea"></i> Wallet Address</h6><div class="wallet-addr-box"><span id="walletAddr">{{ address.ethereum }}</span><button class="copy-btn" onclick="copyText()"><i class="fas fa-copy"></i> Copy</button></div><div style="font-size:.68rem;color:var(--vx-muted);margin-top:.5rem"><i class="fas fa-info-circle"></i> Only send ETH to this address</div></div>
+        <div class="vx-card"><div class="qr-container"><div style="font-weight:700;font-size:.82rem"><i class="fas fa-qrcode" style="color:#627eea"></i> Scan QR Code</div><div id="qrcode"></div><button onclick="generateQRCode()" class="vx-btn vx-btn-outline" style="font-size:.72rem"><i class="fas fa-refresh"></i> Generate QR</button></div></div>
+    </div>
+    <div class="col-lg-7">
+        <div class="vx-card">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h6 style="font-weight:700;margin:0"><i class="fas fa-paper-plane" style="color:var(--vx-green)"></i> Submit Deposit</h6><span class="vx-badge vx-badge-green" style="font-size:.68rem">Balance: ${{ user.deposit }}</span></div>
+            <form method="post" enctype="multipart/form-data">{% csrf_token %}
+                <div class="vx-fg"><label class="vx-label">Amount (USD)</label><input type="number" class="vx-input" name="message" id="id_message" placeholder="0.00" inputmode="numeric" required></div>
+                <div class="vx-fg"><label class="vx-label">Depositor Name</label><input type="text" class="vx-input" name="name" id="id_name" value="{{ user.username }}" required></div>
+                <div class="vx-fg"><label class="vx-label">Proof of Payment</label><label class="upload-zone" for="id_proof"><i class="fas fa-cloud-upload-alt" style="font-size:1.5rem;color:#627eea;display:block;margin-bottom:.5rem"></i><div style="font-weight:600;font-size:.82rem">Click to upload</div></label><input type="file" style="display:none" name="proof" id="id_proof" required onchange="document.querySelector('.upload-zone div').textContent=this.files[0]?.name||'Click to upload'"></div>
+                <div class="d-flex gap-2"><button type="submit" class="vx-btn vx-btn-green flex-grow-1 justify-content-center"><i class="fas fa-check-circle"></i> Submit Deposit</button><a href="{% url 'dashboard' %}" class="vx-btn vx-btn-outline justify-content-center" style="color:var(--vx-red)"><i class="fas fa-times"></i> Cancel</a></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function generateQRCode(){const c=document.getElementById("qrcode");c.innerHTML="";new QRCode(c,{text:document.getElementById("walletAddr").textContent.trim(),width:180,height:180});}
+function copyText(){const t=document.getElementById("walletAddr").textContent.trim();navigator.clipboard.writeText(t).then(()=>{const b=document.querySelector('.copy-btn');b.innerHTML='<i class="fas fa-check"></i> Copied!';setTimeout(()=>{b.innerHTML='<i class="fas fa-copy"></i> Copy'},2000)}).catch(()=>alert("Copied: "+t));}
+document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('qrcode'))generateQRCode()});
+</script>
+{% endblock %}
